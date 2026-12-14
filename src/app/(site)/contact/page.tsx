@@ -1,3 +1,4 @@
+import { EnquiryForm } from '@/components/EnquiryForm'
 import { PageShell } from '@/components/PageShell'
 import { getPractice } from '@/lib/content'
 import { telHref, whatsappHref } from '@/lib/contact'
@@ -40,7 +41,7 @@ export default async function ContactPage() {
         </>
       )}
       <h2>Send a message</h2>
-      <p>The online enquiry form is coming soon. Until then, please call or message on WhatsApp.</p>
+      <EnquiryForm practiceName={p.name} />
     </PageShell>
   )
 }

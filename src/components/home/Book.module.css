@@ -1,4 +1,5 @@
 .book {
+  --form-error: #ffb4ab; /* light red: readable on the dark background */
   background: var(--pine);
   color: var(--mist);
   padding: 70px 0;
@@ -9,4 +10,12 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 24px;
+}
+
+.book :global(a:not(.btn)) {
+  color: inherit;
+}
+
+.book :global(.btn) {
+  background: var(--gold);
 }

@@ -3,13 +3,13 @@ import type { GlobalConfig } from 'payload'
 import { isStaff } from '../access/isStaff'
 import { revalidateGlobal } from '../hooks/revalidate'
 
-// Placeholders stay obvious until the owner supplies real values.
+// The site name is PhysioKashaf. City, phone and registration number stay obvious placeholders until the owner supplies them.
 export const Practice: GlobalConfig = {
   slug: 'practice',
   access: { read: () => true, update: isStaff },
   hooks: { afterChange: [revalidateGlobal('practice')] },
   fields: [
-    { name: 'name', type: 'text', required: true, defaultValue: '[Practice name]' },
+    { name: 'name', type: 'text', required: true, defaultValue: 'PhysioKashaf' },
     { name: 'city', type: 'text', required: true, defaultValue: '[City]' },
     { name: 'phone', type: 'text', required: true, defaultValue: '[Phone number]' },
     { name: 'whatsapp', type: 'text', defaultValue: '[WhatsApp number]' },

@@ -74,6 +74,7 @@ export interface Config {
     videos: Video;
     faqs: Faq;
     enquiries: Enquiry;
+    'enquiry-attempts': EnquiryAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     videos: VideosSelect<false> | VideosSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'enquiry-attempts': EnquiryAttemptsSelect<false> | EnquiryAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -327,6 +329,16 @@ export interface Enquiry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-attempts".
+ */
+export interface EnquiryAttempt {
+  id: number;
+  keyHash: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -376,6 +388,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'enquiry-attempts';
+        value: number | EnquiryAttempt;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -530,6 +546,15 @@ export interface EnquiriesSelect<T extends boolean = true> {
   phone?: T;
   message?: T;
   consent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-attempts_select".
+ */
+export interface EnquiryAttemptsSelect<T extends boolean = true> {
+  keyHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }

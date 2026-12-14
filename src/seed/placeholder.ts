@@ -123,7 +123,11 @@ export async function seedPlaceholders(payload: Payload) {
   const practice = await payload.findGlobal({ slug: 'practice' })
   await payload.updateGlobal({
     slug: 'practice',
-    data: practice.about ? {} : { about: lexical('Placeholder: a short note about the physiotherapist, their approach and experience.') },
+    data: {
+      // The site name is PhysioKashaf; replace the old bracketed placeholder if it is still there.
+      ...(practice.name.startsWith('[') ? { name: 'PhysioKashaf' } : {}),
+      ...(practice.about ? {} : { about: lexical('Placeholder: a short note about the physiotherapist, their approach and experience.') }),
+    },
   })
   const home = await payload.findGlobal({ slug: 'home-page' })
   const stale = home.heroHeading === '[Hero heading]' || home.heroSubheading === '[Hero subheading]'

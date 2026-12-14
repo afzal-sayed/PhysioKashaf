@@ -22,9 +22,12 @@ export const viewport = {
   themeColor: '#0a2e36',
 }
 
-export const metadata = {
-  description: 'Physiotherapy practice. Placeholder text until the owner supplies real details.',
-  title: '[Practice name] Physiotherapy, [City]',
+export async function generateMetadata() {
+  const practice = await getPractice()
+  return {
+    title: `${practice.name} Physiotherapy, ${practice.city}`,
+    description: `${practice.name}: one-to-one physiotherapy in ${practice.city}.`,
+  }
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

@@ -1,0 +1,49 @@
+export type EnquiryInput = {
+  name?: string
+  phone?: string
+  message?: string
+  consent?: string
+  website?: string
+}
+
+export type EnquiryValues = { name: string; phone: string; message: string }
+
+export type ParsedEnquiry =
+  | { ok: true; data: { name: string; phone: string; message: string } }
+  | { ok: false; errors: Record<string, string>; values: EnquiryValues }
+
+/** Indian mobile: 10 digits starting 6 to 9, with optional +91, 91 or 0 in front. Returns +91XXXXXXXXXX. */
+export function normalisePhone(raw: string): string | null {
+  let d = raw.replace(/[\s\-().]/g, '')
+  if (!/^\+?\d+$/.test(d)) return null
+  d = d.replace(/^\+/, '')
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2)
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1)
+  return /^[6-9]\d{9}$/.test(d) ? `+91${d}` : null
+}
+
+/** Server-side validation. The browser checks are only a convenience. */
+export function parseEnquiry(input: EnquiryInput): ParsedEnquiry {
+  const name = (input.name ?? '').trim()
+  const phoneRaw = (input.phone ?? '').trim()
+  const message = (input.message ?? '').trim()
+  const errors: Record<string, string> = {}
+
+  if (name.length < 2) errors.name = 'Please enter your name.'
+  else if (name.length > 120) errors.name = 'Please use 120 characters or fewer.'
+
+  const phone = normalisePhone(phoneRaw)
+  if (!phone) errors.phone = 'Please enter a 10-digit mobile number, for example 98765 43210.'
+
+  if (message.length < 5) errors.message = 'Please tell us a little about what you need.'
+  else if (message.length > 2000) errors.message = 'Please use 2000 characters or fewer.'
+
+  if (input.consent !== 'on' && input.consent !== 'true') {
+    errors.consent = 'Please tick the box so we can store your enquiry and contact you.'
+  }
+
+  if (Object.keys(errors).length > 0 || !phone) {
+    return { ok: false, errors, values: { name, phone: phoneRaw, message } }
+  }
+  return { ok: true, data: { name, phone, message } }
+}
