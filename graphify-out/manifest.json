@@ -1,0 +1,26 @@
+{
+  "scripts/setup-graphify.ps1": {
+    "mtime": 1797263129.4080634,
+    "seen": 1797263643.8417072,
+    "ast_hash": "80f7cf42ec53d076088910dd72ee114e",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797263127.8591049,
+    "seen": 1797263643.8417125,
+    "ast_hash": "27e97d83b45d0dd16c3c4ade399e3c0d",
+    "semantic_hash": ""
+  },
+  "docs/spec.md": {
+    "mtime": 1797263129.026155,
+    "seen": 1797263643.8417146,
+    "ast_hash": "bee0770753231bfaa7750acc90f03b68",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-14-phase-1-public-site.md": {
+    "mtime": 1797263129.0281541,
+    "seen": 1797263643.8417163,
+    "ast_hash": "bfae7dc1117ec2d49f2dd4731ca152a3",
+    "semantic_hash": ""
+  }
+}
