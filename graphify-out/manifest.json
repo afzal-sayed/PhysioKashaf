@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/layout.tsx": {
-    "mtime": 1797268417.347219,
-    "seen": 1797268556.3614576,
-    "ast_hash": "4ee0c2760008f9eda573817bf6c352a0",
+    "mtime": 1797269252.0954542,
+    "seen": 1797269401.21587,
+    "ast_hash": "c7165f740d390aececf0f199955f2dac",
     "semantic_hash": ""
   },
   "src/app/(site)/page.tsx": {
@@ -417,6 +417,30 @@
     "mtime": 1797268460.4618318,
     "seen": 1797268556.3615005,
     "ast_hash": "32ab921ee2fcdece9d6ebd83efd81d57",
+    "semantic_hash": ""
+  },
+  "src/app/(site)/dev/accordion/page.tsx": {
+    "mtime": 1797268999.8431396,
+    "seen": 1797269401.2158682,
+    "ast_hash": "9bc43c5f76ae9cff2074c30e8da54b00",
+    "semantic_hash": ""
+  },
+  "src/components/Accordion.module.css": {
+    "mtime": 1797269252.0433142,
+    "seen": 1797269401.2158854,
+    "ast_hash": "6be437725105fb58f4753d3cf31a3bd0",
+    "semantic_hash": ""
+  },
+  "src/components/Accordion.tsx": {
+    "mtime": 1797269350.454441,
+    "seen": 1797269401.2158866,
+    "ast_hash": "28fc4cdb4a3d1749ffa4cfa01a449071",
+    "semantic_hash": ""
+  },
+  "tests/e2e/accordion.spec.ts": {
+    "mtime": 1797268999.8691883,
+    "seen": 1797269401.2159128,
+    "ast_hash": "2c6695e0108363ba5ceadd4b5a00784f",
     "semantic_hash": ""
   },
   "package-lock.json": {
