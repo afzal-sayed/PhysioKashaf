@@ -132,15 +132,15 @@
     "semantic_hash": ""
   },
   "src/app/(site)/layout.tsx": {
-    "mtime": 1797266930.2960038,
-    "seen": 1797267123.9267683,
-    "ast_hash": "08ce7f42b0f09143b7f20f45b8b1ee54",
+    "mtime": 1797268417.347219,
+    "seen": 1797268556.3614576,
+    "ast_hash": "4ee0c2760008f9eda573817bf6c352a0",
     "semantic_hash": ""
   },
   "src/app/(site)/page.tsx": {
-    "mtime": 1797266926.7214885,
-    "seen": 1797267123.9267695,
-    "ast_hash": "5b5182fe0aa3ba7aebeff80f861bc297",
+    "mtime": 1797268427.983116,
+    "seen": 1797268556.361461,
+    "ast_hash": "7e694424226a36cd18d30e98640c58f1",
     "semantic_hash": ""
   },
   "src/collections/Enquiries.ts": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "src/app/(site)/tokens.css": {
-    "mtime": 1797266926.3744109,
-    "seen": 1797267123.926772,
-    "ast_hash": "676227d94ce70dea13a09596892c322b",
+    "mtime": 1797268428.0141203,
+    "seen": 1797268556.3614638,
+    "ast_hash": "ad13b432741fef400c7ce5fd52aa2b21",
     "semantic_hash": ""
   },
   "src/components/ActionBar.module.css": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1797266968.8248522,
-    "seen": 1797267123.9267879,
-    "ast_hash": "23d1d2489f40080b10cf51e4dbd61670",
+    "mtime": 1797268417.3482199,
+    "seen": 1797268556.36148,
+    "ast_hash": "c09cdf65b82b8d50b0350ca83c9367ba",
     "semantic_hash": ""
   },
   "src/components/Media.module.css": {
@@ -375,6 +375,48 @@
     "mtime": 1797266999.5292485,
     "seen": 1797267123.9267995,
     "ast_hash": "90feb8ed7545ade57d2d9d9c587877e6",
+    "semantic_hash": ""
+  },
+  "src/app/(site)/motion.css": {
+    "mtime": 1797268417.3042202,
+    "seen": 1797268556.3614595,
+    "ast_hash": "c6552986c972875a9ec0983b4f50d6f6",
+    "semantic_hash": ""
+  },
+  "src/components/motion/MotionProvider.tsx": {
+    "mtime": 1797268417.2037094,
+    "seen": 1797268556.3614843,
+    "ast_hash": "66a52ff7a5fcfc51513706b18ec7fad1",
+    "semantic_hash": ""
+  },
+  "src/components/motion/MotionToggle.module.css": {
+    "mtime": 1797268417.2537098,
+    "seen": 1797268556.3614855,
+    "ast_hash": "8be1692bf875fd842a2dcd7cc722ff1c",
+    "semantic_hash": ""
+  },
+  "src/components/motion/MotionToggle.tsx": {
+    "mtime": 1797268417.2287116,
+    "seen": 1797268556.3614867,
+    "ast_hash": "fb50e32b79d2f5ca4ed10a5f87434b64",
+    "semantic_hash": ""
+  },
+  "src/components/motion/Reveal.tsx": {
+    "mtime": 1797268427.983116,
+    "seen": 1797268556.3614879,
+    "ast_hash": "1223e7f8bf8f754328a63bb4ad4f34f6",
+    "semantic_hash": ""
+  },
+  "src/lib/motion.ts": {
+    "mtime": 1797268417.178197,
+    "seen": 1797268556.3614953,
+    "ast_hash": "845b7f154f44223946ae353af879226f",
+    "semantic_hash": ""
+  },
+  "tests/e2e/motion.spec.ts": {
+    "mtime": 1797268460.4618318,
+    "seen": 1797268556.3615005,
+    "ast_hash": "32ab921ee2fcdece9d6ebd83efd81d57",
     "semantic_hash": ""
   },
   "package-lock.json": {

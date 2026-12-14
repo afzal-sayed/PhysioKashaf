@@ -22,5 +22,7 @@
   "20": "vite-tsconfig-paths",
   "21": ".prettierrc.json",
   "22": "eslint-config-next",
-  "23": "AGENTS.md"
+  "23": "AGENTS.md",
+  "24": "access.int.spec.ts",
+  "25": "dotenv"
 }

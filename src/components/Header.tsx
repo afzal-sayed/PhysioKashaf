@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { MotionToggle } from '@/components/motion/MotionToggle'
+
 import styles from './Header.module.css'
 
 export function Header({ name }: { name: string }) {
@@ -14,6 +16,7 @@ export function Header({ name }: { name: string }) {
           <Link href="/#faq">Questions</Link>
           <Link href="/#contact">Contact</Link>
         </nav>
+        <MotionToggle />
       </div>
     </header>
   )

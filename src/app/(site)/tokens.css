@@ -128,3 +128,8 @@ textarea {
     scroll-behavior: auto;
   }
 }
+
+.block {
+  padding: 48px 0;
+  min-height: 30vh;
+}
