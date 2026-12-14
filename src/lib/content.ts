@@ -11,30 +11,38 @@ import config from '@/payload.config'
  */
 const anon = { overrideAccess: false as const, user: null }
 
+/**
+ * Cached in production, refreshed by `revalidateTag` when content is published.
+ * Outside production the cache is skipped so edits made by scripts or seeds show at once.
+ */
+function cached<A extends unknown[], R>(fn: (...args: A) => Promise<R>, key: string[], tags: string[]) {
+  return process.env.NODE_ENV === 'production' ? unstable_cache(fn, key, { tags }) : fn
+}
+
 async function client() {
   return getPayload({ config: await config })
 }
 
-export const getPractice = unstable_cache(
+export const getPractice = cached(
   async () => (await client()).findGlobal({ slug: 'practice', depth: 0, ...anon }),
   ['practice'],
-  { tags: ['practice'] },
+  ['practice'],
 )
 
-export const getHome = unstable_cache(
+export const getHome = cached(
   async () => (await client()).findGlobal({ slug: 'home-page', depth: 2, ...anon }),
   ['home'],
-  { tags: ['home', 'services', 'media'] },
+  ['home', 'services', 'media'],
 )
 
-export const getServices = unstable_cache(
+export const getServices = cached(
   async () =>
     (await (await client()).find({ collection: 'services', depth: 1, limit: 100, sort: 'order', ...anon })).docs,
   ['services'],
-  { tags: ['services'] },
+  ['services'],
 )
 
-export const getService = unstable_cache(
+export const getService = cached(
   async (slug: string) =>
     (
       await (await client()).find({
@@ -46,17 +54,17 @@ export const getService = unstable_cache(
       })
     ).docs[0] ?? null,
   ['service'],
-  { tags: ['services'] },
+  ['services'],
 )
 
-export const getPosts = unstable_cache(
+export const getPosts = cached(
   async () =>
     (await (await client()).find({ collection: 'posts', depth: 1, limit: 50, sort: '-publishedAt', ...anon })).docs,
   ['posts'],
-  { tags: ['posts'] },
+  ['posts'],
 )
 
-export const getPost = unstable_cache(
+export const getPost = cached(
   async (slug: string) =>
     (
       await (await client()).find({
@@ -68,18 +76,18 @@ export const getPost = unstable_cache(
       })
     ).docs[0] ?? null,
   ['post'],
-  { tags: ['posts'] },
+  ['posts'],
 )
 
-export const getVideos = unstable_cache(
+export const getVideos = cached(
   async () =>
     (await (await client()).find({ collection: 'videos', depth: 1, limit: 50, sort: 'order', ...anon })).docs,
   ['videos'],
-  { tags: ['videos'] },
+  ['videos'],
 )
 
-export const getFaqs = unstable_cache(
+export const getFaqs = cached(
   async () => (await (await client()).find({ collection: 'faqs', depth: 0, limit: 100, sort: 'order', ...anon })).docs,
   ['faqs'],
-  { tags: ['faqs'] },
+  ['faqs'],
 )
