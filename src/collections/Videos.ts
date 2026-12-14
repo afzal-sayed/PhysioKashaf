@@ -23,6 +23,7 @@ export const Videos: CollectionConfig = {
       admin: { description: 'Shown first. The player loads only when a visitor taps it.' },
     },
     { name: 'videoUrl', type: 'text', required: true, admin: { description: 'Link to the video (https).' } },
+    { name: 'topic', type: 'text', index: true, admin: { description: 'Used for the filter on the videos page, e.g. Neck.' } },
     { name: 'order', type: 'number', required: true, defaultValue: 100 },
   ],
 }

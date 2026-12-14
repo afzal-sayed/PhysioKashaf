@@ -13,8 +13,10 @@ export function Header({ name }: { name: string }) {
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           <Link href="/#services">Services</Link>
-          <Link href="/#faq">Questions</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/media">Videos</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
         <MotionToggle />
       </div>

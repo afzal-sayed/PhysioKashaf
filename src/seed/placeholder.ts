@@ -74,12 +74,57 @@ export async function seedPlaceholders(payload: Payload) {
     if (found.docs[0]) continue
     await payload.create({
       collection: 'videos',
-      data: { title, thumbnail, videoUrl: 'https://example.com/placeholder-video', order: (i + 1) * 10, _status: 'published' },
+      data: { title, thumbnail, videoUrl: 'https://example.com/placeholder-video', topic: ['Neck', 'Back', 'Knee'][i], order: (i + 1) * 10, _status: 'published' },
     })
   }
 
+  // A draft that must never appear publicly (used by tests).
+  const draftSlug = 'draft-service-placeholder'
+  const draftService = await payload.find({ collection: 'services', where: { slug: { equals: draftSlug } }, limit: 1, draft: true })
+  if (!draftService.docs[0]) {
+    await payload.create({
+      collection: 'services',
+      data: { title: 'Draft service placeholder', slug: draftSlug, summary: 'Not published.', order: 900, _status: 'draft' },
+    })
+  }
+
+  const posts = [
+    { slug: 'placeholder-first-post', title: 'Placeholder first post: easing a stiff neck', status: 'published' as const },
+    { slug: 'placeholder-second-post', title: 'Placeholder second post: warming up before a run', status: 'published' as const },
+    { slug: 'placeholder-draft-post', title: 'Placeholder draft post', status: 'draft' as const },
+  ]
+  for (const [i, post] of posts.entries()) {
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: post.slug } }, limit: 1, draft: true })
+    if (found.docs[0]) continue
+    await payload.create({
+      collection: 'posts',
+      data: {
+        title: post.title,
+        slug: post.slug,
+        excerpt: 'Placeholder article text. The owner replaces this with a reviewed article.',
+        body: lexical('Placeholder paragraph one.', 'Placeholder paragraph two. General information only.'),
+        author: '[Author name]',
+        publishedAt: new Date(Date.UTC(2026, 11, 10 - i)).toISOString(),
+        reviewedAt: new Date(Date.UTC(2026, 11, 12 - i)).toISOString(),
+        sources: 'Placeholder source one\nPlaceholder source two',
+        coverImage: i === 0 ? hands : undefined,
+        _status: post.status,
+      },
+    })
+  }
+
+  // Topics for the video filter, added to videos created before topics existed.
+  for (const [title, topic] of [['Desk neck stretches', 'Neck'], ['Lifting without straining your back', 'Back'], ['Warming up your knees', 'Knee']]) {
+    const v = await payload.find({ collection: 'videos', where: { title: { equals: title } }, limit: 1, draft: true })
+    if (v.docs[0] && !v.docs[0].topic) await payload.update({ collection: 'videos', id: v.docs[0].id, data: { topic }, draft: false })
+  }
+
   // Touch the globals so they exist with their placeholder defaults.
-  await payload.updateGlobal({ slug: 'practice', data: {} })
+  const practice = await payload.findGlobal({ slug: 'practice' })
+  await payload.updateGlobal({
+    slug: 'practice',
+    data: practice.about ? {} : { about: lexical('Placeholder: a short note about the physiotherapist, their approach and experience.') },
+  })
   const home = await payload.findGlobal({ slug: 'home-page' })
   const stale = home.heroHeading === '[Hero heading]' || home.heroSubheading === '[Hero subheading]'
   await payload.updateGlobal({

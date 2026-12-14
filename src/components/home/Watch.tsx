@@ -1,15 +1,12 @@
 import { Reveal } from '@/components/motion/Reveal'
 import type { Video } from '@/payload-types'
 
-import { VideoRail, type RailVideo } from './VideoRail'
+import { VideoRail } from './VideoRail'
+import { toRailVideos } from './railVideos'
 import styles from './Watch.module.css'
 
 export function Watch({ videos }: { videos: Video[] }) {
-  const items: RailVideo[] = videos.flatMap((v) => {
-    const t = v.thumbnail
-    if (typeof t !== 'object' || !t.url || !t.width || !t.height) return []
-    return [{ id: String(v.id), title: v.title, videoUrl: v.videoUrl, thumb: { url: t.url, width: t.width, height: t.height, alt: t.alt } }]
-  })
+  const items = toRailVideos(videos)
   if (items.length === 0) return null
 
   return (

@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import type { Practice } from '@/payload-types'
 
 import styles from './Footer.module.css'
@@ -19,6 +21,14 @@ export function Footer({ practice }: { practice: Practice }) {
             ))}
           </ul>
         )}
+        <nav aria-label="Footer" className={styles.links}>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/media">Videos</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </nav>
         <p className={styles.small}>Information on this site is general and is not medical advice.</p>
       </div>
     </footer>

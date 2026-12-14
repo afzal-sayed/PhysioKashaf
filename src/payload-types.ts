@@ -210,6 +210,10 @@ export interface Service {
    * Optional. Without an image the service shows as text only.
    */
   image?: (number | null) | Media;
+  /**
+   * Optional. A general safety note is shown when left empty.
+   */
+  whenToSeeDoctor?: string | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -241,6 +245,18 @@ export interface Post {
   } | null;
   coverImage?: (number | null) | Media;
   publishedAt?: string | null;
+  /**
+   * Shown on every article. Health articles need a named author.
+   */
+  author: string;
+  /**
+   * When the content was last checked.
+   */
+  reviewedAt?: string | null;
+  /**
+   * One source per line.
+   */
+  sources?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -260,6 +276,10 @@ export interface Video {
    * Link to the video (https).
    */
   videoUrl: string;
+  /**
+   * Used for the filter on the videos page, e.g. Neck.
+   */
+  topic?: string | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -451,6 +471,7 @@ export interface ServicesSelect<T extends boolean = true> {
   summary?: T;
   body?: T;
   image?: T;
+  whenToSeeDoctor?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -467,6 +488,9 @@ export interface PostsSelect<T extends boolean = true> {
   body?: T;
   coverImage?: T;
   publishedAt?: T;
+  author?: T;
+  reviewedAt?: T;
+  sources?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -479,6 +503,7 @@ export interface VideosSelect<T extends boolean = true> {
   title?: T;
   thumbnail?: T;
   videoUrl?: T;
+  topic?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -560,6 +585,23 @@ export interface Practice {
   whatsapp?: string | null;
   registrationNumber?: string | null;
   address?: string | null;
+  qualifications?: string | null;
+  about?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  aboutImage?: (number | null) | Media;
   hours?:
     | {
         days: string;
@@ -609,6 +651,9 @@ export interface PracticeSelect<T extends boolean = true> {
   whatsapp?: T;
   registrationNumber?: T;
   address?: T;
+  qualifications?: T;
+  about?: T;
+  aboutImage?: T;
   hours?:
     | T
     | {

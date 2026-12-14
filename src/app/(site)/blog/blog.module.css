@@ -1,0 +1,22 @@
+.list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+
+.list h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+}
+
+.list h2 a {
+  display: inline-block;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.meta {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

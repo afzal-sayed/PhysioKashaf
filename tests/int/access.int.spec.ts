@@ -33,11 +33,11 @@ describe('access control', () => {
     })
     await payload.create({
       collection: 'posts',
-      data: { title: `Pub ${uid}`, slug: `post-pub-${uid}`, excerpt: 'e', _status: 'published' },
+      data: { title: `Pub ${uid}`, slug: `post-pub-${uid}`, excerpt: 'e', author: 'Test author', _status: 'published' },
     })
     await payload.create({
       collection: 'posts',
-      data: { title: `Draft ${uid}`, slug: `post-draft-${uid}`, excerpt: 'e', _status: 'draft' },
+      data: { title: `Draft ${uid}`, slug: `post-draft-${uid}`, excerpt: 'e', author: 'Test author', _status: 'draft' },
     })
     await payload.create({
       collection: 'enquiries',

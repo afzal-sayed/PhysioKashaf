@@ -1,0 +1,60 @@
+.page {
+  padding-top: 20px;
+  padding-bottom: 64px;
+}
+
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 0.9rem;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+
+.title {
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  margin: 8px 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  font-size: 1.15rem;
+  max-width: 60ch;
+}
+
+.body {
+  margin-top: 28px;
+  max-width: 70ch;
+}
+
+.body > * + * {
+  margin-top: 1em;
+}
+
+.body h2 {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin: 1.6em 0 0.4em;
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.3em;
+}
+
+.body a:not(:global(.btn)) {
+  color: inherit;
+  text-underline-offset: 3px;
+}

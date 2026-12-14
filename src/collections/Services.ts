@@ -24,6 +24,11 @@ export const Services: CollectionConfig = {
       relationTo: 'media',
       admin: { description: 'Optional. Without an image the service shows as text only.' },
     },
+    {
+      name: 'whenToSeeDoctor',
+      type: 'textarea',
+      admin: { description: 'Optional. A general safety note is shown when left empty.' },
+    },
     { name: 'order', type: 'number', required: true, defaultValue: 100, index: true },
   ],
 }
