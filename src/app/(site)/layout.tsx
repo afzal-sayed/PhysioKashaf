@@ -34,6 +34,10 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
     <html lang="en-IN" className={manrope.variable} data-motion="on" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+        <noscript>
+          {/* Without JavaScript every accordion answer is shown. */}
+          <style>{`[data-acc-panel]{grid-template-rows:1fr!important}[data-acc-panel]>div{visibility:visible!important}[data-acc-panel] [class*="inner"]{opacity:1!important}`}</style>
+        </noscript>
       </head>
       <body>
         <MotionProvider>
