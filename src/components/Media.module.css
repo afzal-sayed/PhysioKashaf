@@ -1,0 +1,25 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  /* skeleton shown until the image paints */
+  background: linear-gradient(135deg, var(--ph1), var(--ph2));
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  background: rgba(10, 46, 54, 0.75);
+  color: var(--on);
+}

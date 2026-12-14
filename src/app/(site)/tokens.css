@@ -1,0 +1,130 @@
+/* Theme "a" (teal) copied from design/prototype/index.html. */
+:root {
+  --body: var(--font-body), system-ui, sans-serif;
+  --head: var(--body);
+  --hw: 300;
+
+  --hero: #0a2e36;
+  --glow: #1f5f6b;
+  --on: #f1f5f4;
+  --pine: #0a2e36;
+  --mist: #f1f5f4;
+  --ink: #0e2429;
+  --gold: #cfe6e2;
+  --leaf: #d9e8e6;
+  --white: #fff;
+  --ph1: #3a7580;
+  --ph2: #0d3a44;
+
+  /* Motion tokens (used from Task 4) */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 180ms;
+  --mid: 320ms;
+  --slow: 700ms;
+
+  --bar-h: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font: 400 17px/1.6 var(--body);
+  background: var(--mist);
+  color: var(--ink);
+  overflow-x: hidden;
+  /* room for the fixed Call / WhatsApp / Book bar on phones */
+  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: var(--hw);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 11vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+  margin-bottom: 14px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--ink);
+  border: 0;
+  border-radius: 99px;
+  padding: 12px 26px;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 48px;
+  min-width: 48px;
+  cursor: pointer;
+}
+
+@media (min-width: 800px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

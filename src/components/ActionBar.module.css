@@ -1,0 +1,30 @@
+.bar {
+  position: fixed;
+  z-index: 6;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 8px;
+  padding: 8px;
+  background: var(--white);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(4, 25, 32, 0.35);
+}
+
+.bar :global(.btn) {
+  padding: 12px 6px;
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+.alt {
+  background: var(--leaf);
+}
+
+@media (min-width: 800px) {
+  .bar {
+    display: none;
+  }
+}
