@@ -22,3 +22,10 @@ Use a Neon project for staging and CI. Put its connection string in `.env` as `D
 ## Rules
 
 - No real patient data in any database used for development or tests.
+
+## Neon project
+
+- Org `org-divine-rain-34704876`, project `shiny-moon-53021116`, branch `br-red-term-biw7p889` (the default `production` branch).
+- `.neon` (git-ignored) links this folder to that branch. The branch connection string is in `.env` as `NEON_DATABASE_URL`; the app still uses the local `DATABASE_URL`.
+- The Neon MCP server is configured in `.mcp.json` (OAuth, no key stored). Skills `neon` and `neon-postgres` are in `.claude/skills/`.
+- Before pointing the app at Neon, create a dev branch (`neon checkout dev --create`) instead of writing to `production`.

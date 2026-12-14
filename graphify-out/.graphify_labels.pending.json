@@ -16,12 +16,11 @@
   "14": "scripts",
   "15": "Payload Blank Template",
   "16": "@playwright/test",
-  "17": "access.int.spec.ts",
-  "18": "react",
+  "17": ".mcp.json",
+  "18": "(site)/layout.tsx",
   "19": "Local development setup",
   "20": "vite-tsconfig-paths",
   "21": ".prettierrc.json",
   "22": "eslint-config-next",
-  "23": "AGENTS.md",
-  "24": "(site)/page.tsx"
+  "23": "AGENTS.md"
 }
