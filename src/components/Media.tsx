@@ -16,7 +16,7 @@ type Props = {
  * Renders a Payload media item with fixed dimensions so nothing shifts while it loads.
  * Renders nothing when there is no image, so a service without a photo is text only.
  */
-export function Media({ resource, priority = false, illustrative = false, sizes, className }: Props) {
+export function Media({ resource, priority = false, illustrative, sizes, className }: Props) {
   if (!resource || typeof resource !== 'object' || !resource.url || !resource.width || !resource.height) {
     return null
   }
@@ -35,7 +35,7 @@ export function Media({ resource, priority = false, illustrative = false, sizes,
         priority={priority}
         className={styles.img}
       />
-      {illustrative && <figcaption className={styles.label}>Illustrative image</figcaption>}
+      {(illustrative ?? resource.illustrative ?? false) && <figcaption className={styles.label}>Illustrative image</figcaption>}
     </figure>
   )
 }

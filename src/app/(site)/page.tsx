@@ -1,32 +1,34 @@
-import { Reveal } from '@/components/motion/Reveal'
-import { getPractice } from '@/lib/content'
+import { Approach } from '@/components/home/Approach'
+import { Book } from '@/components/home/Book'
+import { Faq } from '@/components/home/Faq'
+import { FirstVisit } from '@/components/home/FirstVisit'
+import { Hero } from '@/components/home/Hero'
+import { BodyMap } from '@/components/home/BodyMap'
+import { Services } from '@/components/home/Services'
+import { Statement } from '@/components/home/Statement'
+import { Watch } from '@/components/home/Watch'
+import { getFaqs, getHome, getPractice, getServices, getVideos } from '@/lib/content'
 
 export default async function HomePage() {
-  const practice = await getPractice()
+  const [home, practice, services, videos, faqs] = await Promise.all([
+    getHome(),
+    getPractice(),
+    getServices(),
+    getVideos(),
+    getFaqs(),
+  ])
 
   return (
-    <div className="wrap" style={{ paddingTop: 36 }}>
-      <h1>
-        {practice.name} Physiotherapy, {practice.city}
-      </h1>
-      <p>Placeholder home page. Content comes in later tasks.</p>
-      <div
-        aria-hidden="true"
-        data-parallax="30"
-        style={{ height: 120, borderRadius: 18, margin: '24px 0', background: 'linear-gradient(135deg, var(--ph1), var(--ph2))' }}
-      />
-      <Reveal as="section" className="block" id="services">
-        <h2>Services</h2>
-        <p>Placeholder. Services come from the admin in a later task.</p>
-      </Reveal>
-      <Reveal as="section" className="block" id="faq" delay={80}>
-        <h2>Questions</h2>
-        <p>Placeholder. The accordion arrives in Task 5.</p>
-      </Reveal>
-      <Reveal as="section" className="block" id="book" delay={80}>
-        <h2>Book an assessment</h2>
-        <p>The enquiry form arrives in a later task.</p>
-      </Reveal>
-    </div>
+    <>
+      <Hero home={home} />
+      <Statement />
+      <Approach />
+      <Services services={services} />
+      <BodyMap />
+      <FirstVisit />
+      <Watch videos={videos} />
+      <Faq faqs={faqs} />
+      <Book practice={practice} />
+    </>
   )
 }

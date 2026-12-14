@@ -11,7 +11,7 @@
   "9": "compilerOptions",
   "10": "dependencies",
   "11": "devDependencies",
-  "12": "content.ts",
+  "12": "(site)/page.tsx",
   "13": "package.json",
   "14": "scripts",
   "15": "Payload Blank Template",
@@ -24,6 +24,7 @@
   "22": "eslint-config-next",
   "23": "AGENTS.md",
   "24": "access.int.spec.ts",
-  "25": "Accordion.tsx",
-  "26": "ActionBar.tsx"
+  "25": "placeholder.ts",
+  "26": "ActionBar.tsx",
+  "27": "Watch.tsx"
 }

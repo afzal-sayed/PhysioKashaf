@@ -1,0 +1,32 @@
+.visit {
+  background: var(--leaf);
+  padding: 70px 0;
+}
+
+.visit ol {
+  list-style: none;
+  counter-reset: s;
+  margin-top: 30px;
+}
+
+.visit li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 2px solid var(--pine);
+}
+
+.visit li::before {
+  content: counter(s);
+  font-family: var(--head);
+  font-size: 3.4rem;
+  font-weight: var(--hw);
+  line-height: 1;
+}
+
+.visit h3 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}

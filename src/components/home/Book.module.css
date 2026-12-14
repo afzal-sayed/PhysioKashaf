@@ -1,0 +1,12 @@
+.book {
+  background: var(--pine);
+  color: var(--mist);
+  padding: 70px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}

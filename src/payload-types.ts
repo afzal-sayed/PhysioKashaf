@@ -166,6 +166,10 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  /**
+   * Shows the label "Illustrative image". Untick only for real photos with consent.
+   */
+  illustrative?: boolean | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -424,6 +428,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  illustrative?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

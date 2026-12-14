@@ -1,0 +1,19 @@
+.services {
+  padding: 72px 0;
+}
+
+.row {
+  display: grid;
+  gap: 14px;
+}
+
+.row > div > * + * {
+  margin-top: 0.9em;
+}
+
+@media (min-width: 800px) {
+  .row:has(figure) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}

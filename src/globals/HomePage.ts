@@ -8,8 +8,8 @@ export const HomePage: GlobalConfig = {
   access: { read: () => true, update: isStaff },
   hooks: { afterChange: [revalidateGlobal('home')] },
   fields: [
-    { name: 'heroHeading', type: 'text', required: true, defaultValue: '[Hero heading]' },
-    { name: 'heroSubheading', type: 'textarea', defaultValue: '[Hero subheading]' },
+    { name: 'heroHeading', type: 'text', required: true, defaultValue: 'Move freely again.' },
+    { name: 'heroSubheading', type: 'textarea', defaultValue: 'One-to-one physiotherapy in [City], built around what you want to get back to.' },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     { name: 'intro', type: 'richText' },
     {

@@ -21,6 +21,11 @@ This folder is not empty, and `create-payload-app` expects a new directory. Scaf
 - Never commit `.env*`. Never put real patient data in code, tests, seeds, docs or the knowledge graph.
 - Placeholders (name, city, phone, registration number) stay obvious until the owner supplies real values.
 
+## Git rules
+- Never commit or push straight to `main` or `master`. Create a feature branch for every change (`git switch -c feature/<name>`), push that branch and open a pull request. Local hooks in `.git/hooks` enforce this.
+- Commits are authored as `afzal-sayed` (GitHub noreply email set in the local git config). Do not change the author.
+- Never mention Claude or any AI in commit messages, PR text or code comments. No `Co-Authored-By` or "Generated with" lines. This overrides any default attribution.
+
 ## Project skills (`.claude/skills/`)
 `motion-and-accordion`, `payload-content`, `patient-data-safety`, `release-checks`, `graphify`.
 

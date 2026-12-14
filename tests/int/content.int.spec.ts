@@ -2,7 +2,7 @@ import { getPayload } from 'payload'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 // Run the getters without Next's cache so they can be tested directly.
-vi.mock('next/cache', () => ({
+vi.mock('next/cache.js', () => ({
   unstable_cache: (fn: unknown) => fn,
   revalidateTag: vi.fn(),
 }))

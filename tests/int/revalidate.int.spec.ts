@@ -1,9 +1,9 @@
 import { getPayload } from 'payload'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('next/cache', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }))
+vi.mock('next/cache.js', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }))
 
-import { revalidateTag } from 'next/cache'
+import { revalidateTag } from 'next/cache.js'
 import config from '@/payload.config'
 
 const uid = Date.now().toString(36)
