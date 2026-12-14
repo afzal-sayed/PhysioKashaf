@@ -4,10 +4,13 @@ import React from 'react'
 import { ActionBar } from '@/components/ActionBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { MotionProvider } from '@/components/motion/MotionProvider'
 import { getPractice } from '@/lib/content'
+import { motionInitScript } from '@/lib/motion'
 
 import './tokens.css'
 import './skip.css'
+import './motion.css'
 
 // One self-hosted variable font file; CSS uses weights 300, 400 and 600.
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -28,8 +31,12 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const practice = await getPractice()
 
   return (
-    <html lang="en-IN" className={manrope.variable}>
+    <html lang="en-IN" className={manrope.variable} data-motion="on" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+      </head>
       <body>
+        <MotionProvider>
         <a className="skip" href="#main">
           Skip to content
         </a>
@@ -39,6 +46,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         </main>
         <Footer practice={practice} />
         <ActionBar phone={practice.phone} whatsapp={practice.whatsapp} />
+        </MotionProvider>
       </body>
     </html>
   )

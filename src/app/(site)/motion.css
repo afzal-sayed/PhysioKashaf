@@ -1,0 +1,36 @@
+/* Reveal: transform and opacity only. Visible by default; hidden only after JS marks it. */
+[data-reveal] {
+  transition:
+    opacity var(--slow) var(--ease) var(--d, 0ms),
+    transform var(--slow) var(--ease) var(--d, 0ms);
+}
+
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Hover and press feedback with CSS only */
+.btn {
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Motion off (button or system setting): nothing animates, everything shows. */
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='off'] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
