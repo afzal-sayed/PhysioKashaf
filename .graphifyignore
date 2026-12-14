@@ -1,0 +1,18 @@
+.env*
+node_modules/
+.next/
+_scaffold/
+graphify-out/
+# never index data or uploads
+media/
+uploads/
+backups/
+exports/
+data/
+*.sql
+*.dump
+*.csv
+*.xlsx
+# agent files and the throwaway prototype
+.claude/
+design/

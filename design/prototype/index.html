@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physio home page prototype</title>
+<meta name="claude:search" content="A prototype home page for a physiotherapy practice with placeholder details. Visitors drag an arm to see its range of motion, tap a body map and try a demo booking. Pine green and marigold, with scroll motion that can be switched off.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Urbanist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mist:#e9f1f2;--pine:#082a34;--ink:#0b2127;--gold:#f4ac32;--leaf:#bcd9dd;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 17px/1.6 var(--body);background:var(--mist);color:var(--ink);overflow-x:hidden;padding-bottom:76px}
+h1,h2,h3{line-height:1.02;letter-spacing:-.025em}
+h2{font-size:clamp(2rem,6vw,3.6rem);margin-bottom:14px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:14px 26px;font-weight:700;text-decoration:none;cursor:pointer;min-height:48px;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(min-width:800px){body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.still *{transition:none!important}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--on)}
+header .wrap{display:flex;gap:18px;align-items:center;min-height:62px}
+header b{margin-right:auto;font-size:1.1rem}
+header a{color:inherit;text-decoration:none;display:none}
+#motion{background:none;border:1px solid currentColor;color:var(--on);border-radius:99px;padding:8px 14px;font-size:.85rem;cursor:pointer}
+@media(min-width:800px){header a{display:inline}}
+.hero{background:radial-gradient(120% 90% at 75% 20%,var(--glow),var(--hero) 62%);color:var(--on);position:relative;overflow:hidden;padding:36px 0 56px}
+.rings{position:absolute;right:-220px;top:-160px;width:760px;opacity:.14;pointer-events:none}
+.word{position:absolute;left:50%;top:-.12em;transform:translateX(-50%);font-size:34vw;font-weight:700;line-height:1;letter-spacing:-.06em;white-space:nowrap;background:linear-gradient(color-mix(in srgb,var(--on) 24%,transparent),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none}
+.hero .wrap{padding-top:9vw;position:relative;display:grid;gap:24px;align-items:center}
+h1{font-size:clamp(3rem,11vw,6.4rem)}
+.hero p{max-width:34ch;margin:18px 0 26px;font-size:1.15rem}
+.proto{font-size:.85rem;opacity:.75;margin-top:18px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+</style>
+<header><div class="wrap"><b>Your Name (PT)</b><a href="#pain">Where it hurts</a><a href="#services">Services</a><a href="#watch">Watch</a><button id="motion" type="button" aria-pressed="false">Motion: on</button></div></header>
+<div class="hero">
+<svg class="rings" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#bcd9dd" stroke-width="2"><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="160"/><circle cx="300" cy="300" r="230"/><circle cx="300" cy="300" r="295" stroke-dasharray="4 14"/></svg>
+<div class="wrap">
+<div class="intro">
+<div class="ph hero-ph" data-label="Illustrative image"><picture><source media="(max-width:799px)" srcset="img/hero-m.webp" width="550" height="1024"><img src="img/hero.webp" width="1536" height="1024" alt="A woman stretching her shoulder" fetchpriority="high"></picture></div>
+<div class="word" aria-hidden="true">move</div>
+<h1 id="h">Move freely again.</h1>
+<p id="sub">One-to-one physiotherapy in Your City, built around what you want to get back to.</p>
+<a class="btn" href="#book">Book an assessment</a>
+<div class="proto">Prototype. Name, city, photo and appointment times are placeholders.</div>
+</div>
+</div>
+</div>
+<style>
+.line{display:block;width:100%;height:110px}
+#pain{padding:30px 0 70px}
+.map{display:grid;gap:24px;align-items:center;margin-top:24px}
+.body{position:relative;width:260px;margin:auto}
+.body svg{width:100%;display:block}
+.spot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:3px solid var(--pine);background:var(--white);cursor:pointer;transition:background .2s,transform .2s}
+.spot::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--pine)}
+.spot[aria-pressed=true]{background:var(--gold);transform:translate(-50%,-50%) scale(1.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:2px solid var(--pine);background:none;border-radius:99px;padding:9px 18px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--pine);color:var(--mist)}
+.panel{background:var(--white);border-radius:28px;padding:28px}
+.panel h3{font-size:2rem;margin-bottom:10px}
+.panel ul{margin:10px 0 20px 20px}
+.warn{font-size:.9rem;margin-top:16px;border-left:4px solid var(--gold);padding-left:12px}
+@media(min-width:800px){.map{grid-template-columns:.8fr 1.2fr}}
+</style>
+<style>
+.hero-ph{display:block;position:absolute;inset:0;z-index:-2}
+.intro{position:relative;isolation:isolate;margin:0 -20px;padding:0 20px 32px;min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:flex-end}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,var(--hero) 78%);background:linear-gradient(transparent 25%,color-mix(in srgb,var(--hero) 88%,transparent) 65%,var(--hero))}
+.hero{padding:0}.hero .wrap{display:block;padding-top:0}.intro .word{top:16%}
+@media(min-width:800px){.intro{margin:0;padding:0 0 64px;min-height:88vh}.hero-ph,.intro::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}.intro .btn{align-self:flex-start}.intro .word{font-size:28vw}}
+#band{background:var(--pine);color:var(--mist);padding:48px 0}
+#band p{font:var(--hw) clamp(1.5rem,4.5vw,2.5rem)/1.3 var(--head);max-width:24ch}
+#band ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+#band li{border-top:1px solid currentColor;padding-top:12px;font-size:.95rem}
+#approach,#services,#faq{padding:72px 0}
+.layer{position:relative;width:100%;aspect-ratio:1/1;max-width:520px;margin:32px auto}
+.layer .shot{position:absolute;border-radius:20px}
+.layer .shot:nth-child(1){left:0;top:0;width:66%;height:72%}
+.layer .shot:nth-child(2){right:0;top:28%;width:48%;height:54%;box-shadow:0 0 0 8px var(--mist)}
+.layer .shot:nth-child(3){left:16%;bottom:0;width:46%;height:32%;box-shadow:0 0 0 8px var(--mist)}
+@media(min-width:860px){.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+.two p{margin-bottom:20px}
+details{border-top:1px solid currentColor}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font:var(--hw) clamp(1.5rem,5vw,2.4rem)/1.15 var(--head)}
+summary::after{content:"+";font-family:var(--body);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details>div{padding-bottom:24px;display:grid;gap:14px}
+details .shot{aspect-ratio:16/9;min-height:0;border-radius:18px}
+@media(min-width:800px){details>div{grid-template-columns:1fr 1fr;align-items:center}#faq details>div{grid-template-columns:1fr}}
+#faq summary{font-size:1.25rem}
+</style>
+<section id="band"><div class="wrap"><p>Getting you back to the movements your day depends on, with treatment in the clinic and practice at home.</p>
+<ul><li>One-to-one sessions</li><li>A written home plan</li><li>Progress you can see</li></ul></div></section>
+<section id="approach"><div class="wrap two"><div class="layer"><div class="shot ph" data-label="Illustrative image"><img src="img/hands.webp" width="720" height="900" alt="A therapist supporting a shoulder during assessment" loading="lazy"></div><div class="shot ph" data-label="Illustrative image"><img src="img/band.webp" width="1200" height="800" alt="An older woman doing a seated leg exercise with a band" loading="lazy"></div></div>
+<div><h2>Treat the cause, then build strength</h2><p>We start by finding which movements hurt and why. Then we combine hands-on care with exercises you can keep up.</p><a class="btn" href="#visit">See your first visit</a></div></div></section>
+<section id="services"><div class="wrap"><h2>How I can help</h2>
+<details name="s"><summary>Back and neck pain</summary><div><p>Assessment of posture, movement and strength, with a plan for work and sleep.</p></div></details>
+<details open name="s"><summary>Sports injuries</summary><div><div class="shot ph" data-label="Illustrative image"><img src="img/hero.webp" width="1536" height="1024" alt="A woman doing an overhead stretch" loading="lazy"></div><p>Staged return to running, lifting or play.</p></div></details>
+<details name="s"><summary>Recovery after surgery</summary><div><p>Range and strength work, following your surgeon's guidance.</p></div></details>
+<details name="s"><summary>Mobility for older adults</summary><div><div class="shot ph" data-label="Illustrative image"><img src="img/band.webp" width="1200" height="800" alt="An older woman exercising with a resistance band" loading="lazy"></div><p>Balance, walking and everyday tasks.</p></div></details></div></section>
+<section id="pain"><div class="wrap">
+<h2>Where does it hurt?</h2>
+<p>Tap a spot to see what an assessment would look at.</p>
+<div class="map">
+<div class="body" id="spots">
+<svg viewBox="0 0 260 480" aria-hidden="true"><g stroke="#bcd9dd" stroke-linecap="round" fill="none"><path d="M130 110V250" stroke-width="84"/><path d="M84 112L48 260M176 112L212 260" stroke-width="30"/><path d="M108 265L102 450M152 265L158 450" stroke-width="38"/></g><circle cx="130" cy="42" r="34" fill="#bcd9dd"/></svg>
+</div>
+<div><div class="chips" id="chips"></div><div class="panel" aria-live="polite"><h3 id="pt"></h3><p>An assessment usually checks:</p><ul id="pl"></ul><button class="btn" id="pb" type="button">Book for this</button><p class="warn">Sudden weakness or numbness, or severe pain after a fall, needs a doctor urgently.</p></div></div>
+</div></div></section>
+<style>
+#visit{background:var(--leaf);padding:70px 0}
+ol{list-style:none;counter-reset:s;margin-top:30px}
+ol li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-top:2px solid var(--pine)}
+ol li::before{content:counter(s);font-size:3.4rem;font-weight:700;line-height:1}
+ol h3{font-size:1.6rem;margin-bottom:6px}
+</style>
+<section id="visit"><div class="wrap"><h2>What happens at your first visit</h2>
+<ol><li><div><h3>We talk</h3><p>Your pain, your day, and what you want to get back to doing.</p></div></li><li><div><h3>We measure</h3><p>Movement, strength and the activities that hurt.</p></div></li><li><div><h3>You get a plan</h3><p>Treatment in the clinic and a few exercises for home.</p></div></li></ol></div></section>
+<style>
+#watch{padding:70px 0}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px}
+.vid{flex:0 0 min(78%,330px);scroll-snap-align:start;border:0;border-radius:24px;aspect-ratio:4/5;background:var(--pine);color:var(--mist);text-align:left;padding:24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .25s}
+.vid:nth-child(2){background:var(--gold);color:var(--ink)}
+.vid:hover{transform:translateY(-8px)}
+.vid i{font-style:normal;width:56px;height:56px;border-radius:50%;background:var(--white);color:var(--pine);display:grid;place-items:center}
+.vid span{font-size:1.7rem;font-weight:700;line-height:1.1}
+</style>
+<section id="watch"><div class="wrap"><h2>Watch and try</h2><p>Your reels and videos will sit here. Each player loads only when tapped.</p>
+<div class="rail"><button class="vid" type="button"><i aria-hidden="true">▶</i><span>Desk neck stretches</span></button><button class="vid" type="button"><i aria-hidden="true">▶</i><span>Lifting without straining your back</span></button><button class="vid" type="button"><i aria-hidden="true">▶</i><span>Warming up your knees</span></button></div></div></section>
+<section id="faq"><div class="wrap"><h2>Before you book</h2>
+<details name="f"><summary>Do I need a doctor's referral?</summary><div><p>Placeholder: state your own policy here.</p></div></details>
+<details name="f"><summary>What should I wear?</summary><div><p>Loose clothing that lets the painful area move and be seen.</p></div></details>
+<details name="f"><summary>How many sessions will I need?</summary><div><p>It depends on what the assessment finds. We review the plan as you progress.</p></div></details></div></section>
+<style>
+#book{background:var(--pine);color:var(--mist);padding:70px 0}
+#book label{display:block;margin:20px 0 8px}
+#why{width:100%;max-width:420px;padding:12px;border-radius:12px;border:0;background:var(--white);color:var(--ink)}
+#slots .chip{border-color:var(--leaf)}
+#slots .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#done{margin-top:18px;min-height:28px;font-weight:700}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;padding:10px;background:var(--white)}
+.bar .btn{padding:12px 6px;text-align:center;border-radius:14px}
+.bar button{background:var(--leaf)}
+@media(min-width:800px){.bar{display:none}}
+</style>
+<section id="book"><div class="wrap"><h2>Pick a time</h2><p>Sample times for this prototype.</p>
+<label for="why">What should we look at?</label><select id="why"></select>
+<label id="sl">Tomorrow</label><div class="chips" id="slots" role="group" aria-labelledby="sl"></div>
+<button class="btn" id="go" type="button">Confirm appointment</button><div id="done" role="status"></div></div></section>
+<style>
+.hero .wrap{isolation:isolate}.word{z-index:-1}
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--ph1),var(--ph2))}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-100%);animation:sk 1.2s infinite}
+@keyframes sk{to{transform:translateX(100%)}}
+.ph.ready::after{display:none}
+.ph.ready::before{content:attr(data-label);position:absolute;right:16px;top:16px;font-size:.8rem;color:#fff;border:1px dashed #fff;border-radius:99px;padding:6px 12px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-ph{display:none}
+@media(max-width:799px){
+body{padding-bottom:0}
+header .wrap{min-height:56px}
+.hero{padding:0 0 40px}
+.hero .wrap{padding-top:0;gap:28px}
+.intro{position:relative;margin:0 -20px;padding:0 20px 28px;min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.hero-ph{display:block;position:absolute;inset:0;z-index:-2}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,var(--hero) 78%);background:linear-gradient(transparent 25%,color-mix(in srgb,var(--hero) 88%,transparent) 65%,var(--hero))}
+.word{top:18%;font-size:40vw}
+h1{font-size:clamp(2.9rem,14vw,4.6rem)}
+.intro .btn{display:block;text-align:center}
+.collage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px;scroll-padding:0 20px}
+.collage .shot{flex:0 0 82%;scroll-snap-align:start;aspect-ratio:4/5}
+.bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;box-shadow:0 10px 30px rgba(4,25,32,.35);transition:transform .35s,visibility .35s}
+.bar.away{transform:translateY(160%);visibility:hidden}
+footer{height:96px;background:var(--pine)}
+}
+</style>
+<footer></footer>
+<nav class="bar" aria-label="Quick actions"><button class="btn" type="button" data-n="Call">Call</button><button class="btn" type="button" data-n="WhatsApp">WhatsApp</button><a class="btn" href="#book">Book</a></nav>
+<style>
+:root{--body:"Manrope",system-ui,sans-serif;--head:var(--body);--hw:300;--hero:#0a2e36;--glow:#1f5f6b;--on:#f1f5f4;--pine:#0a2e36;--mist:#f1f5f4;--ink:#0e2429;--gold:#cfe6e2;--leaf:#d9e8e6;--ph1:#3a7580;--ph2:#0d3a44}
+[data-t=b]{--body:"Manrope",system-ui,sans-serif;--head:"Newsreader",Georgia,serif;--hw:300;--hero:#f6f6f4;--glow:#fff;--on:#1d1a22;--pine:#2c1f35;--mist:#f6f6f4;--ink:#1d1a22;--gold:#d8c8e2;--leaf:#e9e5ec;--ph1:#8d7b99;--ph2:#3d2c48}
+[data-t=c]{--body:"Urbanist",system-ui,sans-serif;--head:var(--body);--hw:500;--hero:#101214;--glow:#22262b;--on:#f4f5f6;--pine:#16191d;--mist:#f4f5f6;--ink:#121417;--gold:#9db8ff;--leaf:#e1e5ec;--ph1:#4a515c;--ph2:#1b1f25}
+h1,h2,h3,ol li::before,.vid span{font-family:var(--head);font-weight:var(--hw)!important;letter-spacing:-.03em}
+[data-t=b] .word,[data-t=c] .word,[data-t=b] .rings{display:none}
+[data-t=b] .intro .hero-ph+.word+h1,[data-t=b] h1{line-height:1.05}
+.btn{font-weight:600}
+.styles[hidden]{display:none}
+.styles{position:fixed;right:10px;top:68px;z-index:7;display:flex;gap:4px;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.styles button{border:0;background:none;color:#111;border-radius:99px;padding:8px 12px;font-size:.85rem;cursor:pointer;min-height:40px}
+.styles button[aria-pressed=true]{background:#111;color:#fff}
+</style>
+
+<style>
+/* iPhone: notch, home bar, tap flash, no zoom on the select */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+header{padding-top:env(safe-area-inset-top)}
+header .wrap,.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.styles{top:calc(68px + env(safe-area-inset-top))}
+select{font-size:16px;-webkit-appearance:none;appearance:none}
+summary::-webkit-details-marker{display:none}
+button,summary,.btn{touch-action:manipulation}
+@supports not (height:100svh){.intro{min-height:calc(100vh - 56px)}}
+@supports not (color:color-mix(in srgb,red,red)){.word{background:linear-gradient(rgba(255,255,255,.2),transparent 85%);-webkit-background-clip:text}}
+</style>
+<style>
+.ph.hero-ph{display:block;position:absolute;inset:0}
+@media(min-width:800px){.ph.hero-ph{left:calc(50% - 50vw);right:calc(50% - 50vw)}}
+.ph img{object-position:50% 20%}
+.ph.ready::before{z-index:1;top:auto;right:auto;left:12px;bottom:12px;background:rgba(0,0,0,.55);border:0;font-size:.7rem;padding:4px 10px}
+.hero-ph.ready::before{left:auto;right:16px;top:12px;bottom:auto}
+.intro .word,.rings{display:none}
+.layer .shot:nth-child(1){width:64%;height:78%}
+.layer .shot:nth-child(2){top:auto;bottom:0;width:66%;height:48%}
+.layer .shot:nth-child(2) img{object-position:40% 50%}
+.layer .shot:nth-child(2).ready::before{left:auto;right:12px}
+details .shot{aspect-ratio:3/2}
+details>div>p:only-child{grid-column:1/-1}
+@media(max-width:799px){.ph picture img{object-position:50% 0}}
+@media(min-width:800px){.intro::before{background:linear-gradient(transparent 70%,var(--hero)),linear-gradient(90deg,var(--hero) 15%,transparent 68%)}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ctx=null;
+const areas=[['Neck',130,86,['How far you can turn and tilt','Posture during work and sleep','Arm symptoms such as tingling']],['Shoulder',176,116,['How high and far you can reach','Strength around the shoulder blade','Which movements hurt']],['Lower back',130,218,['Bending and straightening','Hip and trunk strength','How you sit and lift']],['Knee',155,355,['Bend and straighten range','Walking and stair pattern','Thigh and hip strength']],['Ankle',103,440,['Ankle range and swelling','Balance on one leg','Footwear and walking']]];
+function pick(i){const [n,,,l]=areas[i];$('#pt').textContent=n;$('#pl').replaceChildren(...l.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
+document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===i));$('#why').value=n}
+areas.forEach(([n,x,y],i)=>{$('#why').add(new Option(n));
+const s=document.createElement('button');s.type='button';s.className='spot';s.dataset.a=i;s.style.left=x/2.6+'%';s.style.top=y/4.8+'%';s.setAttribute('aria-label',n);s.onclick=()=>pick(i);$('#spots').append(s);
+const c=document.createElement('button');c.type='button';c.className='chip';c.dataset.a=i;c.textContent=n;c.onclick=()=>pick(i);$('#chips').append(c)});
+pick(2);
+$('#pb').onclick=()=>$('#book').scrollIntoView();
+let slot='';
+['10:00 am','11:30 am','4:00 pm','6:30 pm'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{slot=t;document.querySelectorAll('#slots .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#done').textContent=''};$('#slots').append(b)});
+$('#go').onclick=()=>{$('#done').textContent=slot?`✓ ${$('#why').value} at ${slot}. Demo only, nothing was booked.`:'Choose a time first.';if(slot&&window.gsap&&ctx)gsap.from('#done',{scale:.8,duration:.5,ease:'back.out(3)'})};
+document.querySelectorAll('.vid').forEach(v=>v.onclick=()=>{v.querySelector('span').textContent='Video player loads here'});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{b.textContent='Add number';setTimeout(()=>b.textContent=b.dataset.n,1500)});
+function motion(on){if(ctx){ctx.revert();ctx=null}
+document.documentElement.classList.toggle('still',!on);$('#motion').textContent='Motion: '+(on?'on':'off');$('#motion').setAttribute('aria-pressed',!on);
+if(!on||!window.gsap||!window.ScrollTrigger)return
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+ctx=gsap.context(()=>{
+gsap.from('h1, .hero p',{y:24,duration:.8,stagger:.12,ease:'power3.out'});
+gsap.from('ol li',{x:-50,opacity:.2,stagger:.2,scrollTrigger:{trigger:'ol',start:'top 85%',end:'top 35%',scrub:true}});
+if(matchMedia('(min-width:800px)').matches)gsap.utils.toArray('.layer .shot').forEach(e=>gsap.from(e,{clipPath:'inset(18% 12% 18% 12% round 22px)',ease:'none',scrollTrigger:{trigger:e,start:'top 95%',end:'top 55%',scrub:true}}));
+if(matchMedia('(min-width:860px) and (pointer:fine)').matches){gsap.to('.word',{yPercent:45,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});gsap.to('.rings',{y:220,rotate:40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+})}
+document.querySelectorAll('.ph').forEach(e=>{const i=e.querySelector('img'),d=()=>e.classList.add('ready');if(!i||i.complete)d();else{i.onload=d;i.onerror=d}});
+new IntersectionObserver(([e])=>{$('.bar').classList.toggle('away',e.isIntersecting)}).observe($('.hero .intro .btn'));
+const copy={a:['Move freely again.','One-to-one physiotherapy in Your City, built around what you want to get back to.'],b:['Careful hands, and a clear plan.','Unhurried assessment and treatment in Your City. You leave knowing what we found and what happens next.'],c:['Get back to your game.','Physiotherapy in Your City for people who want to run, lift and play again.']};
+function theme(k){document.documentElement.dataset.t=k;$('#h').textContent=copy[k][0];$('#sub').textContent=copy[k][1];document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k))}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>theme(b.dataset.s));theme('a');
+let on=!R;
+$('#motion').onclick=()=>{on=!on;motion(on)};
+motion(on);
+</script>
+</body>
+</html>
