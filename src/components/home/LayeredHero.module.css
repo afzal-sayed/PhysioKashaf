@@ -12,29 +12,44 @@
     linear-gradient(180deg, #0c3a45, var(--night));
 }
 
+/* Phones: the word runs across the top and the person stands below it.
+   --fs fits any word: a light Manrope letter is about 0.45em wide on average. */
+.stage {
+  --room: 91vw;
+  --fs: 17vw;
+}
+
 .word {
+  --fs: min(calc(var(--room) / (var(--len) * 0.45)), 24vw);
   position: absolute;
   z-index: 1;
-  top: 4.5%;
+  top: 10px;
   left: 0;
   right: 0;
-  text-align: center;
+  display: grid;
+  justify-content: center;
   font-weight: 300;
-  font-size: 33vw;
-  line-height: 0.82;
-  letter-spacing: -0.07em;
+  font-size: var(--fs);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
   user-select: none;
   pointer-events: none;
 }
 
 .word span {
-  display: block;
-  padding: 0.04em 0.07em 0.16em 0;
-  margin-bottom: -0.16em;
+  display: inline-block;
+  padding: 0 0.07em 0.22em 0;
   color: transparent;
-  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.12) 92%);
+  grid-area: 1 / 1;
+  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.5) 60%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+.word .tint {
+  opacity: 0;
+  background-image: linear-gradient(180deg, #a4fff1 20%, #2fd0c0 60%);
 }
 
 .arc {
@@ -55,11 +70,11 @@
 .person {
   position: absolute;
   z-index: 2;
-  top: 5%;
+  top: calc(var(--fs) + 2px);
   left: 50%;
-  height: 100%;
+  height: calc(100% - var(--fs) + 40px);
   aspect-ratio: 550 / 1024;
-  margin-left: -48%;
+  transform: translateX(-46%);
 }
 
 .person img {
@@ -82,7 +97,7 @@
 .label {
   position: absolute;
   z-index: 4;
-  top: 12px;
+  top: calc(var(--fs) + 30px); /* below the word, never on it */
   right: 16px;
   padding: 4px 10px;
   border-radius: 99px;
@@ -108,7 +123,7 @@
 }
 
 .copy h1 {
-  font-size: clamp(2.5rem, 11.5vw, 5rem);
+  font-size: clamp(2.05rem, 10.4vw, 5rem);
 }
 
 .copy p {
@@ -116,34 +131,41 @@
   font-size: 1.1rem;
 }
 
-@media (min-width: 800px) {
-  .word {
-    top: 5%;
-    font-size: 18.4vw;
-    line-height: 1;
-    white-space: nowrap;
+@media (min-width: 800px) and (min-aspect-ratio: 11 / 10) {
+  /* Wide screens: the word takes the left two thirds, the person the right third. */
+  .stage {
+    --room: 63vw;
+    /* the word lingers as you scroll, and has changed colour well before it leaves */
+    --drift: 45vh;
+    --tint-by: 22vh;
   }
-  .word span {
-    display: inline-block;
-    margin: 0;
-    padding: 0 0.04em 0.18em 0;
-    margin-right: -0.09em;
+  .word {
+    top: 7%;
+    left: 2vw;
+    justify-content: start;
   }
   .arc {
     width: min(74vw, 118vh);
     left: auto;
     right: -7vw;
-    top: 14%;
+    top: 27%;
+  }
+  .label {
+    top: 12px;
   }
   .person {
     left: auto;
-    right: 9vw;
-    top: 2%;
-    margin: 0;
-    height: 108%;
+    right: 2vw;
+    top: auto;
+    bottom: -8%;
+    transform: none;
+    /* never wider than 38vw, so it stays clear of the word */
+    height: min(108%, 70vw);
   }
   .stage::after {
-    inset: 0;
+    /* starts below the word so its first letters stay bright */
+    inset: 34% 0 0;
+    mask-image: linear-gradient(transparent, #000 30%);
     background:
       linear-gradient(transparent 72%, var(--night) 98%),
       linear-gradient(75deg, rgba(4, 23, 28, 0.82) 8%, transparent 46%);
