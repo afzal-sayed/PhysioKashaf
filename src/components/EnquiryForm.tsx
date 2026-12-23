@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 
 import { enquiryAction } from '@/app/(site)/actions/enquiry'
 
 import { Arc } from './Arc'
 import type { EnquiryResult } from '@/lib/enquiry'
+import { parseEnquiry } from '@/lib/enquirySchema'
 
 import styles from './EnquiryForm.module.css'
 
@@ -19,7 +20,7 @@ async function sendSafely(previous: EnquiryResult | null, data: FormData): Promi
     return {
       ok: false,
       errors: { form: 'We could not send your enquiry. Please check your connection and try again, or call us.' },
-      values: { name: text('name'), phone: text('phone'), message: text('message') },
+      values: { name: text('name'), phone: text('phone'), message: text('message'), consent: data.has('consent') },
     }
   }
 }
@@ -33,7 +34,10 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
   )
   const [state, formAction, pending] = useActionState(ready ? sendSafely : enquiryAction, null)
   const formRef = useRef<HTMLFormElement>(null)
-  const errors = state && !state.ok ? state.errors : {}
+  // Fields put right since the last try. They count only for the answer they belong to.
+  const [corrected, setCorrected] = useState<{ state: EnquiryResult | null; fields: string[] }>({ state: null, fields: [] })
+  const fixed = corrected.state === state ? corrected.fields : []
+  const errors = state && !state.ok ? Object.fromEntries(Object.entries(state.errors).filter(([k]) => !fixed.includes(k))) : {}
   const values = state && !state.ok ? state.values : undefined
   const sent = state?.ok === true
 
@@ -46,13 +50,19 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
 
   // The arc follows how many of the four fields are filled in.
   const [filled, setFilled] = useState(0)
-  function track() {
-    const data = new FormData(formRef.current!)
+  function track(event: FormEvent<HTMLFormElement>) {
+    const data = new FormData(event.currentTarget)
     setFilled(['name', 'phone', 'message', 'consent'].filter((k) => String(data.get(k) ?? '').trim()).length)
+
+    // An error goes as soon as its field is right. New errors wait until the visitor sends the form.
+    const field = (event.target as HTMLInputElement).name
+    if (!errors[field]) return
+    const check = parseEnquiry(Object.fromEntries([...data].map(([k, v]) => [k, String(v)])))
+    if (check.ok || !check.errors[field]) setCorrected({ state, fields: [...fixed, field] })
   }
   const done = sent && filled === 0 ? 4 : filled
 
-  const fieldKey = values ? `${values.name}|${values.phone}|${values.message}` : sent ? 'sent' : 'new'
+  const fieldKey = values ? `${values.name}|${values.phone}|${values.message}|${values.consent}` : sent ? 'sent' : 'new'
 
   return (
     <form ref={formRef} action={formAction} className={styles.form} noValidate onInput={track} onReset={() => setFilled(0)}>
@@ -143,11 +153,12 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
         </label>
       </div>
 
-      <div className={styles.consent}>
+      <div className={styles.consent} key={`c-${fieldKey}`}>
         <input
           id="enq-consent"
           name="consent"
           type="checkbox"
+          defaultChecked={values?.consent ?? false}
           aria-invalid={errors.consent ? true : undefined}
           aria-describedby={errors.consent ? 'enq-consent-err' : undefined}
         />

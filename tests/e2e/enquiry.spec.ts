@@ -127,3 +127,44 @@ test('a dropped connection keeps the page and the typed text, and says what to d
   await expect(form.getByLabel('Your name')).toHaveValue('Keep Me')
   await expect(page.locator('h1')).toBeVisible()
 })
+
+test('a short message says how much to write, and the error goes once that field is right', async ({ page }) => {
+  await open(page)
+  const form = await fill(page, { message: 'abcd', phone: '12345' })
+  await form.getByRole('button', { name: /send enquiry/i }).click()
+  const message = form.getByLabel(/how can we help/i)
+  await expect(form.getByText(/at least 5 characters/i)).toBeVisible()
+  await expect(message).toHaveAttribute('aria-invalid', 'true')
+
+  await message.fill('abc')
+  await expect(form.getByText(/at least 5 characters/i)).toBeVisible()
+  await message.fill('invented question')
+  await expect(form.getByText(/at least 5 characters/i)).toHaveCount(0)
+  await expect(message).not.toHaveAttribute('aria-invalid', 'true')
+  await expect(message).toBeFocused()
+  // The other field still has its problem.
+  await expect(form.getByText(/10-digit mobile number/i)).toBeVisible()
+})
+
+test('the consent tick survives an error in another field, so the next try goes through', async ({ page }) => {
+  await open(page)
+  const form = await fill(page, { message: 'abcd' })
+  await form.getByRole('button', { name: /send enquiry/i }).click()
+  await expect(form.getByLabel(/how can we help/i)).toHaveAttribute('aria-invalid', 'true')
+  await expect(form.getByLabel(/i agree/i)).toBeChecked()
+  await form.getByLabel(/how can we help/i).fill(`E2E invented message ${Date.now()}`)
+  await form.getByRole('button', { name: /send enquiry/i }).click()
+  await expect(page.locator('#book').getByRole('status')).toContainText(/thank you/i)
+  // A sent form starts again without consent.
+  await expect(form.getByLabel(/i agree/i)).not.toBeChecked()
+})
+
+test('consent is never ticked for the visitor, and its error goes once they tick it', async ({ page }) => {
+  await open(page)
+  const form = await fill(page, { consent: false })
+  await form.getByRole('button', { name: /send enquiry/i }).click()
+  await expect(form.getByText(/tick the box/i)).toBeVisible()
+  await expect(form.getByLabel(/i agree/i)).not.toBeChecked()
+  await form.getByLabel(/i agree/i).check()
+  await expect(form.getByText(/tick the box/i)).toHaveCount(0)
+})
