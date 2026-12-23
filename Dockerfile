@@ -1,4 +1,6 @@
-# To use this Dockerfile, you have to set `output: 'standalone'` in your next.config.mjs file.
+# Pages are built from the database, so the build needs DATABASE_URL and PAYLOAD_SECRET.
+# Pass them as a secret, which is not stored in the image:
+#   docker build --secret id=env,src=.env -t physio-site .
 # From https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
 
 FROM node:22.23.5-alpine AS base
@@ -30,12 +32,15 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
-RUN \
+ENV BUILD_STANDALONE=1
+RUN --mount=type=secret,id=env,target=/app/.env \
   if [ -f yarn.lock ]; then yarn run build; \
   elif [ -f package-lock.json ]; then npm run build; \
   elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
   else echo "Lockfile not found." && exit 1; \
   fi
+# Next.js copies .env files into its output; they must not reach the final image.
+RUN rm -f .next/standalone/.env*
 
 # Production image, copy all the files and run next
 FROM base AS runner

@@ -10,7 +10,7 @@ export const HomePage: GlobalConfig = {
   hooks: { afterChange: [revalidateGlobal('home')] },
   fields: [
     { name: 'heroHeading', type: 'text', required: true, defaultValue: 'Move freely again.' },
-    { name: 'heroSubheading', type: 'textarea', defaultValue: 'One-to-one physiotherapy in [City], built around what you want to get back to.' },
+    { name: 'heroSubheading', type: 'textarea', defaultValue: 'One-to-one physiotherapy in [City], built around what you want to get back to.', admin: { description: '[City] is replaced by the city saved under Practice.' } },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     {
       name: 'heroCutout',

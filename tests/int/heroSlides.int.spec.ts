@@ -13,6 +13,16 @@ describe('getHeroSlides', () => {
     expect(slides[0].cta.href).toBe('#book')
   })
 
+  it('puts the saved city in the hero text, on the banner and on slides', () => {
+    const text = 'Physiotherapy in [City]'
+    expect(getHeroSlides({ ...base, heroSubheading: text }, 'Pune')[0].subheading).toBe('Physiotherapy in Pune')
+    expect(getHeroSlides({ ...base, slides: [{ heading: text, subheading: text }] }, 'Pune')[0]).toMatchObject({
+      heading: 'Physiotherapy in Pune',
+      subheading: 'Physiotherapy in Pune',
+    })
+    expect(getHeroSlides({ ...base, heroSubheading: text }, '')[0].subheading).toBe(text)
+  })
+
   it('uses the slides when there are several', () => {
     const slides = getHeroSlides({
       ...base,

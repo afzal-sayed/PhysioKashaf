@@ -71,7 +71,7 @@ test.describe('hero slider (fixture with three slides)', () => {
   test('moves instantly with reduced motion', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' })
     const page = await ctx.newPage()
-    await page.goto('http://localhost:3000/dev/hero-slider')
+    await page.goto('/dev/hero-slider')
     await page.waitForLoadState('networkidle')
     await page.locator('#hero').getByRole('button', { name: /next slide/i }).click()
     await page.waitForTimeout(80)
@@ -82,7 +82,7 @@ test.describe('hero slider (fixture with three slides)', () => {
   test('without JavaScript the first slide shows and the others can be swiped to', async ({ browser }) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false })
     const page = await ctx.newPage()
-    await page.goto('http://localhost:3000/dev/hero-slider')
+    await page.goto('/dev/hero-slider')
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('#hero [aria-roledescription="slide"]').first()).toBeInViewport()
     await expect(page.locator('#hero').getByRole('button')).toHaveCount(0)

@@ -87,7 +87,7 @@ test('the form works without JavaScript', async ({ browser }) => {
   test.setTimeout(90_000)
   const ctx = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', extraHTTPHeaders: { 'x-forwarded-for': addr() } })
   const page = await ctx.newPage()
-  await page.goto('http://localhost:3000/')
+  await page.goto('/')
   const form = page.locator('#book form')
   await form.getByLabel('Your name').fill('No Script')
   await form.getByLabel('Mobile number').fill(mobile())

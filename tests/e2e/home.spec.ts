@@ -109,7 +109,7 @@ test('there is no sideways scroll on the full home page at 320px', async ({ page
 test('content shows without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false })
   const page = await ctx.newPage()
-  await page.goto('http://localhost:3000/')
+  await page.goto('/')
   await expect(page.locator('h1')).toBeVisible()
   await expect(page.locator('#services').getByText('Sports injuries placeholder')).toBeVisible()
   await expect(page.locator('#faq').getByText(/placeholder/i).first()).toBeVisible()

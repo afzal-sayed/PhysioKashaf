@@ -22,6 +22,7 @@ graphify-out/cache/
 /coverage
 # next.js
 /.next/
+/.next-e2e/
 /out/
 # production
 /build
