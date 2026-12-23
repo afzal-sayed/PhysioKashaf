@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { contentCollection, contentTeamOnly } from './content'
+import { seoField } from './seoField'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -23,5 +24,6 @@ export const Posts: CollectionConfig = {
     },
     { name: 'reviewedAt', type: 'date', admin: { description: 'When the content was last checked.', position: 'sidebar' } },
     { name: 'sources', type: 'textarea', admin: { description: 'One source per line.' } },
+    seoField,
   ],
 }

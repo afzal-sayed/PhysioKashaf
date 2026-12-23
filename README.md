@@ -74,6 +74,7 @@ Passwords need 12 characters with a capital and small letter, a number and a sym
    | --- | --- |
    | `DATABASE_URL` | PostgreSQL connection string for development |
    | `TEST_DATABASE_URL` | Separate database for integration tests |
+   | `SITE_URL` | Public address of the site, for example `https://example.com`. Set it before `npm run build`: canonical links, the sitemap and link previews use it |
    | `PAYLOAD_SECRET` | Long random string used by Payload |
 
 3. Install, create the placeholder content and start the site:

@@ -98,3 +98,24 @@ export const getFaqs = cached(
   ['faqs'],
   ['faqs'],
 )
+
+/** Every published page of a collection, without a limit, for the sitemap. */
+const sitemapDocs = (collection: 'services' | 'posts') =>
+  cached(
+    async () =>
+      (
+        await (await client()).find({
+          collection,
+          depth: 0,
+          pagination: false,
+          select: { slug: true, updatedAt: true },
+          ...anon,
+        })
+      ).docs,
+    ['sitemap', collection],
+    [collection],
+  )
+
+const sitemapGetters = { services: sitemapDocs('services'), posts: sitemapDocs('posts') }
+
+export const getSitemapDocs = (collection: 'services' | 'posts') => sitemapGetters[collection]()

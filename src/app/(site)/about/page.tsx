@@ -1,11 +1,16 @@
 import { Portfolio } from '@/components/home/Portfolio'
 import { PageShell } from '@/components/PageShell'
 import { getPortfolio, getPractice } from '@/lib/content'
-import { pageTitle } from '@/lib/format'
+import { pageMetadata, withCity } from '@/lib/seo'
 
 export async function generateMetadata() {
   const p = await getPractice()
-  return { title: pageTitle('About', p.name), description: `About ${p.name}: the physiotherapist, qualifications, registration and approach.` }
+  return pageMetadata({
+    practice: p,
+    path: '/about',
+    title: withCity('About your physiotherapist', p.city),
+    description: `About ${p.name}: the physiotherapist, qualifications, registration and approach.`,
+  })
 }
 
 export default async function AboutPage() {

@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
   // The Docker image runs the standalone server; `npm start` does not need it.
   output: process.env.BUILD_STANDALONE ? 'standalone' : undefined,
   // Written into the code at build time: see src/lib/content.ts.
-  env: { CONTENT_CACHE_KEY: Date.now().toString(36) },
+  // SITE_URL is kept with it so that pages refreshed later use the same address as the built ones.
+  env: { CONTENT_CACHE_KEY: Date.now().toString(36), SITE_URL: process.env.SITE_URL ?? '' },
+  // Titles, canonical links and previews always arrive in <head>, whoever asks for the page.
+  htmlLimitedBots: /.*/,
   images: {
     qualities: [70, 75],
     formats: ['image/avif', 'image/webp'],

@@ -7,6 +7,7 @@ import { PageShell } from '@/components/PageShell'
 import { getPractice, getService, getServices } from '@/lib/content'
 import { pageTitle } from '@/lib/format'
 import { previewUrl } from '@/lib/preview'
+import { contentPath, pageMetadata, withCity } from '@/lib/seo'
 
 import styles from './service.module.css'
 
@@ -19,7 +20,14 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const [service, practice] = await Promise.all([getService(slug), getPractice()])
   if (!service) return { title: pageTitle('Service not found', practice.name) }
-  return { title: pageTitle(service.title, practice.name), description: service.summary }
+  return pageMetadata({
+    practice,
+    path: contentPath('services', service.slug),
+    title: withCity(service.title, practice.city),
+    description: service.summary,
+    seo: service.seo,
+    image: service.image,
+  })
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -34,7 +42,7 @@ export default async function ServicePage({ params }: Props) {
       title={service.title}
       lead={service.summary}
       word="treatment"
-      crumbs={[{ label: 'Services', href: '/#services' }, { label: service.title }]}
+      crumbs={[{ label: 'Services', href: '/services' }, { label: service.title }]}
       visual={
         service.image && (
           <div style={{ viewTransitionName: `service-${service.slug}` }}>

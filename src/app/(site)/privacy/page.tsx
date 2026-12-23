@@ -1,10 +1,15 @@
 import { PageShell } from '@/components/PageShell'
 import { getPractice } from '@/lib/content'
-import { pageTitle } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
   const p = await getPractice()
-  return { title: pageTitle('Privacy', p.name), description: 'How this website uses your information.' }
+  return pageMetadata({
+    practice: p,
+    path: '/privacy',
+    title: 'Privacy',
+    description: 'How this website uses your information.',
+  })
 }
 
 export default async function PrivacyPage() {

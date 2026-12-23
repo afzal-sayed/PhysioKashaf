@@ -7,7 +7,7 @@ import { MotionToggle } from '@/components/motion/MotionToggle'
 import styles from './Header.module.css'
 
 const links: [string, string][] = [
-  ['/#services', 'Services'],
+  ['/services', 'Services'],
   ['/about', 'About'],
   ['/blog', 'Blog'],
   ['/media', 'Videos'],

@@ -6,11 +6,26 @@ import { Hero } from '@/components/home/Hero'
 import { BodyMap } from '@/components/home/BodyMap'
 import { Move } from '@/components/home/Move'
 import { Services } from '@/components/home/Services'
+import { JsonLd } from '@/components/JsonLd'
 import { Statement } from '@/components/home/Statement'
 import { Watch } from '@/components/home/Watch'
 import { Portfolio } from '@/components/home/Portfolio'
 import { getFaqs, getHome, getPortfolio, getPractice, getServices, getVideos } from '@/lib/content'
 import { getHeroSlides } from '@/lib/heroSlides'
+import { clinicData, pageMetadata } from '@/lib/seo'
+
+export async function generateMetadata() {
+  const [home, practice] = await Promise.all([getHome(), getPractice()])
+  const title = `${practice.name} Physiotherapy, ${practice.city}`
+  return pageMetadata({
+    practice,
+    path: '/',
+    title,
+    description: `${practice.name}: one-to-one physiotherapy in ${practice.city}.`,
+    // The practice name already starts this title, so it is not added again.
+    seo: { ...home.seo, title: home.seo?.title?.trim() || title },
+  })
+}
 
 export default async function HomePage() {
   const [home, practice, portfolio, services, videos, faqs] = await Promise.all([
@@ -37,6 +52,7 @@ export default async function HomePage() {
       <Watch videos={videos} />
       <Faq faqs={faqs} />
       <Book practice={practice} />
+      <JsonLd data={clinicData(practice)} />
     </>
   )
 }

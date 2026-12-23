@@ -8,6 +8,7 @@ import { PointerEffects } from '@/components/motion/PointerEffects'
 import { MotionScript } from '@/components/motion/MotionScript'
 import { MotionProvider } from '@/components/motion/MotionProvider'
 import { getPractice } from '@/lib/content'
+import { siteUrl } from '@/lib/seo'
 
 import './tokens.css'
 import './skip.css'
@@ -27,6 +28,7 @@ export const viewport = {
 export async function generateMetadata() {
   const practice = await getPractice()
   return {
+    metadataBase: new URL(siteUrl()),
     title: `${practice.name} Physiotherapy, ${practice.city}`,
     description: `${practice.name}: one-to-one physiotherapy in ${practice.city}.`,
   }

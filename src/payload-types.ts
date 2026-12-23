@@ -224,6 +224,20 @@ export interface Service {
    */
   whenToSeeDoctor?: string | null;
   order: number;
+  seo?: {
+    /**
+     * Optional. The blue line in Google, shown exactly as typed. About 60 characters fit.
+     */
+    title?: string | null;
+    /**
+     * Optional. The grey text in Google. About 155 characters fit.
+     */
+    description?: string | null;
+    /**
+     * Optional. Shown when the page is shared, for example on WhatsApp. A wide photo works best (1200 × 630).
+     */
+    image?: (number | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -266,6 +280,20 @@ export interface Post {
    * One source per line.
    */
   sources?: string | null;
+  seo?: {
+    /**
+     * Optional. The blue line in Google, shown exactly as typed. About 60 characters fit.
+     */
+    title?: string | null;
+    /**
+     * Optional. The grey text in Google. About 155 characters fit.
+     */
+    description?: string | null;
+    /**
+     * Optional. Shown when the page is shared, for example on WhatsApp. A wide photo works best (1200 × 630).
+     */
+    image?: (number | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -289,6 +317,14 @@ export interface Video {
    * Used for the filter on the videos page, e.g. Neck.
    */
   topic?: string | null;
+  /**
+   * Optional. One or two sentences for Google. Not shown on the page.
+   */
+  description?: string | null;
+  /**
+   * Optional. When the video first went online. Left empty, the day it was added here is used.
+   */
+  publishedAt?: string | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -498,6 +534,13 @@ export interface ServicesSelect<T extends boolean = true> {
   image?: T;
   whenToSeeDoctor?: T;
   order?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -516,6 +559,13 @@ export interface PostsSelect<T extends boolean = true> {
   author?: T;
   reviewedAt?: T;
   sources?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -529,6 +579,8 @@ export interface VideosSelect<T extends boolean = true> {
   thumbnail?: T;
   videoUrl?: T;
   topic?: T;
+  description?: T;
+  publishedAt?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -684,6 +736,20 @@ export interface HomePage {
     [k: string]: unknown;
   } | null;
   featuredServices?: (number | Service)[] | null;
+  seo?: {
+    /**
+     * Optional. The blue line in Google, shown exactly as typed. About 60 characters fit.
+     */
+    title?: string | null;
+    /**
+     * Optional. The grey text in Google. About 155 characters fit.
+     */
+    description?: string | null;
+    /**
+     * Optional. Shown when the page is shared, for example on WhatsApp. A wide photo works best (1200 × 630).
+     */
+    image?: (number | null) | Media;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -794,6 +860,13 @@ export interface HomePageSelect<T extends boolean = true> {
       };
   intro?: T;
   featuredServices?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

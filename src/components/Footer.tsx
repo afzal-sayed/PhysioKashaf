@@ -33,6 +33,7 @@ export function Footer({ practice }: { practice: Practice }) {
           </ul>
         )}
         <nav aria-label="Footer" className={styles.links}>
+          <Link href="/services">Services</Link>
           <Link href="/about">About</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/media">Videos</Link>

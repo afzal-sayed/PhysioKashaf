@@ -1,16 +1,17 @@
 {
   "0": "browser",
   "7": "steps",
+  "10": "README.md",
   "13": "ci.yml",
   "15": "postgres",
   "16": "Architecture, data and security",
   "18": "check",
   "20": "env",
   "24": "on",
-  "27": "Rules",
-  "28": "spec.md",
-  "30": "CLAUDE.md",
-  "31": "2026-12-14-phase-1-public-site.md",
-  "32": "placeholder.ts",
+  "27": "Arc",
+  "28": "(site)/page.tsx",
+  "30": "Services.tsx",
+  "31": "BodyMap.tsx",
+  "32": "Portfolio.tsx",
   "33": "Statement.tsx"
 }

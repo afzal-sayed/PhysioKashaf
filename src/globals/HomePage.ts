@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { hiddenExcept, ownerOnly } from '../access/roles'
+import { seoField } from '../collections/seoField'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 export const HomePage: GlobalConfig = {
@@ -49,5 +50,6 @@ export const HomePage: GlobalConfig = {
       hasMany: true,
       maxRows: 6,
     },
+    seoField,
   ],
 }
