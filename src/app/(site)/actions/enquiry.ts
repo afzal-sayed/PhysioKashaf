@@ -17,7 +17,8 @@ async function clientAddress() {
   return forwarded || h.get('x-real-ip') || 'unknown'
 }
 
-export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> {
+/** Takes the previous answer first, as useActionState passes it, so the form also works without JavaScript. */
+export async function enquiryAction(_previous: EnquiryResult | null, formData: FormData): Promise<EnquiryResult> {
   const text = (key: string) => {
     const v = formData.get(key)
     return typeof v === 'string' ? v : ''
@@ -35,9 +36,4 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
       values: enquiryValues(input),
     }
   }
-}
-
-/** Shape used by useActionState so the form also works without JavaScript. */
-export async function enquiryAction(_previous: EnquiryResult | null, formData: FormData): Promise<EnquiryResult> {
-  return submitEnquiry(formData)
 }

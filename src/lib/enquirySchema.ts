@@ -20,7 +20,7 @@ type Choices = { area?: BodyArea; day?: VisitDay; time?: VisitTime }
 
 const MIN_MESSAGE = 5
 
-export type ParsedEnquiry =
+type ParsedEnquiry =
   | { ok: true; data: Choices & { name: string; phone: string; message: string } }
   | { ok: false; errors: Record<string, string>; values: EnquiryValues }
 

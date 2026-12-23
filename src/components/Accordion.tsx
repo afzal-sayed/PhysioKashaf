@@ -4,7 +4,7 @@ import { useId, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import styles from './Accordion.module.css'
 
-export type AccordionItem = { id: string; title: string; content: ReactNode; preview?: string }
+type AccordionItem = { id: string; title: string; content: ReactNode; preview?: string }
 
 type Props = {
   items: AccordionItem[]

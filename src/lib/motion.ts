@@ -1,4 +1,4 @@
-export const MOTION_KEY = 'motion'
+const MOTION_KEY = 'motion'
 
 /** Inline script run in <head> so the right state is set before first paint. */
 export const motionInitScript = `(function(){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var s=localStorage.getItem('${MOTION_KEY}');document.documentElement.dataset.motion=(r||s==='off')?'off':'on'}catch(e){document.documentElement.dataset.motion='on'}})()`

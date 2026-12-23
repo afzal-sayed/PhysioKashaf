@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-test('sections appear in the prototype order', async ({ page }) => {
+test('sections appear in the planned order', async ({ page }) => {
   await page.goto('/')
   const ids = await page.evaluate(() =>
     Array.from(document.querySelectorAll('main > section[id]')).map((s) => s.id),
