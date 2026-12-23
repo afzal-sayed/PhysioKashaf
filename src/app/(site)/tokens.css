@@ -26,11 +26,18 @@
 
   /* Neumorphism: soft shapes that look pushed out of (or into) the page.
      Used for cards and tiles on light backgrounds only; text keeps full contrast. */
-  --neu-dark: rgba(10, 46, 54, 0.16);
+  --neu-dark: rgba(10, 46, 54, 0.22);
   --neu-light: rgba(255, 255, 255, 0.95);
   --neu-raised: 9px 9px 20px var(--neu-dark), -9px -9px 20px var(--neu-light);
   --neu-raised-sm: 5px 5px 11px var(--neu-dark), -5px -5px 11px var(--neu-light);
   --neu-inset: inset 5px 5px 11px var(--neu-dark), inset -5px -5px 11px var(--neu-light);
+
+  /* Buttons are raised: light from the top left, a soft dark shadow below and a light one above.
+     They sink in (inset) only while held down. Dark sections override these with a plain drop shadow. */
+  --btn-bg: linear-gradient(150deg, #eaf5f2, #c2dbd6);
+  --btn-shadow: 6px 7px 14px rgba(10, 46, 54, 0.3), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  --btn-shadow-hover: 9px 12px 22px rgba(10, 46, 54, 0.34), -6px -6px 14px rgba(255, 255, 255, 1);
+  --btn-shadow-pressed: inset 4px 4px 9px rgba(10, 46, 54, 0.32), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
 
   /* Glassmorphism: frosted panels over photos and gradients.
      The background is dark enough for light text, and a solid colour is used where blur is unsupported. */
@@ -130,9 +137,10 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold);
+  background: var(--btn-bg);
+  box-shadow: var(--btn-shadow);
   color: var(--ink);
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 99px;
   padding: 12px 26px;
   font-weight: 600;

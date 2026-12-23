@@ -4,17 +4,20 @@
   padding: 6px 2px 12px; /* room for the soft shadows */
 }
 
-/* each question is a soft raised card; the open one looks pressed in (neumorphism) */
+/* each question is a soft raised card; the open one is lifted higher (neumorphism) */
 .item {
   padding: 0 20px;
   border-radius: 22px;
   background: var(--mist);
+  border-left: 5px solid transparent;
   box-shadow: var(--neu-raised-sm);
   transition: box-shadow var(--mid) var(--ease);
 }
 
 .item:has(.button[aria-expanded='true']) {
-  box-shadow: var(--neu-inset);
+  /* the open question is lifted higher, with an accent edge, not pressed in */
+  box-shadow: var(--neu-raised);
+  border-left-color: var(--glow);
 }
 
 .heading {

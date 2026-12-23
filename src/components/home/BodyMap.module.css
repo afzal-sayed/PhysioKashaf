@@ -45,7 +45,8 @@
 }
 
 .spot[aria-pressed='true'] {
-  box-shadow: var(--neu-inset);
+  /* selected = lifted higher and tinted, never pressed in */
+  box-shadow: 7px 8px 16px var(--neu-dark), -5px -5px 12px var(--neu-light), 0 0 0 4px rgba(31, 95, 107, 0.28);
   background: var(--gold);
   transform: translate(-50%, -50%) scale(1.2);
 }
@@ -72,7 +73,7 @@
 .chip[aria-pressed='true'] {
   background: var(--pine);
   color: var(--mist);
-  box-shadow: var(--neu-inset);
+  box-shadow: 6px 7px 14px var(--neu-dark), -4px -4px 10px var(--neu-light);
 }
 
 .panel {

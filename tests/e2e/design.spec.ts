@@ -127,3 +127,51 @@ test('the hero text is never hidden to animate it in', async ({ page }) => {
   await page.goto('/')
   expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
 })
+
+test.describe('buttons look raised, and only look pressed while pressed', () => {
+  const shadowOf = (loc: import('@playwright/test').Locator) => loc.evaluate((el) => getComputedStyle(el).boxShadow)
+
+  test('every main button has an outer, raised shadow (never an inset one)', async ({ page }) => {
+    await page.goto('/')
+    const shadows = await page.locator('.btn').evaluateAll((els) => els.map((el) => getComputedStyle(el).boxShadow))
+    expect(shadows.length).toBeGreaterThan(3)
+    for (const s of shadows) {
+      expect(s).not.toBe('none')
+      expect(s).not.toContain('inset')
+    }
+  })
+
+  test('a button lifts on hover and sinks in only while it is held down', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/')
+    const btn = page.locator('#hero .btn').first()
+    const rest = await shadowOf(btn)
+    await btn.hover()
+    await expect.poll(() => btn.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none')
+    await expect.poll(() => shadowOf(btn)).not.toBe(rest)
+    expect(await shadowOf(btn)).not.toContain('inset')
+    await page.mouse.down()
+    await expect.poll(() => shadowOf(btn)).toContain('inset')
+    await page.mouse.up()
+  })
+
+  test('selected tiles, chips and the open question stay raised, not pressed in', async ({ page }) => {
+    await page.goto('/')
+    const pain = page.locator('#pain')
+    await pain.getByRole('button', { name: 'Knee', exact: true }).last().click()
+    for (const loc of [
+      pain.getByRole('button', { name: 'Knee', exact: true }).first(), // map spot
+      pain.getByRole('button', { name: 'Knee', exact: true }).last(), // chip
+    ]) {
+      await expect(loc).toHaveAttribute('aria-pressed', 'true')
+      expect(await shadowOf(loc)).not.toContain('inset')
+    }
+    const open = page.locator('#services [aria-expanded="true"]').first().locator('xpath=ancestor::div[contains(@class,"item")][1]')
+    expect(await shadowOf(open)).not.toContain('inset')
+  })
+
+  test('form fields are the one place that stays sunken, like a well', async ({ page }) => {
+    await page.goto('/contact')
+    expect(await shadowOf(page.getByLabel('Your name'))).toContain('inset')
+  })
+})
