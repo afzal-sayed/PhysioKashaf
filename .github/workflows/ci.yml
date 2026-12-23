@@ -1,16 +1,31 @@
 name: CI
+# Once per pull request update, and once when something lands on main.
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+# A newer push to the same pull request replaces the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio
+  TEST_DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio_test
+  PAYLOAD_SECRET: ci-secret-not-for-production
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      site_changed: ${{ steps.changes.outputs.site }}
     services:
-      postgres:
+      postgres: &postgres
         image: postgres:17
         env:
           POSTGRES_PASSWORD: ci_only_password
@@ -21,23 +36,30 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-    env:
-      DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio
-      TEST_DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio_test
-      PAYLOAD_SECRET: ci-secret-not-for-production
-      CI: 'true'
     steps:
       # This repository uses SHA-256 object hashes, which actions/checkout@v4 cannot fetch.
-      - name: Check out the code
+      - &checkout
+        name: Check out the code
         env:
           TOKEN: ${{ github.token }}
         run: |
           git init -q --object-format=sha256 .
           auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
-          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 2 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
           git checkout -q FETCH_HEAD
-      - uses: actions/setup-node@v4
+      - name: See whether the site changed, or only documents
+        id: changes
+        run: |
+          # Compared with the branch this merges into. If that is unknown, test everything.
+          files=$(git diff --name-only HEAD^1 HEAD || echo unknown)
+          if [ -n "$files" ] && ! echo "$files" | grep -qvE '\.md$|^graphify-out/|^docs/|^\.claude/|^design/'; then
+            echo "site=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          fi
+      - &node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -48,6 +70,26 @@ jobs:
       - name: Create a separate database for the integration tests
         run: PGPASSWORD=ci_only_password psql -h localhost -U postgres -c 'CREATE DATABASE physio_test'
       - run: npm run test:int
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npx playwright test
-      - run: npm run build
+      # Pages are built from the database, so use the one the integration tests filled with tables.
+      - name: Build
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+        run: npm run build
+
+  browser:
+    needs: check
+    if: needs.check.outputs.site_changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    services:
+      postgres: *postgres
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }}
