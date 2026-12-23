@@ -22,7 +22,8 @@ Node 22 or newer, Next.js 16.5.1, Payload 3.96.0 on PostgreSQL, TypeScript, CSS 
 | 6 | Home page | Done |
 | 7 | Other public pages | Done |
 | 8 | Enquiry form | Done |
-| 9 to 10 | SEO and launch checks | Next |
+| 9 | SEO: services page, sitemap, link previews, structured data | Done |
+| 10 | Accessibility checks, launch checks and deployment | In progress |
 
 The full plan is in [docs/superpowers/plans/2026-12-14-phase-1-public-site.md](docs/superpowers/plans/2026-12-14-phase-1-public-site.md) and the spec in [docs/spec.md](docs/spec.md).
 
@@ -42,6 +43,23 @@ The full plan is in [docs/superpowers/plans/2026-12-14-phase-1-public-site.md](d
 - **Hero (Home page):** with no slides, the hero is a layered banner: a giant word (the practice name, or your **Hero word**), sized so it is never covered, beside or above a cut-out person. To use your own person, upload a **Hero cutout** with a transparent background. A plain **Hero image** without a cut-out gives a classic photo banner. Two to five **Hero slides** turn it into a slider that never advances by itself.
 - **Doctor (Portfolio):** name, title, photo, introduction, highlights, qualifications, areas of focus and memberships. Facts stay in square brackets until real ones are entered; real numbers count up on screen.
 
+## Search engines and link previews
+
+- `src/lib/seo.ts` builds the title, description, canonical link, social image and structured data for every page. A new page calls `pageMetadata` and is added to `src/app/sitemap.ts`.
+- The city is added to titles automatically. Under **Search and sharing**, services, posts and the home page can have their own title, description and image.
+- A page without a photo is shared with a card drawn from the practice name (`/social-card.png`).
+- Placeholders such as `[Phone number]` are never sent to search engines as facts, and drafts stay out of the sitemap.
+
+## Accessibility
+
+The target is WCAG 2.2 level AA. `tests/e2e/a11y.spec.ts` runs on every pull request and checks:
+
+- every page at 360 and 1280 px with axe, including the open menu and the form errors
+- that each Tab stop has a name, shows the focus and is not hidden behind the phone bar
+- that high-contrast mode keeps every control visible, and that the Motion button stops smooth scrolling
+
+Automatic checks find only part of the problems. Before launch, a person still needs to go through the site with a screen reader (NVDA, and VoiceOver on an iPhone), and the videos need captions on YouTube.
+
 ## Staff accounts and roles
 
 The first account created is the **Owner**, and there is always at least one. Owners add people under **Users**. Rules are enforced on the server (`src/access/roles.ts`), not just hidden in the admin.
@@ -58,7 +76,8 @@ Passwords need 12 characters with a capital and small letter, a number and a sym
 ## Enquiry form
 
 - Stores only name, mobile number, message and consent, checked on the server. It works without JavaScript.
-- A hidden field catches bots, the same phone and message within 10 minutes is stored once, and an address gets five tries an hour (stored as a salted hash).
+- A hidden field catches bots, the same phone and message within 10 minutes is stored once, and an address can send five complete enquiries an hour (stored as a salted hash; mistakes do not count).
+- An error goes away as soon as its field is right, and nothing the visitor entered is lost, including the consent tick.
 - Behind a proxy or CDN, make sure the platform sets `x-forwarded-for` itself.
 
 ## Run it locally
@@ -74,6 +93,7 @@ Passwords need 12 characters with a capital and small letter, a number and a sym
    | --- | --- |
    | `DATABASE_URL` | PostgreSQL connection string for development |
    | `TEST_DATABASE_URL` | Separate database for integration tests |
+   | `E2E_DATABASE_URL` | Optional. Database for the browser tests; by default the development name plus `_e2e`, created on first use |
    | `SITE_URL` | Public address of the site, for example `https://example.com`. Set it before `npm run build`: canonical links, the sitemap and link previews use it |
    | `PAYLOAD_SECRET` | Long random string used by Payload |
 
@@ -103,17 +123,24 @@ Passwords need 12 characters with a capital and small letter, a number and a sym
 
 First time with Playwright: `npx playwright install chromium webkit`.
 
+### When something goes wrong locally
+
+- **"Possible data loss detected if schema is pushed":** the database has columns this branch does not know, usually after switching to an older branch. Answer **N**; yes deletes those columns. Go back to the newer branch, or merge it.
+- **`EPERM ... rename` errors on Windows:** another program has the build files open. `.vscode/settings.json` stops VS Code from watching them; if it still happens, delete `.next-e2e` and run again.
+- **Browser tests time out or the server runs out of memory:** run fewer at once, for example `npm run test:e2e -- --workers=3`.
+
 ## Project layout
 
 ```
 src/
   app/(site)/       public pages, layout, tokens.css, motion.css, scroll.css
   app/(payload)/    Payload admin and API (generated routes)
-  collections/      Users, Media, Services, Posts, Videos, Faqs, Enquiries
+  app/robots.ts, app/sitemap.ts
+  collections/      Users, Media, Services, Posts, Videos, Faqs, Enquiries, EnquiryAttempts
   globals/          Practice, HomePage, Portfolio
   access/           access rules (deny by default)
   components/       Header, Footer, ActionBar, Media, Accordion, motion/, home/
-  lib/              content getters, motion helpers, contact and video helpers
+  lib/              content getters, SEO, enquiry checks, motion, contact and video helpers
   seed/             placeholder content
 tests/
   e2e/              Playwright specs
@@ -142,5 +169,8 @@ Development uses local PostgreSQL. A Neon project is linked through `.neon` (ign
 
 ## Known gaps
 
-- `Dockerfile` and `docker-compose.yml` come from the Payload template (MongoDB and pnpm) and have not been updated for PostgreSQL and npm. Do not rely on them yet.
+- The `Dockerfile` is set up for PostgreSQL and npm, but the image has not been built and tested yet.
+- `docker-compose.yml` is still the Payload template (MongoDB). Do not use it.
+- There are no migration files. Development databases update themselves; production needs migrations before launch.
+- Opening hours are free text, so they are not in the structured data.
 - Staff 2FA and an alert for new enquiries are still to come.
