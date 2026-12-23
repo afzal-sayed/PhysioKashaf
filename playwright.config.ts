@@ -7,6 +7,22 @@ import { defineConfig, devices } from '@playwright/test'
 import 'dotenv/config'
 
 /**
+ * Browser tests send enquiries and fill in placeholders, so they get their own database (created on
+ * first use), port and build folder. The development server and its data are never touched.
+ */
+function testDatabase() {
+  if (process.env.E2E_DATABASE_URL) return process.env.E2E_DATABASE_URL
+  if (!process.env.DATABASE_URL) throw new Error('Set DATABASE_URL in .env before running the browser tests.')
+  const url = new URL(process.env.DATABASE_URL)
+  if (!url.pathname.endsWith('_e2e')) url.pathname += '_e2e'
+  return url.toString()
+}
+process.env.DATABASE_URL = testDatabase()
+
+const PORT = 3100
+const baseURL = `http://localhost:${PORT}`
+
+/**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
@@ -23,7 +39,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: 'http://localhost:3000',
+    baseURL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -39,9 +55,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
+    command: `npm run dev -- --port ${PORT}`,
+    env: { DATABASE_URL: process.env.DATABASE_URL, NEXT_DIST_DIR: '.next-e2e' },
     reuseExistingServer: true,
-    url: 'http://localhost:3000',
+    url: baseURL,
     // A fresh machine compiles the page and creates the database tables first.
     timeout: 180_000,
   },

@@ -32,14 +32,16 @@ function toImage(value: unknown): HeroImage | null {
  * One slide means a simple banner; two or more means a slider.
  * With no slides configured, the single hero heading, text and image form the banner.
  */
-export function getHeroSlides(home: HomePage): HeroSlide[] {
+export function getHeroSlides(home: HomePage, city?: string | null): HeroSlide[] {
+  // "[City]" in the hero text becomes the city saved under Practice.
+  const fill = (text: string) => text.replaceAll('[City]', () => city?.trim() || '[City]')
   const configured = (home.slides ?? [])
     .filter((s) => (s.heading ?? '').trim() !== '')
     .slice(0, MAX_SLIDES)
     .map((s, i) => ({
       id: s.id ?? String(i),
-      heading: s.heading.trim(),
-      subheading: s.subheading,
+      heading: fill(s.heading.trim()),
+      subheading: s.subheading && fill(s.subheading),
       image: toImage(s.image),
       cta: { label: (s.ctaLabel ?? '').trim() || DEFAULT_CTA.label, href: safeHref(s.ctaHref) },
     }))
@@ -48,8 +50,8 @@ export function getHeroSlides(home: HomePage): HeroSlide[] {
   return [
     {
       id: 'default',
-      heading: home.heroHeading,
-      subheading: home.heroSubheading,
+      heading: fill(home.heroHeading),
+      subheading: home.heroSubheading && fill(home.heroSubheading),
       image: toImage(home.heroImage),
       cta: DEFAULT_CTA,
       // A plain photo without a cut-out cannot be layered; it keeps the classic banner.

@@ -26,7 +26,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero slides={getHeroSlides(home)} practiceName={practice.name} />
+      <Hero slides={getHeroSlides(home, practice.city)} practiceName={practice.name} />
       <Statement topics={topics} />
       <Portfolio portfolio={portfolio} practice={practice} />
       <Move />

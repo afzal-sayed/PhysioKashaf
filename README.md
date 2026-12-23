@@ -96,7 +96,7 @@ Passwords need 12 characters with a capital and small letter, a number and a sym
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | Type check |
 | `npm run test:int` | Integration tests (Vitest, uses `TEST_DATABASE_URL`) |
-| `npm run test:e2e` | End-to-end tests in Chromium and WebKit (Playwright; seeds first) |
+| `npm run test:e2e` | End-to-end tests in Chromium and WebKit (Playwright; starts its own server on port 3100 with its own `_e2e` database) |
 | `npm run generate:types` | Regenerate `src/payload-types.ts` after changing collections |
 | `graphify update .` | Refresh the code knowledge graph in `graphify-out/` |
 

@@ -13,10 +13,11 @@ const anon = { overrideAccess: false as const, user: null }
 
 /**
  * Cached in production, refreshed by `revalidateTag` when content is published.
+ * The build's own key keeps a new build from reusing content cached by an older one.
  * Outside production the cache is skipped so edits made by scripts or seeds show at once.
  */
 function cached<A extends unknown[], R>(fn: (...args: A) => Promise<R>, key: string[], tags: string[]) {
-  return process.env.NODE_ENV === 'production' ? unstable_cache(fn, key, { tags }) : fn
+  return process.env.NODE_ENV === 'production' ? unstable_cache(fn, [process.env.CONTENT_CACHE_KEY ?? '', ...key], { tags }) : fn
 }
 
 async function client() {

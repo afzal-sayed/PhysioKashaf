@@ -636,6 +636,9 @@ export interface Practice {
 export interface HomePage {
   id: number;
   heroHeading: string;
+  /**
+   * [City] is replaced by the city saved under Practice.
+   */
   heroSubheading?: string | null;
   heroImage?: (number | null) | Media;
   /**

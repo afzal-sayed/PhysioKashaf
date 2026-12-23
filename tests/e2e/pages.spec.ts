@@ -102,7 +102,7 @@ test('no page scrolls sideways at 320px', async ({ page }) => {
 test('pages read without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false })
   const page = await ctx.newPage()
-  await page.goto('http://localhost:3000/blog/placeholder-first-post')
+  await page.goto('/blog/placeholder-first-post')
   await expect(page.locator('h1')).toBeVisible()
   await expect(page.locator('article').getByText(/not medical advice/i)).toBeVisible()
   await ctx.close()

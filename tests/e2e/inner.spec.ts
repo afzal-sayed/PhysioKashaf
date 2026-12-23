@@ -98,7 +98,7 @@ test.describe('phone', () => {
 test('the phone menu is a desktop no-show, and links work without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } })
   const page = await ctx.newPage()
-  await page.goto('http://localhost:3000/about')
+  await page.goto('/about')
   await page.getByRole('button', { name: 'Menu' }).click()
   await page.getByRole('navigation', { name: 'Site menu' }).getByRole('link', { name: 'Contact' }).click()
   await expect(page).toHaveURL(/\/contact$/)
