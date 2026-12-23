@@ -1,17 +1,17 @@
 # Graph Report - Physio-website  (2026-12-24)
 
 ## Corpus Check
-- 172 files · ~46,553 words
+- 172 files · ~46,919 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 5, .scss 1, .ico 1)
 
 ## Summary
-- 796 nodes · 1748 edges · 34 communities (33 shown, 1 thin omitted)
+- 796 nodes · 1752 edges · 34 communities (33 shown, 1 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 63 edges (avg confidence: 0.9)
 - Token cost: 182,460 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e2dc1ccb`
+- Built from commit: `517ffe6a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,8 +54,8 @@
 1. `next` - 35 edges
 2. `getPractice` - 33 edges
 3. `payload` - 33 edges
-4. `PageShell()` - 24 edges
-5. `pageMetadata()` - 24 edges
+4. `pageMetadata()` - 24 edges
+5. `PageShell()` - 24 edges
 6. `HomePage()` - 21 edges
 7. `compilerOptions` - 17 edges
 8. `Reveal()` - 16 edges
@@ -67,12 +67,12 @@
   docs/superpowers/plans/2026-12-14-phase-1-public-site.md → src/payload-types.ts
 - `Rules` --semantically_similar_to--> `No real patient data rule`  [INFERRED] [semantically similar]
   docs/local-dev.md → CLAUDE.md
-- `Content shows without JavaScript` --semantically_similar_to--> `Content readable before JavaScript loads`  [INFERRED] [semantically similar]
-  CLAUDE.md → docs/superpowers/plans/2026-12-14-phase-1-public-site.md
-- `Content shows without JavaScript` --semantically_similar_to--> `Motion can be turned off`  [INFERRED] [semantically similar]
-  CLAUDE.md → docs/superpowers/plans/2026-12-14-phase-1-public-site.md
 - `Mobile first rule` --semantically_similar_to--> `Design for 360 px first`  [INFERRED] [semantically similar]
   CLAUDE.md → docs/spec.md
+- `Performance budgets` --semantically_similar_to--> `Mobile performance targets`  [INFERRED] [semantically similar]
+  CLAUDE.md → docs/spec.md
+- `Content shows without JavaScript` --semantically_similar_to--> `Content readable before JavaScript loads`  [INFERRED] [semantically similar]
+  CLAUDE.md → docs/superpowers/plans/2026-12-14-phase-1-public-site.md
 
 ## Import Cycles
 - None detected.
@@ -110,7 +110,7 @@ Nodes (25): dirname, __filename, nextConfig, @payloadcms/next@3.96.0, @payloadcm
 
 ### Community 6 - "Browser Tests and Tools"
 Cohesion: 0.05
-Nodes (25): Content shows without JavaScript, Animate only transform, opacity and clip-path, Content readable before JavaScript loads, Illustrative image label, Motion can be turned off, Phase 1 build plan: public site, Review focus, Rules for every task (+17 more)
+Nodes (26): Content shows without JavaScript, Animate only transform, opacity and clip-path, Content readable before JavaScript loads, Illustrative image label, Motion can be turned off, Phase 1 build plan: public site, Review focus, Rules for every task (+18 more)
 
 ### Community 7 - "steps"
 Cohesion: 0.31
@@ -129,8 +129,8 @@ Cohesion: 0.07
 Nodes (42): Next.js upgrade reminders, This is NOT the Next.js you know, Feature branches only, Git rules, graphify, No real patient data rule, Obvious placeholders rule, Owner confirmation before commit or push (+34 more)
 
 ### Community 11 - "Enquiry Form Code"
-Cohesion: 0.12
-Nodes (20): Honeypot, duplicate and rate-limit checks, Task 8: enquiry form, Enquiry form, Enquiry spam and rate limits, Minimal enquiry data, Trusted x-forwarded-for requirement, clientAddress(), enquiryAction() (+12 more)
+Cohesion: 0.11
+Nodes (20): Honeypot, duplicate and rate-limit checks, Enquiry form, Enquiry spam and rate limits, Minimal enquiry data, Trusted x-forwarded-for requirement, clientAddress(), enquiryAction(), submitEnquiry() (+12 more)
 
 ### Community 12 - "Docker Template (Outdated)"
 Cohesion: 0.09
@@ -217,8 +217,8 @@ Cohesion: 0.32
 Nodes (3): Task 6: home page, Marquee(), Statement()
 
 ## Knowledge Gaps
-- **13 isolated node(s):** `Neon dev branch before use`, `Colour journey of sliding sheets`, `Glass and soft shadows`, `SHA-256 repository object format`, `DPDP compliance` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 276 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **13 isolated node(s):** `Feature branches only`, `Obvious placeholders rule`, `Neon dev branch before use`, `SHA-256 repository object format`, `DPDP compliance` (+8 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 275 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -226,15 +226,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Task 1: project setup` connect `Browser Tests and Tools` to `Content Model and Access`, `README.md`, `ci.yml`, `Package Metadata`, `Vitest Setup`?**
   _High betweenness centrality (0.172) - this node is a cross-community bridge._
-- **What connects `Neon dev branch before use`, `Colour journey of sliding sheets`, `Glass and soft shadows` to the rest of the system?**
+- **What connects `Feature branches only`, `Obvious placeholders rule`, `Neon dev branch before use` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Inner Pages` be split into smaller, more focused modules?**
   _Cohesion score 0.05713218820014936 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `Inner Pages` to `Portfolio.tsx`, `Layout, Header and Motion`, `Content Model and Access`, `Videos and Generated Types`, `Payload Admin and API`, `Hero Banner and Slider`, `Enquiry Form Code`, `Runtime Dependencies`, `Package Metadata`, `Arc`, `(site)/page.tsx`, `Services.tsx`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+  _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Should `Layout, Header and Motion` be split into smaller, more focused modules?**
-  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08244897959183674 - nodes in this community are weakly interconnected._
 - **Why does `payload` connect `Content Model and Access` to `Inner Pages`, `Payload Admin and API`, `README.md`, `Enquiry Form Code`, `Runtime Dependencies`, `Package Metadata`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
 - **Should `Content Model and Access` be split into smaller, more focused modules?**
   _Cohesion score 0.0803312629399586 - nodes in this community are weakly interconnected._

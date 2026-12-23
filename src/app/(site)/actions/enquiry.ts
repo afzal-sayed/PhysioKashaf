@@ -31,7 +31,7 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
     return {
       ok: false,
       errors: { form: 'We could not send your enquiry just now. Please try again in a minute, or call us.' },
-      values: { name: input.name, phone: input.phone, message: input.message },
+      values: { name: input.name, phone: input.phone, message: input.message, consent: input.consent === 'on' },
     }
   }
 }

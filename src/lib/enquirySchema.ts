@@ -6,7 +6,10 @@ export type EnquiryInput = {
   website?: string
 }
 
-export type EnquiryValues = { name: string; phone: string; message: string }
+/** What the visitor entered, sent back so that an error never costs them their work. */
+export type EnquiryValues = { name: string; phone: string; message: string; consent: boolean }
+
+const MIN_MESSAGE = 5
 
 export type ParsedEnquiry =
   | { ok: true; data: { name: string; phone: string; message: string } }
@@ -35,15 +38,16 @@ export function parseEnquiry(input: EnquiryInput): ParsedEnquiry {
   const phone = normalisePhone(phoneRaw)
   if (!phone) errors.phone = 'Please enter a 10-digit mobile number, for example 98765 43210.'
 
-  if (message.length < 5) errors.message = 'Please tell us a little about what you need.'
+  if (message.length < MIN_MESSAGE) errors.message = `Please write at least ${MIN_MESSAGE} characters, so we know how to help.`
   else if (message.length > 2000) errors.message = 'Please use 2000 characters or fewer.'
 
-  if (input.consent !== 'on' && input.consent !== 'true') {
+  const consent = input.consent === 'on' || input.consent === 'true'
+  if (!consent) {
     errors.consent = 'Please tick the box so we can store your enquiry and contact you.'
   }
 
   if (Object.keys(errors).length > 0 || !phone) {
-    return { ok: false, errors, values: { name, phone: phoneRaw, message } }
+    return { ok: false, errors, values: { name, phone: phoneRaw, message, consent } }
   }
   return { ok: true, data: { name, phone, message } }
 }

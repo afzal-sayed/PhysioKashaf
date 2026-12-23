@@ -57,7 +57,8 @@ test('dragging works for a joint that starts sideways and is zoomed in', async (
   await page.mouse.down()
   await page.mouse.move(b.x + b.width / 2 - 30, b.y - 260, { steps: 6 })
   await page.mouse.up()
-  expect(parseInt((await page.locator('#move [data-reading]').textContent())!)).toBeGreaterThan(45)
+  // The number can appear a moment after the mouse is released.
+  await expect.poll(async () => parseInt((await page.locator('#move [data-reading]').textContent())!)).toBeGreaterThan(45)
 })
 
 test.describe('phone', () => {
