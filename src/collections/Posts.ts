@@ -1,18 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { isStaff, publishedOrStaff } from '../access/isStaff'
-import { revalidateCollection, revalidateCollectionDelete } from '../hooks/revalidate'
+import { contentCollection, contentTeamOnly } from './content'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'publishedAt', '_status'] },
-  access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
-  versions: { drafts: true },
+  admin: { hidden: contentTeamOnly, useAsTitle: 'title', defaultColumns: ['title', 'publishedAt', '_status'] },
   defaultSort: '-publishedAt',
-  hooks: {
-    afterChange: [revalidateCollection('posts')],
-    afterDelete: [revalidateCollectionDelete('posts')],
-  },
+  ...contentCollection('posts'),
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },

@@ -1,18 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { isStaff, publishedOrStaff } from '../access/isStaff'
-import { revalidateCollection, revalidateCollectionDelete } from '../hooks/revalidate'
+import { contentCollection, contentTeamOnly } from './content'
 
 export const Faqs: CollectionConfig = {
   slug: 'faqs',
-  admin: { useAsTitle: 'question' },
-  access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
-  versions: { drafts: true },
+  admin: { hidden: contentTeamOnly, useAsTitle: 'question' },
   defaultSort: 'order',
-  hooks: {
-    afterChange: [revalidateCollection('faqs')],
-    afterDelete: [revalidateCollectionDelete('faqs')],
-  },
+  ...contentCollection('faqs'),
   fields: [
     { name: 'question', type: 'text', required: true },
     { name: 'answer', type: 'richText', required: true },

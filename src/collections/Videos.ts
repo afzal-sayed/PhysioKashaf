@@ -1,18 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { isStaff, publishedOrStaff } from '../access/isStaff'
-import { revalidateCollection, revalidateCollectionDelete } from '../hooks/revalidate'
+import { contentCollection, contentTeamOnly } from './content'
 
 export const Videos: CollectionConfig = {
   slug: 'videos',
-  admin: { useAsTitle: 'title' },
-  access: { read: publishedOrStaff, create: isStaff, update: isStaff, delete: isStaff },
-  versions: { drafts: true },
+  admin: { hidden: contentTeamOnly, useAsTitle: 'title' },
   defaultSort: 'order',
-  hooks: {
-    afterChange: [revalidateCollection('videos')],
-    afterDelete: [revalidateCollectionDelete('videos')],
-  },
+  ...contentCollection('videos'),
   fields: [
     { name: 'title', type: 'text', required: true },
     {

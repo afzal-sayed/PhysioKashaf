@@ -1,12 +1,13 @@
 import type { GlobalConfig } from 'payload'
 
-import { isStaff } from '../access/isStaff'
+import { hiddenExcept, ownerOnly } from '../access/roles'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 // The site name is PhysioKashaf. City, phone and registration number stay obvious placeholders until the owner supplies them.
 export const Practice: GlobalConfig = {
   slug: 'practice',
-  access: { read: () => true, update: isStaff },
+  admin: { hidden: hiddenExcept('owner') },
+  access: { read: () => true, update: ownerOnly },
   hooks: { afterChange: [revalidateGlobal('practice')] },
   fields: [
     { name: 'name', type: 'text', required: true, defaultValue: 'PhysioKashaf' },

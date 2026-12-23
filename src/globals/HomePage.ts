@@ -1,11 +1,12 @@
 import type { GlobalConfig } from 'payload'
 
-import { isStaff } from '../access/isStaff'
+import { hiddenExcept, ownerOnly } from '../access/roles'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
-  access: { read: () => true, update: isStaff },
+  admin: { hidden: hiddenExcept('owner') },
+  access: { read: () => true, update: ownerOnly },
   hooks: { afterChange: [revalidateGlobal('home')] },
   fields: [
     { name: 'heroHeading', type: 'text', required: true, defaultValue: 'Move freely again.' },
