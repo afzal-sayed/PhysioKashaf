@@ -1,10 +1,10 @@
 {
-  "0": "Accordion.tsx",
+  "0": "@payloadcms/richtext-lexical",
+  "16": "Architecture, data and security",
   "18": "Services.tsx",
-  "24": "Reveal",
-  "27": "SEO, accessibility and responsive design",
-  "28": "Performance and low-end mobile",
+  "24": "(site)/page.tsx",
+  "28": "VideoRail.tsx",
   "30": "Statement.tsx",
   "31": "Portfolio.tsx",
-  "32": "dotenv"
+  "32": "placeholder.ts"
 }

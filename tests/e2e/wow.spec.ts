@@ -192,3 +192,35 @@ test('phones: no pale strip under the footer', async ({ page }) => {
   const gap = await page.evaluate(() => document.documentElement.scrollHeight - (document.querySelector('footer')!.getBoundingClientRect().bottom + scrollY))
   expect(Math.abs(gap)).toBeLessThanOrEqual(1)
 })
+
+test('the brand word is never covered by the person, at any screen size', async ({ page }) => {
+  for (const [width, height] of [[320, 640], [390, 844], [430, 932], [820, 1180], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    const r = await page.evaluate(() => {
+      const range = document.createRange()
+      range.selectNodeContents(document.querySelector('#hero [data-fx="hero-word"]')!)
+      const w = range.getBoundingClientRect()
+      const p = document.querySelector('#hero [data-fx="hero-person"]')!.getBoundingClientRect()
+      const size = parseFloat(getComputedStyle(document.querySelector('#hero [data-fx="hero-word"] span')!).fontSize)
+      // Where the cut-out is not transparent, and where the letters end (without the line's empty space).
+      return { left: w.left, right: w.right, letters: w.top + size * 1.02, share: w.width / innerWidth, person: { left: p.left + p.width * 0.17, top: p.top + p.height * 0.04 } }
+    })
+    const label = `${width}x${height}`
+    expect(r.left, label).toBeGreaterThanOrEqual(0)
+    expect(r.right, label).toBeLessThanOrEqual(width)
+    expect(r.share, `${label}: still a big brand moment`).toBeGreaterThan(0.55)
+    expect(r.right <= r.person.left || r.letters <= r.person.top, `${label}: ${JSON.stringify(r)}`).toBe(true)
+  }
+})
+
+test('the brand word changes colour on scroll, and stays white when motion is off', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const tint = () => page.locator('#hero [data-fx="hero-tint"]').evaluate((e) => Number(getComputedStyle(e).opacity))
+  expect(await tint()).toBe(0)
+  await page.evaluate(() => window.scrollTo({ top: 260, behavior: 'instant' }))
+  await expect.poll(tint).toBeGreaterThan(0.5)
+  await page.getByRole('button', { name: /^motion/i }).click()
+  await expect.poll(tint).toBe(0)
+})

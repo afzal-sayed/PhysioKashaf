@@ -210,7 +210,13 @@ html[data-motion='on'] [data-marquee] ul {
 
 @keyframes hero-word {
   to {
-    translate: 0 26vh;
+    translate: 0 var(--drift, 7vh);
+  }
+}
+
+@keyframes hero-tint {
+  to {
+    opacity: 1;
   }
 }
 
@@ -256,6 +262,12 @@ html[data-motion='on'] [data-marquee] ul {
       animation: hero-word linear both;
       animation-timeline: scroll(root);
       animation-range: 0 100vh;
+    }
+
+    html[data-motion='on'] [data-fx='hero-tint'] {
+      animation: hero-tint linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--tint-by, 8vh);
     }
 
     html[data-motion='on'] [data-fx='hero-side'] {
