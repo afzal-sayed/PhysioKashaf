@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { contentCollection, contentTeamOnly } from './content'
+import { seoField } from './seoField'
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -24,5 +25,6 @@ export const Services: CollectionConfig = {
       admin: { description: 'Optional. A general safety note is shown when left empty.' },
     },
     { name: 'order', type: 'number', required: true, defaultValue: 100, index: true },
+    seoField,
   ],
 }

@@ -1,10 +1,15 @@
 import { PageShell } from '@/components/PageShell'
 import { getPractice } from '@/lib/content'
-import { pageTitle } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata() {
   const p = await getPractice()
-  return { title: pageTitle('Terms', p.name), description: 'Terms of use and cancellation policy.' }
+  return pageMetadata({
+    practice: p,
+    path: '/terms',
+    title: 'Terms',
+    description: 'Terms of use and cancellation policy.',
+  })
 }
 
 export default function TermsPage() {

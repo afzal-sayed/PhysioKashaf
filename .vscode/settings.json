@@ -1,5 +1,9 @@
 {
   "npm.packageManager": "pnpm",
+  "files.watcherExclude": {
+    "**/.next/**": true,
+    "**/.next-e2e/**": true
+  },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",

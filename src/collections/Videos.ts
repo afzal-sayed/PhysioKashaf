@@ -18,6 +18,17 @@ export const Videos: CollectionConfig = {
     },
     { name: 'videoUrl', type: 'text', required: true, admin: { description: 'Link to the video (https).' } },
     { name: 'topic', type: 'text', index: true, admin: { description: 'Used for the filter on the videos page, e.g. Neck.' } },
+    {
+      name: 'description',
+      type: 'textarea',
+      maxLength: 500,
+      admin: { description: 'Optional. One or two sentences for Google. Not shown on the page.' },
+    },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      admin: { description: 'Optional. When the video first went online. Left empty, the day it was added here is used.', position: 'sidebar' },
+    },
     { name: 'order', type: 'number', required: true, defaultValue: 100 },
   ],
 }

@@ -56,7 +56,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run dev -- --port ${PORT}`,
-    env: { DATABASE_URL: process.env.DATABASE_URL, NEXT_DIST_DIR: '.next-e2e' },
+    env: { DATABASE_URL: process.env.DATABASE_URL, SITE_URL: baseURL, NEXT_DIST_DIR: '.next-e2e' },
     reuseExistingServer: true,
     url: baseURL,
     // A fresh machine compiles the page and creates the database tables first.

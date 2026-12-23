@@ -4,13 +4,19 @@ import { Arc } from '@/components/Arc'
 import { Media } from '@/components/Media'
 import { PageShell } from '@/components/PageShell'
 import { getPosts, getPractice } from '@/lib/content'
-import { formatDate, pageTitle } from '@/lib/format'
+import { formatDate } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 
 import styles from './blog.module.css'
 
 export async function generateMetadata() {
   const p = await getPractice()
-  return { title: pageTitle('Blog', p.name), description: 'Plain-language physiotherapy articles, each with a named author and review date.' }
+  return pageMetadata({
+    practice: p,
+    path: '/blog',
+    title: 'Blog',
+    description: 'Plain-language physiotherapy articles, each with a named author and review date.',
+  })
 }
 
 export default async function BlogPage() {

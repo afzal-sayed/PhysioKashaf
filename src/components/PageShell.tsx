@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-import { Arc } from './Arc'
-import styles from './PageShell.module.css'
+import { breadcrumbData, type Crumb } from '@/lib/seo'
 
-type Crumb = { label: string; href?: string }
+import { Arc } from './Arc'
+import { JsonLd } from './JsonLd'
+import styles from './PageShell.module.css'
 
 /**
  * Frame for inner pages: a dark header with a giant drifting word, then the content on a sheet
@@ -60,6 +61,7 @@ export function PageShell({
           <div className={wide ? `${styles.body} ${styles.wide}` : styles.body}>{children}</div>
         </div>
       </div>
+      {crumbs.length > 0 && <JsonLd data={breadcrumbData(crumbs)} />}
     </>
   )
 }

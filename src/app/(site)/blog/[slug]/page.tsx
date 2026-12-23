@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Media } from '@/components/Media'
+import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { getPost, getPractice } from '@/lib/content'
 import { formatDate, pageTitle } from '@/lib/format'
+import { articleData, contentPath, pageMetadata } from '@/lib/seo'
 
 import styles from './post.module.css'
 
@@ -15,12 +17,20 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const [post, practice] = await Promise.all([getPost(slug), getPractice()])
   if (!post) return { title: pageTitle('Article not found', practice.name) }
-  return { title: pageTitle(post.title, practice.name), description: post.excerpt }
+  return pageMetadata({
+    practice,
+    path: contentPath('blog', post.slug),
+    title: post.title,
+    description: post.excerpt,
+    seo: post.seo,
+    image: post.coverImage,
+    article: post,
+  })
 }
 
 export default async function PostPage({ params }: Props) {
   const { slug } = await params
-  const post = await getPost(slug)
+  const [post, practice] = await Promise.all([getPost(slug), getPractice()])
   if (!post) notFound()
   const sources = (post.sources ?? '').split('\n').map((s) => s.trim()).filter(Boolean)
 
@@ -28,7 +38,7 @@ export default async function PostPage({ params }: Props) {
     <PageShell
       title={post.title}
       word="article"
-      crumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Article' }]}
+      crumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Article', name: post.title }]}
       lead={post.excerpt}
       visual={post.coverImage && <Media resource={post.coverImage} priority sizes="(min-width: 860px) 45vw, 92vw" />}
     >
@@ -67,6 +77,7 @@ export default async function PostPage({ params }: Props) {
           Book an assessment
         </Link>
       </p>
+      <JsonLd data={articleData(post, practice)} />
     </PageShell>
   )
 }

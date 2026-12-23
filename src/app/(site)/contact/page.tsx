@@ -1,14 +1,21 @@
 import { EnquiryForm } from '@/components/EnquiryForm'
+import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { getPractice } from '@/lib/content'
 import { telHref, whatsappHref } from '@/lib/contact'
-import { mapsHref, pageTitle } from '@/lib/format'
+import { mapsHref } from '@/lib/format'
+import { clinicData, pageMetadata, withCity } from '@/lib/seo'
 
 import styles from './contact.module.css'
 
 export async function generateMetadata() {
   const p = await getPractice()
-  return { title: pageTitle('Contact', p.name), description: `Call, message or visit ${p.name} in ${p.city}.` }
+  return pageMetadata({
+    practice: p,
+    path: '/contact',
+    title: withCity('Contact a physiotherapist', p.city),
+    description: `Call, message or visit ${p.name} in ${p.city}.`,
+  })
 }
 
 export default async function ContactPage() {
@@ -50,6 +57,7 @@ export default async function ContactPage() {
           <EnquiryForm practiceName={p.name} />
         </div>
       </div>
+      <JsonLd data={clinicData(p)} />
     </PageShell>
   )
 }

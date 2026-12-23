@@ -1,10 +1,11 @@
 import Link from 'next/link'
 
+import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { VideoRail } from '@/components/home/VideoRail'
 import { toRailVideos } from '@/components/home/railVideos'
 import { getPractice, getVideos } from '@/lib/content'
-import { pageTitle } from '@/lib/format'
+import { pageMetadata, videoData } from '@/lib/seo'
 
 import styles from './media.module.css'
 
@@ -12,7 +13,12 @@ type Props = { searchParams: Promise<{ topic?: string | string[] }> }
 
 export async function generateMetadata() {
   const p = await getPractice()
-  return { title: pageTitle('Videos', p.name), description: 'Short physiotherapy videos you can follow at home.' }
+  return pageMetadata({
+    practice: p,
+    path: '/media',
+    title: 'Videos',
+    description: 'Short physiotherapy videos you can follow at home.',
+  })
 }
 
 export default async function MediaPage({ searchParams }: Props) {
@@ -37,6 +43,10 @@ export default async function MediaPage({ searchParams }: Props) {
         </nav>
       )}
       {shown.length === 0 ? <p>No videos yet.</p> : <VideoRail videos={shown} eager={3} />}
+      {videos.map((v) => {
+        const data = videoData(v)
+        return data && <JsonLd key={v.id} data={data} />
+      })}
     </PageShell>
   )
 }
