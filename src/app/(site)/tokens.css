@@ -1,4 +1,3 @@
-/* Theme "a" (teal) copied from design/prototype/index.html. */
 :root {
   --body: var(--font-body), system-ui, sans-serif;
   --head: var(--body);
@@ -12,13 +11,12 @@
   --night: #04171c;
   --aqua: #8fe0d8;
   --ink: #0e2429;
-  --gold: #cfe6e2;
   --leaf: #d9e8e6;
   --white: #fff;
   --ph1: #3a7580;
   --ph2: #0d3a44;
 
-  /* Motion tokens (used from Task 4) */
+  /* Motion */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --fast: 180ms;
   --mid: 320ms;
@@ -237,11 +235,6 @@ textarea {
   pointer-events: none;
   padding-bottom: 0.12em;
   margin-bottom: -0.42em;
-}
-
-.block {
-  padding: 48px 0;
-  min-height: 30vh;
 }
 
 .sr-only {

@@ -1,6 +1,6 @@
 import type { Access, FieldAccess, PayloadRequest } from 'payload'
 
-export type Role = 'owner' | 'receptionist' | 'editor'
+type Role = 'owner' | 'receptionist' | 'editor'
 
 export const roleOptions: { label: string; value: Role }[] = [
   { label: 'Owner: everything', value: 'owner' },
@@ -11,7 +11,7 @@ export const roleOptions: { label: string; value: Role }[] = [
 type Requester = PayloadRequest['user'] | { role?: string | null } | null | undefined
 
 /** The signed-in user's role. Payload reads the user from the database on every request. */
-export const roleOf = (user: Requester): Role | undefined => (user as { role?: Role } | null | undefined)?.role
+const roleOf = (user: Requester): Role | undefined => (user as { role?: Role } | null | undefined)?.role
 
 export const is = (user: Requester, ...roles: Role[]) => {
   const role = roleOf(user)

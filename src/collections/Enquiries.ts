@@ -7,9 +7,9 @@ import { VISIT_DAYS, VISIT_TIMES } from '../lib/visitTimes'
 const frontDesk = allow('owner', 'receptionist')
 
 /**
- * Phase 1 stores only what a visitor enters in the enquiry form, and how staff followed it up.
- * No diagnosis or history fields. Visitors cannot read or write this collection;
- * the public form will submit through a server action that validates and rate-limits.
+ * Stores only what a visitor enters in the enquiry form, and how staff followed it up.
+ * No diagnosis or history fields. Visitors cannot read or write this collection: the public form
+ * goes through a server action that validates and rate-limits.
  */
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',

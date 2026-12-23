@@ -2,7 +2,7 @@ import type { HomePage } from '@/payload-types'
 
 import { BOOK_HREF } from './contact'
 
-export type HeroImage = { url: string; alt: string; illustrative?: boolean }
+type HeroImage = { url: string; alt: string; illustrative?: boolean }
 
 export type HeroSlide = {
   id: string
@@ -14,7 +14,7 @@ export type HeroSlide = {
   layered?: { word: string | null; cutout: HeroImage | null }
 }
 
-export const MAX_SLIDES = 5
+const MAX_SLIDES = 5
 const DEFAULT_CTA = { label: 'Book an assessment', href: BOOK_HREF }
 
 /** Admin links may point to this site (/page or #section) or to https. Anything else falls back to Book. */

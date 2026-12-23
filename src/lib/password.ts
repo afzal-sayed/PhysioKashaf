@@ -1,6 +1,6 @@
-export type PasswordRule = 'length' | 'upper' | 'lower' | 'number' | 'symbol' | 'common' | 'personal'
+type PasswordRule = 'length' | 'upper' | 'lower' | 'number' | 'symbol' | 'common' | 'personal'
 
-export const MIN_LENGTH = 12
+const MIN_LENGTH = 12
 const MAX_LENGTH = 128
 
 export const passwordRules: { rule: PasswordRule; text: string }[] = [

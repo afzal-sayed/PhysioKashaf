@@ -113,12 +113,6 @@ export async function seedPlaceholders(payload: Payload) {
     })
   }
 
-  // Topics for the video filter, added to videos created before topics existed.
-  for (const [title, topic] of [['Desk neck stretches', 'Neck'], ['Lifting without straining your back', 'Back'], ['Warming up your knees', 'Knee']]) {
-    const v = await payload.find({ collection: 'videos', where: { title: { equals: title } }, limit: 1, draft: true })
-    if (v.docs[0] && !v.docs[0].topic) await payload.update({ collection: 'videos', id: v.docs[0].id, data: { topic }, draft: false })
-  }
-
   // The doctor's portfolio. Every fact is a bracketed placeholder until the owner supplies real values.
   const portfolio = await payload.findGlobal({ slug: 'portfolio' })
   if (!portfolio.stats || portfolio.stats.length === 0) {
@@ -144,24 +138,6 @@ export async function seedPlaceholders(payload: Payload) {
     })
   }
 
-  // Touch the globals so they exist with their placeholder defaults.
-  const practice = await payload.findGlobal({ slug: 'practice' })
-  await payload.updateGlobal({
-    slug: 'practice',
-    data: {
-      // The site name is PhysioKashaf; replace the old bracketed placeholder if it is still there.
-      ...(practice.name.startsWith('[') ? { name: 'PhysioKashaf' } : {}),
-    },
-  })
-  const home = await payload.findGlobal({ slug: 'home-page' })
-  const stale = home.heroHeading === '[Hero heading]' || home.heroSubheading === '[Hero subheading]'
-  await payload.updateGlobal({
-    slug: 'home-page',
-    data: stale
-      ? {
-          heroHeading: 'Move freely again.',
-          heroSubheading: 'One-to-one physiotherapy in [City], built around what you want to get back to.',
-        }
-      : {},
-  })
+  // Save the globals so they exist with their placeholder defaults.
+  for (const slug of ['practice', 'home-page'] as const) await payload.updateGlobal({ slug, data: {} })
 }
