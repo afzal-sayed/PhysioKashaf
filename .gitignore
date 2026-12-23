@@ -4,7 +4,7 @@ _scaffold/
 .env
 .env.*
 !.env.example
-media/
+/media/
 backups/
 *.dump
 *.sql.gz

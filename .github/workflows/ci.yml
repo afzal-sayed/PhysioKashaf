@@ -3,6 +3,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -20,17 +23,30 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio
+      TEST_DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio_test
       PAYLOAD_SECRET: ci-secret-not-for-production
       CI: 'true'
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 object hashes, which actions/checkout@v4 cannot fetch.
+      - name: Check out the code
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint
+      - name: Create a separate database for the integration tests
+        run: PGPASSWORD=ci_only_password psql -h localhost -U postgres -c 'CREATE DATABASE physio_test'
       - run: npm run test:int
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test

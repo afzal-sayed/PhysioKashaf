@@ -42,5 +42,7 @@ export default defineConfig({
     command: 'npm run dev',
     reuseExistingServer: true,
     url: 'http://localhost:3000',
+    // A fresh machine compiles the page and creates the database tables first.
+    timeout: 180_000,
   },
 })
