@@ -1,19 +1,40 @@
 .services {
-  padding: 72px 0;
+  --giant: rgba(143, 224, 216, 0.36);
+  overflow: clip;
+  background: linear-gradient(180deg, var(--night), #0a2e36);
 }
 
 .row {
   display: grid;
-  gap: 14px;
+  gap: 20px;
 }
 
 .row > div > * + * {
   margin-top: 0.9em;
 }
 
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--aqua);
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+.more span:last-child {
+  transition: transform var(--mid) var(--ease);
+}
+
+.more:hover span:last-child {
+  transform: translateX(8px);
+}
+
 @media (min-width: 800px) {
   .row:has(figure) {
     grid-template-columns: 1fr 1fr;
+    gap: 36px;
     align-items: center;
   }
 }

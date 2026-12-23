@@ -11,10 +11,8 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const [practice, portfolio] = await Promise.all([getPractice(), getPortfolio()])
   return (
-    <PageShell title={`About ${practice.name}`} crumbs={[{ label: 'About' }]} lead={`Physiotherapy in ${practice.city}.`} wide>
+    <PageShell title={`About ${practice.name}`} crumbs={[{ label: 'About' }]} lead={`Physiotherapy in ${practice.city}.`} word="about" wide>
       <Portfolio portfolio={portfolio} practice={practice} variant="full" />
-      <h2>Registration</h2>
-      <p>Registration number: {practice.registrationNumber}</p>
       {practice.hours && practice.hours.length > 0 && (
         <>
           <h2>Clinic hours</h2>

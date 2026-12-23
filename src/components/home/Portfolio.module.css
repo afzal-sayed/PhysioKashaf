@@ -1,7 +1,21 @@
 .portfolio {
-  position: relative;
-  padding: 72px 0;
-  overflow: hidden;
+  overflow: clip;
+  background: linear-gradient(180deg, #a9d2d0, var(--mist) 46%);
+}
+
+.full .grid {
+  align-items: start;
+}
+
+.giant {
+  --giant: rgba(255, 255, 255, 0.95);
+  margin-bottom: -0.1em;
+}
+
+@media (min-width: 860px) {
+  .giant {
+    margin-bottom: -0.3em;
+  }
 }
 
 .grid {

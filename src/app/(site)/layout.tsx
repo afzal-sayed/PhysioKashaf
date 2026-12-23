@@ -4,6 +4,7 @@ import React from 'react'
 import { ActionBar } from '@/components/ActionBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { PointerEffects } from '@/components/motion/PointerEffects'
 import { MotionProvider } from '@/components/motion/MotionProvider'
 import { getPractice } from '@/lib/content'
 import { motionInitScript } from '@/lib/motion'
@@ -11,6 +12,7 @@ import { motionInitScript } from '@/lib/motion'
 import './tokens.css'
 import './skip.css'
 import './motion.css'
+import './scroll.css'
 
 // One self-hosted variable font file; CSS uses weights 300, 400 and 600.
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -53,6 +55,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         </main>
         <Footer practice={practice} />
         <ActionBar phone={practice.phone} whatsapp={practice.whatsapp} />
+        <PointerEffects />
         </MotionProvider>
       </body>
     </html>

@@ -9,7 +9,7 @@ export async function generateMetadata() {
 
 export default function TermsPage() {
   return (
-    <PageShell title="Terms" crumbs={[{ label: 'Terms' }]}>
+    <PageShell title="Terms" lead="Using this website, and changing an appointment." crumbs={[{ label: 'Terms' }]}>
       <p role="note">
         <strong>Draft: to be reviewed by a lawyer before launch.</strong> Placeholder wording, not legal advice.
       </p>

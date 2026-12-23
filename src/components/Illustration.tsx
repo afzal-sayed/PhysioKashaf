@@ -20,8 +20,10 @@ export function Illustration({
   parallax?: number
 }) {
   return (
-    <figure className={`${styles.frame} ${className ?? ''}`} data-parallax={parallax}>
+    <figure className={`${styles.frame} ${className ?? ''}`} data-parallax={parallax} style={parallax ? ({ '--p': `${parallax}px` } as React.CSSProperties) : undefined}>
+      <div className={styles.wipe} data-fx="wipe">
       <Image src={src} alt={alt} fill sizes={sizes} className={styles.img} style={{ objectPosition: position }} />
+      </div>
       <figcaption className={styles.label}>Illustrative image</figcaption>
     </figure>
   )

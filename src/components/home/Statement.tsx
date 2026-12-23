@@ -1,20 +1,29 @@
-import { Reveal } from '@/components/motion/Reveal'
-
+import { Marquee } from './Marquee'
 import styles from './Statement.module.css'
 
-export function Statement() {
+const TEXT = 'Getting you back to the movements your day depends on, with treatment in the clinic and practice at home.'
+
+export function Statement({ topics }: { topics: string[] }) {
+  const words = TEXT.split(' ')
   return (
-    <Reveal as="section" id="band" className={styles.band}>
+    <section id="band" className={`dark sheet ${styles.band}`}>
       <div className="wrap">
-        <p>
-          Getting you back to the movements your day depends on, with treatment in the clinic and practice at home.
+        {/* One plain sentence. Each word only changes brightness as you scroll. */}
+        <p data-fx="lit-text">
+          {words.map((w, i) => (
+            <span key={i} data-fx="lit" style={{ '--at': (i / (words.length - 1)).toFixed(3) } as React.CSSProperties}>
+              {i ? ' ' : ''}
+              {w}
+            </span>
+          ))}
         </p>
-        <ul>
+        <ul className={styles.points}>
           <li>One-to-one sessions</li>
           <li>A written home plan</li>
           <li>Progress you can see</li>
         </ul>
       </div>
-    </Reveal>
+      <Marquee items={topics} />
+    </section>
   )
 }

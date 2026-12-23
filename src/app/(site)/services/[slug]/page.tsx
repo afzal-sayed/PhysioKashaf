@@ -4,8 +4,11 @@ import { notFound } from 'next/navigation'
 
 import { Media } from '@/components/Media'
 import { PageShell } from '@/components/PageShell'
-import { getPractice, getService } from '@/lib/content'
+import { getPractice, getService, getServices } from '@/lib/content'
 import { pageTitle } from '@/lib/format'
+import { previewUrl } from '@/lib/preview'
+
+import styles from './service.module.css'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -24,17 +27,48 @@ export default async function ServicePage({ params }: Props) {
   const service = await getService(slug)
   if (!service) notFound()
 
+  const others = (await getServices()).filter((s) => s.id !== service.id)
+
   return (
-    <PageShell title={service.title} lead={service.summary} crumbs={[{ label: 'Services', href: '/#services' }, { label: service.title }]}>
-      <Media resource={service.image} sizes="(min-width: 800px) 600px, 100vw" />
-      {service.body && <RichText data={service.body} />}
-      <h2>When to see a doctor</h2>
-      <p>{service.whenToSeeDoctor || GENERAL_SAFETY}</p>
-      <p>
-        <Link className="btn" href="/#book">
-          Book an assessment
-        </Link>
-      </p>
+    <PageShell
+      title={service.title}
+      lead={service.summary}
+      word="treatment"
+      crumbs={[{ label: 'Services', href: '/#services' }, { label: service.title }]}
+      visual={
+        service.image && (
+          <div style={{ viewTransitionName: `service-${service.slug}` }}>
+            <Media resource={service.image} priority sizes="(min-width: 860px) 45vw, 92vw" />
+          </div>
+        )
+      }
+      wide
+    >
+      <div className={styles.grid}>
+        <div className={styles.text}>{service.body ? <RichText data={service.body} /> : <p>{service.summary}</p>}</div>
+        <aside className={styles.care} aria-labelledby="care-title">
+          <h2 id="care-title">When to see a doctor</h2>
+          <p>{service.whenToSeeDoctor || GENERAL_SAFETY}</p>
+          <Link className="btn" href="/#book">
+            Book an assessment
+          </Link>
+        </aside>
+      </div>
+      {others.length > 0 && (
+        <section className={styles.more} aria-labelledby="more-title">
+          <h2 id="more-title">Other ways I can help</h2>
+          <ul>
+            {others.map((s) => (
+              <li key={s.id}>
+                <a href={`/services/${s.slug}`} data-preview={previewUrl(s.image)}>
+                  <span>{s.title}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </PageShell>
   )
 }

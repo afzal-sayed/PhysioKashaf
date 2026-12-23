@@ -2,6 +2,7 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import Link from 'next/link'
 
 import { Media } from '@/components/Media'
+import { CountUp } from '@/components/motion/CountUp'
 import { Reveal } from '@/components/motion/Reveal'
 import type { Portfolio as PortfolioDoc, Practice } from '@/payload-types'
 
@@ -21,13 +22,20 @@ export function Portfolio({
   variant?: 'summary' | 'full'
 }) {
   const full = variant === 'full'
+  // The name in giant type behind the portrait, once there is a real one.
+  const giant = portfolio.doctorName.startsWith('[') ? 'your physio' : portfolio.doctorName.toLowerCase()
   const photo = typeof portfolio.photo === 'object' && portfolio.photo?.url ? portfolio.photo : null
 
   return (
-    <Reveal as="section" id={full ? 'doctor' : 'portfolio'} className={styles.portfolio}>
-      <div className={full ? styles.grid : `wrap ${styles.grid}`}>
-        <div className={styles.photoCol} data-parallax="22" data-parallax-min="800">
-          <div className={styles.photoCard}>
+    <section id={full ? 'doctor' : 'portfolio'} className={full ? styles.full : `sheet ${styles.portfolio}`}>
+      {!full && (
+        <span className={`giant ${styles.giant}`} data-fx="side" aria-hidden="true">
+          {giant}
+        </span>
+      )}
+      <Reveal className={full ? styles.grid : `wrap ${styles.grid}`}>
+        <div className={styles.photoCol} data-parallax>
+          <div className={styles.photoCard} data-tilt>
             {photo ? (
               <Media resource={portfolio.photo} sizes="(min-width: 860px) 380px, 80vw" />
             ) : (
@@ -48,8 +56,8 @@ export function Portfolio({
           {portfolio.stats && portfolio.stats.length > 0 && (
             <ul className={styles.stats} aria-label="Highlights">
               {portfolio.stats.map((s) => (
-                <li key={s.id ?? s.label} data-stat>
-                  <strong>{s.value}</strong>
+                <li key={s.id ?? s.label} data-stat data-tilt>
+                  <CountUp text={s.value} />
                   <span>{s.label}</span>
                 </li>
               ))}
@@ -115,7 +123,7 @@ export function Portfolio({
             )}
           </p>
         </div>
-      </div>
-    </Reveal>
+      </Reveal>
+    </section>
   )
 }

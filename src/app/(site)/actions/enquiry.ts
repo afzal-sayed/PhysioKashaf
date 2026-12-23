@@ -17,16 +17,23 @@ async function clientAddress() {
 }
 
 export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> {
-  const payload = await getPayload({ config: await config })
   const text = (key: string) => {
     const v = formData.get(key)
     return typeof v === 'string' ? v : ''
   }
-  return processEnquiry(
-    payload,
-    { name: text('name'), phone: text('phone'), message: text('message'), consent: text('consent'), website: text('website') },
-    { ip: await clientAddress() },
-  )
+  const input = { name: text('name'), phone: text('phone'), message: text('message'), consent: text('consent'), website: text('website') }
+  try {
+    const payload = await getPayload({ config: await config })
+    return await processEnquiry(payload, input, { ip: await clientAddress() })
+  } catch (error) {
+    // Log the kind of failure only, never what the visitor typed.
+    console.error('Enquiry could not be stored:', error instanceof Error ? error.name : 'unknown error')
+    return {
+      ok: false,
+      errors: { form: 'We could not send your enquiry just now. Please try again in a minute, or call us.' },
+      values: { name: input.name, phone: input.phone, message: input.message },
+    }
+  }
 }
 
 /** Shape used by useActionState so the form also works without JavaScript. */

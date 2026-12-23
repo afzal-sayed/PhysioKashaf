@@ -1,6 +1,11 @@
 .frame {
   position: relative;
-  overflow: hidden;
+}
+
+.wipe {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
   border-radius: 20px;
   background: linear-gradient(160deg, var(--ph1), var(--ph2));
 }

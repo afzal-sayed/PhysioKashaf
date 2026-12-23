@@ -35,6 +35,10 @@
   border-color: var(--form-error, #b3261e);
 }
 
+.hint a {
+  color: inherit;
+}
+
 .hint {
   font-size: 0.9rem;
   opacity: 0.85;
@@ -77,4 +81,34 @@
 
 .trap {
   display: none;
+}
+
+/* progress arc in the corner of the form */
+.gauge {
+  position: relative;
+  justify-self: end;
+  width: 128px;
+  margin: -8px 0 -6px;
+  text-align: center;
+  --arc-on: var(--gauge, var(--glow));
+}
+
+.gauge span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge[data-busy] :global(.arc-needle) {
+  animation: sweep 900ms var(--ease) infinite alternate;
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
 }

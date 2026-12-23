@@ -8,11 +8,12 @@
 .slide {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   min-height: calc(100svh - 62px);
+  padding-bottom: 36px; /* the next sheet overlaps this much */
   background: linear-gradient(160deg, var(--glow), var(--hero));
 }
 
@@ -60,10 +61,6 @@
 }
 
 .panel {
-  --btn-bg: linear-gradient(150deg, #f1f8f6, #cfe6e2);
-  --btn-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 2px 4px rgba(0, 0, 0, 0.3);
-  --btn-shadow-hover: 0 14px 26px rgba(0, 0, 0, 0.5), 0 3px 6px rgba(0, 0, 0, 0.3);
-  --btn-shadow-pressed: inset 0 4px 10px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -115,7 +112,7 @@
 .controls {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: 52px;
   transform: translateX(-50%);
   z-index: 3;
   display: flex;

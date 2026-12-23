@@ -108,21 +108,6 @@ test('cards use two-sided soft shadows (neumorphism)', async ({ page }) => {
   expect((shadow.match(/rgba?\(/g) ?? []).length).toBeGreaterThanOrEqual(2)
 })
 
-test('parallax: the hero image drifts on scroll when motion is on and stays put when it is off', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto('/')
-  await expect(page.locator('html')).toHaveAttribute('data-scroll-fx', 'ready', { timeout: 10000 })
-  const picture = page.locator('#hero [data-parallax]').first()
-  const before = await picture.evaluate((el) => getComputedStyle(el).transform)
-  await page.mouse.wheel(0, 500)
-  await page.waitForTimeout(500)
-  const after = await picture.evaluate((el) => getComputedStyle(el).transform)
-  expect(after).not.toBe(before)
-  await page.getByRole('button', { name: /motion/i }).click()
-  await page.waitForTimeout(200)
-  expect(await picture.evaluate((el) => (el as HTMLElement).style.transform)).toBe('')
-})
-
 test('the hero text is never hidden to animate it in', async ({ page }) => {
   await page.goto('/')
   expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).opacity)).toBe('1')

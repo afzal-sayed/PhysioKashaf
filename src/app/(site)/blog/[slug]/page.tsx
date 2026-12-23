@@ -7,6 +7,8 @@ import { PageShell } from '@/components/PageShell'
 import { getPost, getPractice } from '@/lib/content'
 import { formatDate, pageTitle } from '@/lib/format'
 
+import styles from './post.module.css'
+
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
@@ -23,24 +25,27 @@ export default async function PostPage({ params }: Props) {
   const sources = (post.sources ?? '').split('\n').map((s) => s.trim()).filter(Boolean)
 
   return (
-    <PageShell title={post.title} crumbs={[{ label: 'Blog', href: '/blog' }, { label: post.title }]}>
-      <article>
-        <p>
-          Written by {post.author}
+    <PageShell
+      title={post.title}
+      word="article"
+      crumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Article' }]}
+      lead={post.excerpt}
+      visual={post.coverImage && <Media resource={post.coverImage} priority sizes="(min-width: 860px) 45vw, 92vw" />}
+    >
+      <article className={styles.article}>
+        <p className={styles.byline}>
+          <span>Written by {post.author}</span>
           {post.publishedAt && (
-            <>
-              {' · Published '}
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-            </>
+            <span>
+              Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            </span>
           )}
           {post.reviewedAt && (
-            <>
-              {' · Last reviewed '}
-              <time dateTime={post.reviewedAt}>{formatDate(post.reviewedAt)}</time>
-            </>
+            <span>
+              Last reviewed <time dateTime={post.reviewedAt}>{formatDate(post.reviewedAt)}</time>
+            </span>
           )}
         </p>
-        <Media resource={post.coverImage} sizes="(min-width: 800px) 600px, 100vw" />
         {post.body && <RichText data={post.body} />}
         {sources.length > 0 && (
           <>
@@ -52,7 +57,7 @@ export default async function PostPage({ params }: Props) {
             </ul>
           </>
         )}
-        <p role="note">
+        <p role="note" className={styles.note}>
           <strong>Medical disclaimer:</strong> this article is general information and is not medical advice. It does not
           replace an assessment. Sudden weakness or numbness, or severe pain after a fall, needs a doctor urgently.
         </p>

@@ -5,8 +5,8 @@ import styles from './Approach.module.css'
 
 export function Approach() {
   return (
-    <Reveal as="section" id="approach" className={styles.approach}>
-      <div className={`wrap ${styles.two}`}>
+    <section id="approach" className="sheet">
+      <Reveal className={`wrap ${styles.two}`}>
         <div className={styles.layer}>
           <Illustration
             src="/img/hands.webp"
@@ -33,7 +33,7 @@ export function Approach() {
             See your first visit
           </a>
         </div>
-      </div>
-    </Reveal>
+      </Reveal>
+    </section>
   )
 }

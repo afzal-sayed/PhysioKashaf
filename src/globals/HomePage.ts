@@ -12,6 +12,18 @@ export const HomePage: GlobalConfig = {
     { name: 'heroSubheading', type: 'textarea', defaultValue: 'One-to-one physiotherapy in [City], built around what you want to get back to.' },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     {
+      name: 'heroCutout',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Optional. The person only, on a transparent background (PNG or WebP). Lets the giant word sit behind them.' },
+    },
+    {
+      name: 'heroWord',
+      type: 'text',
+      maxLength: 24,
+      admin: { description: 'Optional. The giant word behind the person. Left empty, the practice name is used.' },
+    },
+    {
       name: 'slides',
       type: 'array',
       maxRows: 5,

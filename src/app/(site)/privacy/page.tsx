@@ -10,7 +10,7 @@ export async function generateMetadata() {
 export default async function PrivacyPage() {
   const p = await getPractice()
   return (
-    <PageShell title="Privacy" crumbs={[{ label: 'Privacy' }]}>
+    <PageShell title="Privacy" lead="What this website keeps about you, and what you can ask for." crumbs={[{ label: 'Privacy' }]}>
       <p role="note">
         <strong>Draft: to be reviewed by a lawyer before launch.</strong> Placeholder wording, not legal advice.
       </p>

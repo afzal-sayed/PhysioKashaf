@@ -1,40 +1,105 @@
 .footer {
-  background: var(--hero);
-  color: var(--on);
-  padding: 40px 0 32px;
+  --giant: rgba(143, 224, 216, 0.4);
+  position: relative;
+  margin-top: -36px;
+  overflow: clip;
+  border-radius: 36px 36px 0 0;
+  background: linear-gradient(180deg, var(--night), #0a2e36);
+  /* phones: the last part leaves room for the fixed Call / WhatsApp / Book bar */
+  padding: 64px 0 calc(var(--bar-h) + 12px + env(safe-area-inset-bottom));
 }
 
-.name {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 8px;
+.grid {
+  display: grid;
+  gap: 28px;
 }
 
 .line {
+  font-weight: 300;
+  font-size: clamp(2.2rem, 9.5vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  max-width: 11ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.actions a:not(:global(.btn)),
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 5px;
+}
+
+.address {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  font-style: normal;
   overflow-wrap: anywhere;
+}
+
+.address strong {
+  font-weight: 600;
 }
 
 .hours {
   list-style: none;
-  margin-top: 8px;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 28px;
 }
 
 .small {
-  margin-top: 20px;
   font-size: 0.85rem;
   opacity: 0.8;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  margin-top: 16px;
+.giant {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 18.2vw;
 }
 
-.links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
+@media (min-width: 800px) {
+  .footer {
+    padding: 96px 0 0;
+  }
+  .grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 36px 56px;
+  }
+  .line,
+  .actions {
+    grid-column: 1;
+  }
+  .address {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .hours {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .links {
+    grid-column: 3;
+    grid-row: 1;
+    align-content: start;
+    grid-template-columns: repeat(2, auto);
+  }
+  .small {
+    grid-column: 1 / -1;
+  }
 }

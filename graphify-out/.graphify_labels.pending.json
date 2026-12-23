@@ -1,6 +1,6 @@
 {
   "0": "Phase 1 build plan: public site",
-  "1": "Physiotherapy website: structure and build spec",
+  "1": "contact/page.tsx",
   "2": "Physio website",
   "3": "setup-graphify.ps1",
   "4": "@payloadcms/next",
@@ -11,14 +11,13 @@
   "9": "compilerOptions",
   "10": "dependencies",
   "11": "devDependencies",
-  "12": "Reveal",
+  "12": "(site)/page.tsx",
   "13": "next",
   "14": "scripts",
-  "15": "Payload Blank Template",
+  "15": "dotenv",
   "16": "@playwright/test",
   "17": ".mcp.json",
   "18": "(site)/layout.tsx",
-  "19": "Local development setup",
   "20": "vite-tsconfig-paths",
   "21": ".prettierrc.json",
   "22": "eslint-config-next",
@@ -26,9 +25,6 @@
   "24": "access.int.spec.ts",
   "25": "lib/enquiry.ts",
   "26": "package.json",
-  "27": "Watch.tsx",
-  "28": "Book.tsx",
-  "29": "heroSlides.ts",
-  "30": "Portfolio.tsx",
-  "31": "Hero.tsx"
+  "27": "RangeOfMotion.tsx",
+  "29": "heroSlides.ts"
 }

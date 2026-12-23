@@ -4,6 +4,8 @@ import { getPractice } from '@/lib/content'
 import { telHref, whatsappHref } from '@/lib/contact'
 import { mapsHref, pageTitle } from '@/lib/format'
 
+import styles from './contact.module.css'
+
 export async function generateMetadata() {
   const p = await getPractice()
   return { title: pageTitle('Contact', p.name), description: `Call, message or visit ${p.name} in ${p.city}.` }
@@ -12,36 +14,42 @@ export async function generateMetadata() {
 export default async function ContactPage() {
   const p = await getPractice()
   return (
-    <PageShell title="Contact" crumbs={[{ label: 'Contact' }]} lead={`${p.name}, ${p.city}`}>
-      <p>
-        <a className="btn" href={telHref(p.phone)}>
-          Call {p.phone}
-        </a>{' '}
-        <a className="btn" href={whatsappHref(p.whatsapp)}>
-          WhatsApp
-        </a>
-      </p>
-      <h2>Address</h2>
-      <p style={{ whiteSpace: 'pre-line' }}>{p.address}</p>
-      <p>
-        <a href={mapsHref(p.address)} rel="noopener noreferrer" target="_blank">
-          Open in Maps
-        </a>
-      </p>
-      {p.hours && p.hours.length > 0 && (
-        <>
-          <h2>Clinic hours</h2>
-          <ul>
-            {p.hours.map((h) => (
-              <li key={h.id ?? `${h.days}-${h.time}`}>
-                {h.days}: {h.time}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <h2>Send a message</h2>
-      <EnquiryForm practiceName={p.name} />
+    <PageShell title="Let’s talk" word="contact" crumbs={[{ label: 'Contact' }]} lead={`${p.name}, ${p.city}`} wide>
+      <div className={styles.grid}>
+        <div className={styles.ways}>
+          <a className={styles.way} href={telHref(p.phone)} data-tilt>
+            <strong>Call</strong>
+            <span>{p.phone}</span>
+          </a>
+          <a className={styles.way} href={whatsappHref(p.whatsapp)} data-tilt>
+            <strong>WhatsApp</strong>
+            <span>{p.whatsapp}</span>
+          </a>
+          <div className={`${styles.way} ${styles.visit}`}>
+            <h2>Visit</h2>
+            <p style={{ whiteSpace: 'pre-line' }}>{p.address}</p>
+            <a href={mapsHref(p.address)} rel="noopener noreferrer" target="_blank">
+              Open in Maps
+            </a>
+            {p.hours && p.hours.length > 0 && (
+              <>
+                <h2>Clinic hours</h2>
+                <ul>
+                  {p.hours.map((h) => (
+                    <li key={h.id ?? `${h.days}-${h.time}`}>
+                      {h.days}: {h.time}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+        <div className={styles.form}>
+          <h2>Send a message</h2>
+          <EnquiryForm practiceName={p.name} />
+        </div>
+      </div>
     </PageShell>
   )
 }

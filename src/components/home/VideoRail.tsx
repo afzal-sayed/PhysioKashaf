@@ -23,7 +23,7 @@ export function VideoRail({ videos }: { videos: RailVideo[] }) {
       {videos.map((v) => {
         const embed = playing === v.id ? toEmbedUrl(v.videoUrl) : null
         return (
-          <div key={v.id} className={styles.card}>
+          <div key={v.id} className={styles.card} data-tilt={embed ? undefined : ''}>
             {embed ? (
               <iframe
                 className={styles.player}
@@ -34,7 +34,7 @@ export function VideoRail({ videos }: { videos: RailVideo[] }) {
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             ) : (
-              <button type="button" className={styles.play} onClick={() => setPlaying(v.id)}>
+              <button type="button" className={styles.play} data-cursor="Play" onClick={() => setPlaying(v.id)}>
                 <Image
                   src={v.thumb.url}
                   alt=""

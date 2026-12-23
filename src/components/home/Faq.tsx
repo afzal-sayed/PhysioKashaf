@@ -9,11 +9,11 @@ export function Faq({ faqs }: { faqs: FaqDoc[] }) {
   const items = faqs.map((f) => ({ id: String(f.id), title: f.question, content: <RichText data={f.answer} /> }))
 
   return (
-    <Reveal as="section" id="faq" className="block">
-      <div className="wrap">
+    <section id="faq" className="sheet">
+      <Reveal className="wrap">
         <h2>Before you book</h2>
         <Accordion items={items} />
-      </div>
-    </Reveal>
+      </Reveal>
+    </section>
   )
 }

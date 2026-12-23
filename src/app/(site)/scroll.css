@@ -1,0 +1,355 @@
+/* The arc: degree marks and a needle, reused across the site. */
+.arc {
+  display: block;
+  overflow: visible;
+}
+
+.arc-tick {
+  stroke: currentColor;
+  stroke-width: var(--arc-stroke, 2.5);
+  stroke-linecap: round;
+  opacity: 0.4;
+  transition: opacity var(--mid) var(--ease);
+}
+
+.arc-tick[data-on='true'] {
+  opacity: 1;
+  stroke: var(--arc-on, var(--aqua));
+}
+
+.arc-needle {
+  stroke: var(--arc-on, var(--aqua));
+  fill: var(--arc-on, var(--aqua));
+  stroke-width: calc(var(--arc-stroke, 2.5) * 1.6);
+  stroke-linecap: round;
+  transition: transform var(--slow) var(--ease);
+}
+
+/* Buttons: a light sweep on hover and a ripple from the point you press. */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: rgba(31, 95, 107, 0.38);
+  pointer-events: none;
+  animation: ripple 650ms var(--ease) both;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(22);
+    opacity: 0;
+  }
+}
+
+.cursor-follower {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion='on'] .btn {
+    transition:
+      transform var(--fast) var(--ease),
+      translate var(--mid) var(--ease),
+      box-shadow var(--fast) var(--ease);
+  }
+
+  html[data-motion='on'] .btn:hover::before {
+    transform: translateX(110%);
+    transition: transform 700ms var(--ease);
+  }
+
+  html[data-motion='on'] [data-tilt] {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    transition: transform var(--mid) var(--ease);
+  }
+
+  html[data-motion='on'] [data-tilt]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.34), transparent 52%);
+    opacity: 0;
+    transition: opacity var(--mid) var(--ease);
+  }
+
+  html[data-motion='on'] [data-tilt]:hover::before {
+    opacity: 1;
+  }
+
+  html[data-motion='on'] .cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 8;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity var(--fast) var(--ease),
+      transform var(--mid) var(--ease),
+      translate 260ms var(--ease);
+  }
+
+  html[data-motion='on'] .cursor-follower[data-show='label'] {
+    width: 92px;
+    height: 92px;
+    margin: -46px 0 0 -46px;
+    border-radius: 50%;
+    background: var(--aqua);
+    color: var(--night);
+    font-weight: 600;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  html[data-motion='on'] .cursor-follower[data-show='photo'] {
+    width: 300px;
+    aspect-ratio: 3 / 2;
+    margin: -240px 0 0 24px;
+    border-radius: 22px;
+    background-size: cover;
+    background-position: 50% 20%;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+}
+
+/* Endless strip. The list is doubled, so moving half way loops without a seam. */
+@keyframes strip {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+html[data-motion='on'] [data-marquee] ul {
+  animation: strip 34s linear infinite;
+}
+
+[data-marquee]:hover ul {
+  animation-play-state: paused;
+}
+
+/*
+ * Scroll-linked effects, in CSS only. Browsers without scroll timelines, reduced motion and the
+ * Motion button all get the finished layout with nothing dimmed, pinned or moved.
+ */
+@keyframes drift {
+  from {
+    translate: 0 calc(var(--p, 30px) * -1);
+  }
+  to {
+    translate: 0 var(--p, 30px);
+  }
+}
+
+@keyframes slide-side {
+  from {
+    translate: 12vw 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-side {
+  to {
+    translate: -22vw 0;
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(6% 5% 6% 5% round 28px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+@keyframes needle {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes hero-word {
+  to {
+    translate: 0 26vh;
+  }
+}
+
+@keyframes hero-person {
+  to {
+    translate: 0 7vh;
+  }
+}
+
+@keyframes hero-photo {
+  from {
+    translate: 0 -24px;
+  }
+  to {
+    translate: 0 24px;
+  }
+}
+
+@keyframes spin-frames {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.arc-needle[data-fx] {
+  transform: rotate(-90deg);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] [data-parallax] {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    html[data-motion='on'] [data-fx='hero-photo'] {
+      animation: hero-photo linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    html[data-motion='on'] [data-fx='hero-word'] {
+      animation: hero-word linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    html[data-motion='on'] [data-fx='hero-side'] {
+      animation: hero-side linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+
+    html[data-motion='on'] [data-fx='hero-person'] {
+      animation: hero-person linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    html[data-motion='on'] [data-fx='page-progress'] {
+      animation: needle linear both;
+      animation-timeline: scroll(root);
+    }
+
+    html[data-motion='on'] [data-fx='side'] {
+      animation: slide-side linear both;
+      animation-timeline: view();
+    }
+
+    html[data-motion='on'] [data-fx='wipe'] {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
+    }
+
+    /* Each word has its own slice of the paragraph's journey: --at runs from 0 to 1. */
+    html[data-motion='on'] [data-fx='lit-text'] {
+      view-timeline: --lit block;
+    }
+
+    html[data-motion='on'] [data-fx='lit'] {
+      animation: light-up linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(16% + var(--at) * 34%) cover calc(24% + var(--at) * 34%);
+    }
+
+    /* Not pinned (phones): the needle simply follows the section up the screen. */
+    html[data-motion='on'] [data-fx='visit-needle'] {
+      animation: needle linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 78%;
+    }
+
+    /* 24 pre-rendered views; steps() shows one at a time. */
+    html[data-motion='on'] [data-fx='spine-window'] {
+      view-timeline: --spine block;
+    }
+
+    html[data-motion='on'] [data-fx='spine'] {
+      animation: spin-frames steps(24) both;
+      animation-timeline: --spine;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 600px) {
+    html[data-motion='on'] [data-fx='visit'] {
+      height: 270vh;
+      view-timeline: --visit block;
+    }
+
+    html[data-motion='on'] [data-fx='visit-stage'] {
+      position: sticky;
+      top: 62px;
+      min-height: calc(100vh - 62px);
+    }
+
+    html[data-motion='on'] [data-fx='visit-needle'] {
+      animation: needle linear both;
+      animation-timeline: --visit;
+      animation-range: contain 0% contain 92%;
+    }
+
+    html[data-motion='on'] [data-fx='visit-step'] {
+      animation: light-up linear both;
+      animation-timeline: --visit;
+      animation-range: contain calc(var(--at) * 90% - 14%) contain calc(var(--at) * 90% - 2%);
+    }
+  }
+}
+
+/* Opening a service grows its photo into the new page, where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+html[data-motion='off']::view-transition-group(*),
+html[data-motion='off']::view-transition-old(*),
+html[data-motion='off']::view-transition-new(*) {
+  animation: none !important;
+}

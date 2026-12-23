@@ -5,7 +5,7 @@ test('sections appear in the prototype order', async ({ page }) => {
   const ids = await page.evaluate(() =>
     Array.from(document.querySelectorAll('main > section[id]')).map((s) => s.id),
   )
-  expect(ids).toEqual(['hero', 'band', 'portfolio', 'approach', 'services', 'pain', 'visit', 'watch', 'faq', 'book'])
+  expect(ids).toEqual(['hero', 'band', 'portfolio', 'move', 'approach', 'services', 'pain', 'visit', 'watch', 'faq', 'book'])
 })
 
 test('the hero has one h1, a priority image and a Book button', async ({ page }) => {
@@ -18,15 +18,12 @@ test('the hero has one h1, a priority image and a Book button', async ({ page })
   await expect(page.locator('#hero').getByRole('link', { name: /book an assessment/i })).toBeVisible()
 })
 
-test('the hero uses a portrait crop on phones and a wide crop on desktop', async ({ page }) => {
+test('the hero cut-out stays small on phones', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 })
   await page.goto('/')
-  const phone = await page.locator('#hero img').first().evaluate((i) => (i as HTMLImageElement).currentSrc)
-  expect(decodeURIComponent(phone)).toContain('hero-m')
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto('/')
-  const desktop = await page.locator('#hero img').first().evaluate((i) => (i as HTMLImageElement).currentSrc)
-  expect(decodeURIComponent(desktop)).not.toContain('hero-m')
+  const img = page.locator('#hero img').first()
+  await expect(img).toBeVisible()
+  expect(await img.evaluate((i) => (i as HTMLImageElement).currentSrc)).toContain('hero-cutout')
 })
 
 test('tapping Knee on the body map shows the knee checks and the urgent-care note', async ({ page }) => {

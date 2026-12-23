@@ -8,6 +8,8 @@ export type HeroSlide = {
   subheading?: string | null
   image: HeroImage | null
   cta: { label: string; href: string }
+  /** Set when the banner can be layered: a giant word behind a cut-out person. */
+  layered?: { word: string | null; cutout: HeroImage | null }
 }
 
 export const MAX_SLIDES = 5
@@ -50,6 +52,8 @@ export function getHeroSlides(home: HomePage): HeroSlide[] {
       subheading: home.heroSubheading,
       image: toImage(home.heroImage),
       cta: DEFAULT_CTA,
+      // A plain photo without a cut-out cannot be layered; it keeps the classic banner.
+      layered: home.heroImage && !home.heroCutout ? undefined : { word: home.heroWord?.trim() || null, cutout: toImage(home.heroCutout) },
     },
   ]
 }

@@ -117,3 +117,13 @@ test('no sideways scroll at 320px with the form showing', async ({ page }) => {
   await page.locator('#book').scrollIntoViewIfNeeded()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })
+
+test('a dropped connection keeps the page and the typed text, and says what to do', async ({ page }) => {
+  await open(page)
+  const form = await fill(page, { name: 'Keep Me' })
+  await page.route('**/*', (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()))
+  await form.getByRole('button', { name: /send enquiry/i }).click()
+  await expect(form.getByRole('alert')).toContainText(/could not send/i)
+  await expect(form.getByLabel('Your name')).toHaveValue('Keep Me')
+  await expect(page.locator('h1')).toBeVisible()
+})

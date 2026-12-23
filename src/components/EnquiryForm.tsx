@@ -1,14 +1,37 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { enquiryAction } from '@/app/(site)/actions/enquiry'
 
+import { Arc } from './Arc'
+import type { EnquiryResult } from '@/lib/enquiry'
+
 import styles from './EnquiryForm.module.css'
 
+/** A lost connection must not take the page down: keep the text and say what to do. */
+async function sendSafely(previous: EnquiryResult | null, data: FormData): Promise<EnquiryResult> {
+  try {
+    return await enquiryAction(previous, data)
+  } catch {
+    const text = (key: string) => String(data.get(key) ?? '')
+    return {
+      ok: false,
+      errors: { form: 'We could not send your enquiry. Please check your connection and try again, or call us.' },
+      values: { name: text('name'), phone: text('phone'), message: text('message') },
+    }
+  }
+}
+
 export function EnquiryForm({ practiceName }: { practiceName: string }) {
-  const [state, formAction, pending] = useActionState(enquiryAction, null)
+  // The plain server action is what works without JavaScript; the safe wrapper takes over after that.
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
+  const [state, formAction, pending] = useActionState(ready ? sendSafely : enquiryAction, null)
   const formRef = useRef<HTMLFormElement>(null)
   const errors = state && !state.ok ? state.errors : {}
   const values = state && !state.ok ? state.values : undefined
@@ -21,10 +44,22 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
   }, [state])
 
+  // The arc follows how many of the four fields are filled in.
+  const [filled, setFilled] = useState(0)
+  function track() {
+    const data = new FormData(formRef.current!)
+    setFilled(['name', 'phone', 'message', 'consent'].filter((k) => String(data.get(k) ?? '').trim()).length)
+  }
+  const done = sent && filled === 0 ? 4 : filled
+
   const fieldKey = values ? `${values.name}|${values.phone}|${values.message}` : sent ? 'sent' : 'new'
 
   return (
-    <form ref={formRef} action={formAction} className={styles.form} noValidate>
+    <form ref={formRef} action={formAction} className={styles.form} noValidate onInput={track} onReset={() => setFilled(0)}>
+      <div className={styles.gauge} data-progress={done} data-busy={pending || undefined} aria-hidden="true">
+        <Arc ticks={13} value={done / 4} />
+        <span>{sent && filled === 0 ? '✓' : `${done}/4`}</span>
+      </div>
       <p role="status" className={styles.status}>
         {sent && 'Thank you. We have your enquiry and will contact you soon.'}
       </p>

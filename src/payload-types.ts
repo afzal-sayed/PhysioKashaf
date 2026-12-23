@@ -632,6 +632,14 @@ export interface HomePage {
   heroSubheading?: string | null;
   heroImage?: (number | null) | Media;
   /**
+   * Optional. The person only, on a transparent background (PNG or WebP). Lets the giant word sit behind them.
+   */
+  heroCutout?: (number | null) | Media;
+  /**
+   * Optional. The giant word behind the person. Left empty, the practice name is used.
+   */
+  heroWord?: string | null;
+  /**
    * Optional. Leave empty (or add one) for a simple banner built from the heading above. Add two or more to turn the hero into a slider.
    */
   slides?:
@@ -762,6 +770,8 @@ export interface HomePageSelect<T extends boolean = true> {
   heroHeading?: T;
   heroSubheading?: T;
   heroImage?: T;
+  heroCutout?: T;
+  heroWord?: T;
   slides?:
     | T
     | {

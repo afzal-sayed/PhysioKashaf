@@ -8,10 +8,10 @@ import styles from './Book.module.css'
 /** Phase 1 has no online booking. Task 8 adds the enquiry form here. */
 export function Book({ practice }: { practice: Practice }) {
   return (
-    <Reveal as="section" id="book" className={styles.book}>
-      <span aria-hidden="true" className={`${styles.blob} ${styles.blobA}`} data-parallax="60" data-parallax-min="800" />
-      <span aria-hidden="true" className={`${styles.blob} ${styles.blobB}`} data-parallax="40" data-parallax-min="800" />
-      <div className="wrap">
+    <section id="book" className={`dark sheet ${styles.book}`}>
+      <span aria-hidden="true" className={`${styles.blob} ${styles.blobA}`} data-parallax style={{ '--p': '60px' } as React.CSSProperties} />
+      <span aria-hidden="true" className={`${styles.blob} ${styles.blobB}`} data-parallax style={{ '--p': '40px' } as React.CSSProperties} />
+      <Reveal className={`wrap ${styles.split}`}>
         <div className={styles.glass}>
         <h2>Book an assessment</h2>
         <p>Send an enquiry and we will contact you to arrange a time, or call or message us.</p>
@@ -25,7 +25,12 @@ export function Book({ practice }: { practice: Practice }) {
           </a>
         </div>
         </div>
-      </div>
-    </Reveal>
+        {/* Rendered once by scripts/render-spine.mjs; scrolling steps through its 24 views. */}
+        <div className={styles.spine} data-fx="spine-window" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/spine.webp" alt="" width={320} height={12480} loading="lazy" decoding="async" data-fx="spine" />
+        </div>
+      </Reveal>
+    </section>
   )
 }

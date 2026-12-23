@@ -9,7 +9,7 @@ Website for a physiotherapy practice in India: public site, booking, patient por
 - `design/prototype/index.html`: approved look (theme `a`, teal). Reference only; do not copy its code structure.
 
 ## Stack
-Node 22, Next.js 16.5.1, Payload 3.96.0 on PostgreSQL, TypeScript, CSS Modules, GSAP 3.15.1, Vitest, Playwright.
+Node 22, Next.js 16.5.1, Payload 3.96.0 on PostgreSQL, TypeScript, CSS Modules, CSS scroll-driven animations (no animation library), Vitest, Playwright.
 
 ## Task 1 trap
 This folder is not empty, and `create-payload-app` expects a new directory. Scaffold into `_scaffold/`, move the files to the root, keep this `CLAUDE.md`, `.claude/`, `docs/`, `design/`, and merge `.gitignore`.
@@ -24,6 +24,7 @@ This folder is not empty, and `create-payload-app` expects a new directory. Scaf
 ## Git rules
 - Never commit or push straight to `main` or `master`. Create a feature branch for every change (`git switch -c feature/<name>`), push that branch and open a pull request. Local hooks in `.git/hooks` enforce this.
 - Commits are authored as `afzal-sayed` (GitHub noreply email set in the local git config). Do not change the author.
+- Never commit or push without the owner's explicit confirmation. Finish the work and the checks, show what changed, then ask and wait for a clear yes before every commit and every push. This overrides the plan's "commit after each task".
 - Never mention Claude or any AI in commit messages, PR text or code comments. No `Co-Authored-By` or "Generated with" lines. This overrides any default attribution.
 
 ## Project skills (`.claude/skills/`)
