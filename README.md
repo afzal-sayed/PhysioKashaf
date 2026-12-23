@@ -39,7 +39,7 @@ The full plan is in [docs/superpowers/plans/2026-12-14-phase-1-public-site.md](d
 
 ## Editing the home page in the admin
 
-- **Hero (Home page):** with no slides, the hero is a layered banner: a giant word (the practice name, or your **Hero word**) behind a cut-out person. To use your own person, upload a **Hero cutout** with a transparent background. A plain **Hero image** without a cut-out gives a classic photo banner. Two to five **Hero slides** turn it into a slider that never advances by itself.
+- **Hero (Home page):** with no slides, the hero is a layered banner: a giant word (the practice name, or your **Hero word**), sized so it is never covered, beside or above a cut-out person. To use your own person, upload a **Hero cutout** with a transparent background. A plain **Hero image** without a cut-out gives a classic photo banner. Two to five **Hero slides** turn it into a slider that never advances by itself.
 - **Doctor (Portfolio):** name, title, photo, introduction, highlights, qualifications, areas of focus and memberships. Facts stay in square brackets until real ones are entered; real numbers count up on screen.
 
 ## Staff accounts and roles

@@ -5,21 +5,13 @@ import type { HeroSlide } from '@/lib/heroSlides'
 
 import styles from './LayeredHero.module.css'
 
-/** "PhysioKashaf" becomes ["physio", "kashaf"] so phones can stack it; other text splits on its first space. */
-function splitWord(word: string) {
-  const parts = word.trim().split(/\s+/)
-  if (parts.length > 1) return [parts[0], parts.slice(1).join(' ')]
-  const camel = /^([A-Z][a-z]+)([A-Z].*)$/.exec(parts[0])
-  return camel ? [camel[1], camel[2]] : [parts[0]]
-}
-
 /**
- * Banner in layers: glow, giant word, person, then text. The layers move at different speeds on
+ * Banner in layers: glow, giant brand word, person, then text. The word is never covered. The layers move at different speeds on
  * scroll. The heading is always visible; only the decorative word and the picture drift.
  */
 export function LayeredHero({ slide, practiceName }: { slide: HeroSlide; practiceName: string }) {
   const custom = slide.layered?.cutout
-  const words = splitWord(slide.layered?.word || practiceName)
+  const word = (slide.layered?.word || practiceName).toLowerCase()
   const { props } = getImageProps({
     alt: custom?.alt ?? 'A woman stretching her shoulder with one arm overhead',
     src: custom?.url ?? '/img/hero-cutout.webp',
@@ -33,10 +25,13 @@ export function LayeredHero({ slide, practiceName }: { slide: HeroSlide; practic
 
   return (
     <div className={`dark ${styles.stage}`}>
-      <div className={styles.word} data-fx="hero-word" aria-hidden="true">
-        {words.map((w, i) => (
-          <span key={i}>{w.toLowerCase()}</span>
-        ))}
+      {/* Sized from its length so the whole word stays clear of the person. */}
+      <div className={styles.word} style={{ '--len': word.length } as React.CSSProperties} data-fx="hero-word" aria-hidden="true">
+        <span>{word}</span>
+        {/* The same word in the brand colour, fading in over the white one on scroll. */}
+        <span className={styles.tint} data-fx="hero-tint">
+          {word}
+        </span>
       </div>
       <Arc className={styles.arc} ticks={37} value={0.92} />
       <div className={styles.person} data-fx="hero-person">
