@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { toEmbedUrl } from '@/lib/video'
 
@@ -17,6 +17,12 @@ export type RailVideo = {
 /** Shows a thumbnail per video. The player is created only after a tap. */
 export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How many thumbnails are on screen when the page opens. */ eager?: number }) {
   const [playing, setPlaying] = useState<string | null>(null)
+  const player = useRef<HTMLIFrameElement>(null)
+
+  // The Play button disappears when the player opens: move the keyboard focus to the player.
+  useEffect(() => {
+    if (playing) player.current?.focus({ preventScroll: true })
+  }, [playing])
 
   return (
     <div className={styles.rail}>
@@ -26,6 +32,7 @@ export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How 
           <div key={v.id} className={styles.card} data-tilt={embed ? undefined : ''}>
             {embed ? (
               <iframe
+                ref={player}
                 className={styles.player}
                 src={embed}
                 title={v.title}

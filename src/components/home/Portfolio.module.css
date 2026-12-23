@@ -65,7 +65,8 @@
   font-weight: 600;
   text-align: center;
   color: var(--on);
-  background: var(--glass-dark);
+  /* Darker than other glass: small text over a photo, which can be light. */
+  background: rgba(8, 36, 44, 0.82);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);

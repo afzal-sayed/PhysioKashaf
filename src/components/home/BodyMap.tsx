@@ -2,6 +2,8 @@
 
 import { useRef, useState } from 'react'
 
+import { useMotion } from '@/components/motion/MotionProvider'
+
 import { BodyFigure } from './BodyFigure'
 import styles from './BodyMap.module.css'
 
@@ -21,6 +23,7 @@ export function BodyMap() {
   const [selected, setSelected] = useState(areas.findIndex((a) => a.name === 'Lower back'))
   const [zoomed, setZoomed] = useState(false)
   const area = areas[selected]
+  const { enabled } = useMotion()
 
   const chips = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -31,7 +34,7 @@ export function BodyMap() {
     requestAnimationFrame(() => {
       const row = chips.current
       const chip = row?.children[i] as HTMLElement | undefined
-      if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - (row.clientWidth - chip.clientWidth) / 2, behavior: 'smooth' })
+      if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - (row.clientWidth - chip.clientWidth) / 2, behavior: enabled ? 'smooth' : 'auto' })
       panel.current?.scrollIntoView({ block: 'nearest' })
     })
   }

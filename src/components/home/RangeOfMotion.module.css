@@ -238,3 +238,14 @@
     font-size: clamp(7rem, 13vw, 11rem);
   }
 }
+
+@media (forced-colors: active) {
+  /* Large text gets a solid box behind it, which would cover the buttons above and the slider below. */
+  .reading {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .slider input {
+    appearance: auto;
+  }
+}

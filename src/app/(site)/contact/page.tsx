@@ -36,7 +36,7 @@ export default async function ContactPage() {
             <h2>Visit</h2>
             <p style={{ whiteSpace: 'pre-line' }}>{p.address}</p>
             <a href={mapsHref(p.address)} rel="noopener noreferrer" target="_blank">
-              Open in Maps
+              Open in Maps<span className="sr-only"> (opens in a new tab)</span>
             </a>
             {p.hours && p.hours.length > 0 && (
               <>

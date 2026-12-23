@@ -158,6 +158,7 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
           id="enq-consent"
           name="consent"
           type="checkbox"
+          required
           defaultChecked={values?.consent ?? false}
           aria-invalid={errors.consent ? true : undefined}
           aria-describedby={errors.consent ? 'enq-consent-err' : undefined}

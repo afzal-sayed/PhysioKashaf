@@ -135,7 +135,7 @@
 }
 
 .panel {
-  scroll-margin: 90px 0 calc(var(--bar-h) + 24px);
+  scroll-margin: 90px 0 24px;
   background: var(--glass-dark);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -178,5 +178,14 @@
   }
   .body {
     width: 340px;
+  }
+}
+
+@media (forced-colors: active) {
+  .spot::after {
+    border: 3px solid ButtonText;
+  }
+  .spot[aria-pressed='true']::after {
+    border-color: Highlight;
   }
 }
