@@ -1,3 +1,6 @@
+/** Every Book button leads here. */
+export const BOOK_HREF = '/contact#book'
+
 /** Keep digits only. Placeholders such as "[Phone number]" give an empty string. */
 export const digits = (value?: string | null) => (value ?? '').replace(/\D/g, '')
 

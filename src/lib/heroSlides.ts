@@ -1,5 +1,7 @@
 import type { HomePage } from '@/payload-types'
 
+import { BOOK_HREF } from './contact'
+
 export type HeroImage = { url: string; alt: string; illustrative?: boolean }
 
 export type HeroSlide = {
@@ -13,11 +15,13 @@ export type HeroSlide = {
 }
 
 export const MAX_SLIDES = 5
-const DEFAULT_CTA = { label: 'Book an assessment', href: '#book' }
+const DEFAULT_CTA = { label: 'Book an assessment', href: BOOK_HREF }
 
 /** Admin links may point to this site (/page or #section) or to https. Anything else falls back to Book. */
 function safeHref(href?: string | null) {
   const h = (href ?? '').trim()
+  // Slides saved before the form had its own page.
+  if (h === '#book' || h === '/#book') return BOOK_HREF
   if (/^(\/(?!\/)|#)/.test(h) || /^https:\/\//i.test(h)) return h
   return DEFAULT_CTA.href
 }

@@ -365,6 +365,11 @@ export interface Enquiry {
   id: number;
   name: string;
   phone: string;
+  /**
+   * Optional. Chosen by the visitor, not a diagnosis.
+   */
+  area?:
+    ('neck' | 'shoulder' | 'upper-back' | 'lower-back' | 'elbow' | 'wrist' | 'hip' | 'knee' | 'ankle' | 'other') | null;
   message: string;
   consent: boolean;
   updatedAt: string;
@@ -605,6 +610,7 @@ export interface FaqsSelect<T extends boolean = true> {
 export interface EnquiriesSelect<T extends boolean = true> {
   name?: T;
   phone?: T;
+  area?: T;
   message?: T;
   consent?: T;
   updatedAt?: T;
@@ -714,7 +720,7 @@ export interface HomePage {
          */
         ctaLabel?: string | null;
         /**
-         * A page on this site (/about) or a section (#book), or an https link.
+         * A page on this site (/about) or a section (#faq), or an https link. Left empty, the button opens the booking form.
          */
         ctaHref?: string | null;
         id?: string | null;

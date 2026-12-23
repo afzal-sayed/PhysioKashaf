@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { Media } from '@/components/Media'
 import { PageShell } from '@/components/PageShell'
+import { BOOK_HREF } from '@/lib/contact'
 import { getPractice, getService, getServices } from '@/lib/content'
 import { pageTitle } from '@/lib/format'
 import { previewUrl } from '@/lib/preview'
@@ -57,7 +58,7 @@ export default async function ServicePage({ params }: Props) {
         <aside className={styles.care} aria-labelledby="care-title">
           <h2 id="care-title">When to see a doctor</h2>
           <p>{service.whenToSeeDoctor || GENERAL_SAFETY}</p>
-          <Link className="btn" href="/#book">
+          <Link className="btn" href={BOOK_HREF}>
             Book an assessment
           </Link>
         </aside>

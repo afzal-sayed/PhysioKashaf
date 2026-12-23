@@ -14,7 +14,7 @@ export async function generateMetadata() {
     practice: p,
     path: '/contact',
     title: withCity('Contact a physiotherapist', p.city),
-    description: `Call, message or visit ${p.name} in ${p.city}.`,
+    description: `Book an assessment, call, message or visit ${p.name} in ${p.city}.`,
   })
 }
 
@@ -52,8 +52,9 @@ export default async function ContactPage() {
             )}
           </div>
         </div>
-        <div className={styles.form}>
-          <h2>Send a message</h2>
+        <div className={styles.form} id="book">
+          <h2>Book an assessment</h2>
+          <p>Tell us what you need and we will contact you to arrange a time. You can ask a question here too.</p>
           <EnquiryForm practiceName={p.name} />
         </div>
       </div>

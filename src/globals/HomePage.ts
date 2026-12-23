@@ -39,7 +39,7 @@ export const HomePage: GlobalConfig = {
         { name: 'subheading', type: 'textarea', maxLength: 200 },
         { name: 'image', type: 'upload', relationTo: 'media' },
         { name: 'ctaLabel', type: 'text', maxLength: 30, admin: { description: 'Button text, e.g. Book an assessment.' } },
-        { name: 'ctaHref', type: 'text', admin: { description: 'A page on this site (/about) or a section (#book), or an https link.' } },
+        { name: 'ctaHref', type: 'text', admin: { description: 'A page on this site (/about) or a section (#faq), or an https link. Left empty, the button opens the booking form.' } },
       ],
     },
     { name: 'intro', type: 'richText' },

@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { Media } from '@/components/Media'
 import { PageShell } from '@/components/PageShell'
+import { BOOK_HREF } from '@/lib/contact'
 import { getPractice, getServices } from '@/lib/content'
 import { contentPath, pageMetadata, withCity } from '@/lib/seo'
 
@@ -40,7 +41,7 @@ export default async function ServicesPage() {
         </ul>
       )}
       <p className={styles.book}>
-        <Link className="btn" href="/#book">
+        <Link className="btn" href={BOOK_HREF}>
           Book an assessment
         </Link>
       </p>

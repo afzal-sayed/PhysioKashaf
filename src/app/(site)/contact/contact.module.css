@@ -45,6 +45,10 @@
   list-style: none;
 }
 
+.form p + form {
+  margin-top: 24px;
+}
+
 .form form {
   max-width: none;
 }

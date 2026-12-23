@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { Media } from '@/components/Media'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
+import { BOOK_HREF } from '@/lib/contact'
 import { getPost, getPractice } from '@/lib/content'
 import { formatDate, pageTitle } from '@/lib/format'
 import { articleData, contentPath, pageMetadata } from '@/lib/seo'
@@ -73,7 +74,7 @@ export default async function PostPage({ params }: Props) {
         </p>
       </article>
       <p>
-        <Link className="btn" href="/#book">
+        <Link className="btn" href={BOOK_HREF}>
           Book an assessment
         </Link>
       </p>
