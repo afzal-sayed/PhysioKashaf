@@ -2,20 +2,43 @@ import type { CollectionConfig } from 'payload'
 
 import { allow, hiddenExcept } from '../access/roles'
 import { BODY_AREAS } from '../lib/bodyAreas'
+import { VISIT_DAYS, VISIT_TIMES } from '../lib/visitTimes'
 
 const frontDesk = allow('owner', 'receptionist')
 
 /**
- * Phase 1 stores only what a visitor types into the enquiry form.
+ * Phase 1 stores only what a visitor enters in the enquiry form, and how staff followed it up.
  * No diagnosis or history fields. Visitors cannot read or write this collection;
  * the public form will submit through a server action that validates and rate-limits.
  */
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
-  admin: { hidden: hiddenExcept('owner', 'receptionist'), useAsTitle: 'name', defaultColumns: ['name', 'phone', 'area', 'createdAt'] },
+  admin: { hidden: hiddenExcept('owner', 'receptionist'), useAsTitle: 'name', defaultColumns: ['name', 'status', 'phone', 'day', 'time', 'area', 'createdAt'] },
   access: { read: frontDesk, create: frontDesk, update: frontDesk, delete: frontDesk },
   timestamps: true,
+  // Newest first.
+  defaultSort: '-createdAt',
   fields: [
+    {
+      name: 'status',
+      type: 'select',
+      required: true,
+      defaultValue: 'new',
+      index: true,
+      options: [
+        { value: 'new', label: 'New' },
+        { value: 'called', label: 'Called' },
+        { value: 'booked', label: 'Booked' },
+        { value: 'closed', label: 'Closed' },
+      ],
+      admin: { position: 'sidebar', description: 'New: nobody has replied yet. Closed: no visit needed.' },
+    },
+    {
+      name: 'notes',
+      type: 'textarea',
+      maxLength: 1000,
+      admin: { position: 'sidebar', description: 'For staff only, for example "Call back after 5". No medical details here.' },
+    },
     { name: 'name', type: 'text', required: true, maxLength: 120 },
     { name: 'phone', type: 'text', required: true, maxLength: 20 },
     {
@@ -24,6 +47,13 @@ export const Enquiries: CollectionConfig = {
       type: 'select',
       options: BODY_AREAS.map((a) => ({ ...a })),
       admin: { description: 'Optional. Chosen by the visitor, not a diagnosis.' },
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'day', label: 'Preferred day', type: 'select', options: VISIT_DAYS.map((d) => ({ ...d })) },
+        { name: 'time', label: 'Preferred time', type: 'select', options: VISIT_TIMES.map((t) => ({ ...t })) },
+      ],
     },
     { name: 'message', type: 'textarea', required: true, maxLength: 2000 },
     {

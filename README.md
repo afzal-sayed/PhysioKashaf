@@ -76,7 +76,8 @@ Passwords need 12 characters with a capital and small letter, a number and a sym
 ## Enquiry form
 
 - Every Book button opens the form on the contact page (`BOOK_HREF`). The home page ends with the same form.
-- Stores only name, mobile number, message, consent and, if chosen, where it hurts (a fixed list), checked on the server. A joint chosen on the body map is filled in; it is passed inside the browser tab, never in a web address. It works without JavaScript.
+- Stores only name, mobile number, message, consent and, if chosen, where it hurts and the preferred day and time (fixed lists), checked on the server. A joint chosen on the body map is filled in; it is passed inside the browser tab, never in a web address. It works without JavaScript.
+- Staff follow up in the admin: each enquiry is New, Called, Booked or Closed, with a private note. Filter the list by status to see who is still waiting.
 - A hidden field catches bots, the same phone and message within 10 minutes is stored once, and an address can send five complete enquiries an hour (stored as a salted hash; mistakes do not count).
 - An error goes away as soon as its field is right, and nothing the visitor entered is lost, including the consent tick.
 - Behind a proxy or CDN, make sure the platform sets `x-forwarded-for` itself.
@@ -156,7 +157,7 @@ docs/               spec, plan, local setup
 - Targets: LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less; home page under 170 KB compressed JavaScript and 800 KB total.
 - Content shows without JavaScript. `prefers-reduced-motion` and the Motion button turn animation off.
 - Anonymous visitors read published content only. Never `enquiries` or `users`.
-- No real patient data in code, tests, seeds or docs. Phase 1 enquiries store name, phone, message, consent and an optional body area only.
+- No real patient data in code, tests, seeds or docs. Phase 1 enquiries store name, phone, message, consent and optional choices (body area, preferred day and time) only.
 
 ## Working with git
 

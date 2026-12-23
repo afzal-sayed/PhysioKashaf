@@ -50,57 +50,57 @@ export function PointerEffects() {
       tilted = null
     }
 
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      let frame = 0
-      on('pointermove', (e) => {
-        cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => {
-          const target = document.elementFromPoint(e.clientX, e.clientY)
+    let frame = 0
+    on('pointermove', (e) => {
+      // Asked for each move, not once: a mouse can arrive later, for example on a tablet or in a browser's phone view.
+      if (e.pointerType !== 'mouse') return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const target = document.elementFromPoint(e.clientX, e.clientY)
 
-          const btn = target?.closest<HTMLElement>('.btn') ?? null
-          if (btn !== leaning) relax()
-          if (btn) {
-            leaning = btn
-            const r = btn.getBoundingClientRect()
-            btn.style.translate = `${((e.clientX - r.left - r.width / 2) * PULL).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * PULL).toFixed(1)}px`
-          }
+        const btn = target?.closest<HTMLElement>('.btn') ?? null
+        if (btn !== leaning) relax()
+        if (btn) {
+          leaning = btn
+          const r = btn.getBoundingClientRect()
+          btn.style.translate = `${((e.clientX - r.left - r.width / 2) * PULL).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * PULL).toFixed(1)}px`
+        }
 
-          const card = target?.closest<HTMLElement>('[data-tilt]') ?? null
-          if (card !== tilted) flatten()
-          if (card) {
-            tilted = card
-            const r = card.getBoundingClientRect()
-            const x = (e.clientX - r.left) / r.width
-            const y = (e.clientY - r.top) / r.height
-            card.style.setProperty('--tx', `${((0.5 - y) * TILT).toFixed(2)}deg`)
-            card.style.setProperty('--ty', `${((x - 0.5) * TILT).toFixed(2)}deg`)
-            card.style.setProperty('--gx', `${(x * 100).toFixed(0)}%`)
-            card.style.setProperty('--gy', `${(y * 100).toFixed(0)}%`)
-          }
+        const card = target?.closest<HTMLElement>('[data-tilt]') ?? null
+        if (card !== tilted) flatten()
+        if (card) {
+          tilted = card
+          const r = card.getBoundingClientRect()
+          const x = (e.clientX - r.left) / r.width
+          const y = (e.clientY - r.top) / r.height
+          card.style.setProperty('--tx', `${((0.5 - y) * TILT).toFixed(2)}deg`)
+          card.style.setProperty('--ty', `${((x - 0.5) * TILT).toFixed(2)}deg`)
+          card.style.setProperty('--gx', `${(x * 100).toFixed(0)}%`)
+          card.style.setProperty('--gy', `${(y * 100).toFixed(0)}%`)
+        }
 
-          const photo = target?.closest<HTMLElement>('[data-preview]')
-          const label = target?.closest<HTMLElement>('[data-cursor]')
-          follower.style.translate = `${e.clientX}px ${e.clientY}px`
-          if (photo) {
-            const url = `url("${photo.dataset.preview}")`
-            if (follower.style.backgroundImage !== url) follower.style.backgroundImage = url
-            follower.textContent = ''
-            follower.dataset.show = 'photo'
-          } else if (label) {
-            follower.style.backgroundImage = ''
-            follower.textContent = label.dataset.cursor ?? ''
-            follower.dataset.show = 'label'
-          } else {
-            follower.dataset.show = 'none'
-          }
-        })
+        const photo = target?.closest<HTMLElement>('[data-preview]')
+        const label = target?.closest<HTMLElement>('[data-cursor]')
+        follower.style.translate = `${e.clientX}px ${e.clientY}px`
+        if (photo) {
+          const url = `url("${photo.dataset.preview}")`
+          if (follower.style.backgroundImage !== url) follower.style.backgroundImage = url
+          follower.textContent = ''
+          follower.dataset.show = 'photo'
+        } else if (label) {
+          follower.style.backgroundImage = ''
+          follower.textContent = label.dataset.cursor ?? ''
+          follower.dataset.show = 'label'
+        } else {
+          follower.dataset.show = 'none'
+        }
       })
-      // Scrolling moves the page under a still cursor.
-      on('scroll', () => {
-        follower.dataset.show = 'none'
-      })
-      stop.signal.addEventListener('abort', () => cancelAnimationFrame(frame))
-    }
+    })
+    // Scrolling moves the page under a still cursor.
+    on('scroll', () => {
+      follower.dataset.show = 'none'
+    })
+    stop.signal.addEventListener('abort', () => cancelAnimationFrame(frame))
 
     return () => {
       stop.abort()

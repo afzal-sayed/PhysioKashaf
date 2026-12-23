@@ -21,8 +21,8 @@ export default async function PrivacyPage() {
       </p>
       <h2>What we collect</h2>
       <p>
-        If you send an enquiry we store your name, phone number, the area that hurts, if you choose one, your message and your
-        consent, with the time you sent it. We do not ask for medical history on this website.
+        If you send an enquiry we store your name, phone number, the area that hurts, if you choose one, the day and time you
+        prefer, if you choose them, your message and your consent, with the time you sent it. We do not ask for medical history on this website.
       </p>
       <h2>Why we use it</h2>
       <p>To reply to your enquiry and arrange an appointment. We do not sell your information.</p>

@@ -60,7 +60,7 @@ test('the form asks for no medical history and links to the privacy page', async
   const form = page.locator('#book form')
   await expect(form.getByText(/please do not include medical details/i)).toBeVisible()
   await expect(form.getByRole('link', { name: /privacy/i })).toHaveAttribute('href', '/privacy')
-  await expect(form.locator('input:not([type=hidden]), textarea, select')).toHaveCount(6) // name, phone, area, message, consent, honeypot
+  await expect(form.locator('input:not([type=hidden]), textarea, select')).toHaveCount(8) // name, phone, area, day, time, message, consent, honeypot
 })
 
 test('fields use the right keyboard and autofill hints and 44px targets on a phone', async ({ page }) => {

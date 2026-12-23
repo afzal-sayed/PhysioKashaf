@@ -9,8 +9,31 @@
   gap: 6px;
 }
 
-.field label {
+.field label,
+.when legend {
   font-weight: 600;
+}
+
+/* two short lists under one question */
+.when {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  border: 0;
+  min-width: 0;
+}
+
+.when legend {
+  margin-bottom: 6px;
+}
+
+.when .field label {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.when .hint {
+  grid-column: 1 / -1;
 }
 
 .field input,

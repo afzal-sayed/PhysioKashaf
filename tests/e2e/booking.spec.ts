@@ -37,12 +37,16 @@ test('a booking request with a sore area is sent from the contact page', async (
   await form.getByLabel('Your name').fill('Test Person')
   await form.getByLabel('Mobile number').fill(mobile())
   await area(page).selectOption({ label: 'Lower back' })
+  await form.getByLabel('Day', { exact: true }).selectOption({ label: 'Tuesday' })
+  await form.getByLabel('Time', { exact: true }).selectOption({ label: 'Evening' })
   await form.getByLabel(/how can we help/i).fill('abc')
   await form.getByLabel(/i agree/i).check()
   await form.getByRole('button', { name: /send/i }).click()
   // An error elsewhere keeps the choice.
   await expect(form.getByText(/at least 5 characters/i)).toBeVisible()
   await expect(area(page)).toHaveValue('lower-back')
+  await expect(form.getByLabel('Day', { exact: true })).toHaveValue('tuesday')
+  await expect(form.getByLabel('Time', { exact: true })).toHaveValue('evening')
   await form.getByLabel(/how can we help/i).fill(`E2E invented booking ${Date.now()}`)
   await form.getByRole('button', { name: /send/i }).click()
   await expect(page.locator('#book').getByRole('status')).toContainText(/thank you/i)
@@ -61,6 +65,19 @@ test('choosing a joint on the body map fills in the area, without putting it in 
   // It is used once: a later visit starts empty.
   await open(page, '/contact')
   await expect(area(page)).toHaveValue('')
+})
+
+test('the preferred time is optional, grouped under one question and never a promise', async ({ page }) => {
+  await open(page, '/contact')
+  const group = page.locator('#book form').getByRole('group', { name: /when suits you\? \(optional\)/i })
+  await expect(group.getByLabel('Day', { exact: true })).toHaveValue('')
+  await expect(group.getByLabel('Time', { exact: true })).toHaveValue('')
+  await expect(group).toContainText(/we will confirm/i)
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const name of ['Day', 'Time']) expect((await group.getByLabel(name, { exact: true }).boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  await expect(page.locator('#book form').getByText(/i agree/i)).toContainText(/time/i)
+  await page.goto('/privacy')
+  await expect(page.locator('main')).toContainText(/day and time you prefer/i)
 })
 
 test('the area is optional, and the consent and privacy page mention it', async ({ page }) => {
