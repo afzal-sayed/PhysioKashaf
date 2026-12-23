@@ -1,48 +1,48 @@
 # Graph Report - Physio-website  (2026-12-23)
 
 ## Corpus Check
-- 160 files · ~42,259 words
+- 161 files · ~42,633 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .scss 1, .env 1)
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .scss 1, .ico 1)
 
 ## Summary
-- 726 nodes · 1519 edges · 29 communities (28 shown, 1 thin omitted)
+- 746 nodes · 1548 edges · 29 communities (28 shown, 1 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 63 edges (avg confidence: 0.9)
 - Token cost: 182,460 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a229d86f`
+- Built from commit: `e8a7b877`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- @payloadcms/richtext-lexical
+- browser
 - Inner Pages
 - Layout, Header and Motion
 - Content Model and Access
 - Videos and Generated Types
 - Payload Admin and API
 - Browser Tests and Tools
-- CI Workflow
+- steps
 - Range of Motion and Body Figure
 - Hero Banner and Slider
 - Seed Content and Local Setup
 - Enquiry Form Code
 - Docker Template (Outdated)
+- ci.yml
 - TypeScript Config
+- postgres
 - Architecture, data and security
 - Runtime Dependencies
-- Services.tsx
+- check
 - Development Dependencies
+- env
 - NPM Scripts
 - Package Metadata
 - Vitest Setup
-- (site)/page.tsx
+- on
 - Prettier Config
 - ESLint Config
-- VideoRail.tsx
-- Statement.tsx
-- Portfolio.tsx
 - placeholder.ts
 
 ## God Nodes (most connected - your core abstractions)
@@ -53,8 +53,8 @@
 5. `HomePage()` - 19 edges
 6. `pageTitle()` - 17 edges
 7. `compilerOptions` - 17 edges
-8. `Reveal()` - 16 edges
-9. `react` - 16 edges
+8. `react` - 16 edges
+9. `Reveal()` - 16 edges
 10. `Task 2: content model and access` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -79,17 +79,17 @@
 
 ## Communities (29 total, 1 thin omitted)
 
-### Community 0 - "@payloadcms/richtext-lexical"
-Cohesion: 0.40
-Nodes (4): @payloadcms/richtext-lexical, AccordionFixture(), Accordion(), Faq
+### Community 0 - "browser"
+Cohesion: 0.22
+Nodes (9): if, needs, runs-on, strategy, timeout-minutes, browser, browser, fail-fast (+1 more)
 
 ### Community 1 - "Inner Pages"
-Cohesion: 0.10
-Nodes (38): Legal pages, AboutPage(), generateMetadata(), BlogPage(), generateMetadata(), generateMetadata(), PostPage(), Props (+30 more)
+Cohesion: 0.06
+Nodes (60): Legal pages, Task 7: other public pages, next, @payloadcms/richtext-lexical, AboutPage(), generateMetadata(), BlogPage(), generateMetadata() (+52 more)
 
 ### Community 2 - "Layout, Header and Motion"
-Cohesion: 0.07
-Nodes (31): Task 4: motion system, Measuring arc signature, next, react, ContactPage(), generateMetadata(), manrope, RootLayout() (+23 more)
+Cohesion: 0.05
+Nodes (44): Fixed bottom bar on phones, Task 3: theme, layout and mobile bar, Doctor portfolio, Measuring arc signature, react, ContactPage(), generateMetadata(), manrope (+36 more)
 
 ### Community 3 - "Content Model and Access"
 Cohesion: 0.08
@@ -97,19 +97,19 @@ Nodes (45): Task 2: content model and access, sharp@^0.35.6, payload, sharp, all
 
 ### Community 4 - "Videos and Generated Types"
 Cohesion: 0.06
-Nodes (30): Auth, CollectionsWidget, Config, EnquiriesSelect, Enquiry, EnquiryAttempt, EnquiryAttemptsSelect, FaqsSelect (+22 more)
+Nodes (32): Auth, CollectionsWidget, Config, EnquiriesSelect, Enquiry, EnquiryAttempt, EnquiryAttemptsSelect, FaqsSelect (+24 more)
 
 ### Community 5 - "Payload Admin and API"
 Cohesion: 0.06
-Nodes (23): @payloadcms/ui@3.96.0, @payloadcms/next, @payloadcms/ui, importMap, Args, Args, GET, OPTIONS (+15 more)
+Nodes (25): dirname, __filename, nextConfig, @payloadcms/next@3.96.0, @payloadcms/next, importMap, Args, Args (+17 more)
 
 ### Community 6 - "Browser Tests and Tools"
 Cohesion: 0.06
 Nodes (30): Content shows without JavaScript, Animate only transform, opacity and clip-path, Button and region accordion instead of details, Content readable before JavaScript loads, Illustrative image label, Motion can be turned off, Phase 1 build plan: public site, Review focus (+22 more)
 
-### Community 7 - "CI Workflow"
-Cohesion: 0.06
-Nodes (31): env, runs-on, services, steps, CI, DATABASE_URL, PAYLOAD_SECRET, POSTGRES_DB (+23 more)
+### Community 7 - "steps"
+Cohesion: 0.31
+Nodes (9): steps, steps, id, name, run, uses, with, cache (+1 more)
 
 ### Community 8 - "Range of Motion and Body Figure"
 Cohesion: 0.08
@@ -121,35 +121,47 @@ Nodes (17): Hero photo: woman in overhead stretch on dark teal background, Hero 
 
 ### Community 10 - "Seed Content and Local Setup"
 Cohesion: 0.06
-Nodes (46): Next.js upgrade reminders, This is NOT the Next.js you know, Feature branches only, Git rules, graphify, Mobile first rule, No real patient data rule, Obvious placeholders rule (+38 more)
+Nodes (45): Next.js upgrade reminders, This is NOT the Next.js you know, Feature branches only, Git rules, graphify, Mobile first rule, No real patient data rule, Obvious placeholders rule (+37 more)
 
 ### Community 11 - "Enquiry Form Code"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (19): Honeypot, duplicate and rate-limit checks, Enquiry form, Enquiry spam and rate limits, Minimal enquiry data, Trusted x-forwarded-for requirement, clientAddress(), enquiryAction(), submitEnquiry() (+11 more)
 
 ### Community 12 - "Docker Template (Outdated)"
 Cohesion: 0.09
 Nodes (21): driver, command, image, logging, ports, volumes, command, depends_on (+13 more)
 
+### Community 13 - "ci.yml"
+Cohesion: 0.25
+Nodes (7): concurrency, cancel-in-progress, group, jobs, name, permissions, contents
+
 ### Community 14 - "TypeScript Config"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowJs, baseUrl, esModuleInterop, incremental, isolatedModules, jsx, lib (+12 more)
+
+### Community 15 - "postgres"
+Cohesion: 0.25
+Nodes (8): services, POSTGRES_DB, POSTGRES_PASSWORD, env, image, options, ports, postgres
 
 ### Community 16 - "Architecture, data and security"
 Cohesion: 0.06
 Nodes (49): Performance budgets, About page, Architecture, data and security, Blog articles, Build phases and launch checks, Condition service pages, Contact page, Deny by default access (+41 more)
 
 ### Community 17 - "Runtime Dependencies"
-Cohesion: 0.14
-Nodes (14): dependencies, cross-env@^7.0.3, graphql@^16.8.1, next@16.5.1, payload@3.96.0, @payloadcms/db-postgres@3.96.0, @payloadcms/next@3.96.0, @payloadcms/richtext-lexical@3.96.0 (+6 more)
+Cohesion: 0.13
+Nodes (15): dependencies, cross-env@^7.0.3, graphql@^16.8.1, next@16.5.1, payload@3.96.0, @payloadcms/db-postgres@3.96.0, @payloadcms/richtext-lexical@3.96.0, @payloadcms/ui@3.96.0 (+7 more)
 
-### Community 18 - "Services.tsx"
-Cohesion: 0.28
-Nodes (4): Props, previewUrl(), Media, Service
+### Community 18 - "check"
+Cohesion: 0.33
+Nodes (6): outputs, runs-on, services, timeout-minutes, check, site_changed
 
 ### Community 19 - "Development Dependencies"
-Cohesion: 0.13
-Nodes (15): devDependencies, eslint@^9.16.0, jsdom@28.0.0, prettier@^3.4.2, tsx@4.23.15, @types/react@19.2.14, @types/react-dom@19.2.3, typescript@5.7.3 (+7 more)
+Cohesion: 0.12
+Nodes (16): devDependencies, jsdom@28.0.0, @playwright/test@1.63.0, @testing-library/react@16.3.0, tsx@4.23.15, @types/node@22.19.9, @types/react@19.2.14, @types/react-dom@19.2.3 (+8 more)
+
+### Community 20 - "env"
+Cohesion: 0.33
+Nodes (6): env, DATABASE_URL, PAYLOAD_SECRET, TEST_DATABASE_URL, TOKEN, env
 
 ### Community 21 - "NPM Scripts"
 Cohesion: 0.15
@@ -157,15 +169,15 @@ Nodes (13): scripts, build, dev, devsafe, generate:importmap, generate:types, li
 
 ### Community 22 - "Package Metadata"
 Cohesion: 0.17
-Nodes (11): description, @testing-library/react@16.3.0, @types/node@22.19.9, engines, node, license, name, type (+3 more)
+Nodes (11): description, eslint@^9.16.0, prettier@^3.4.2, engines, node, license, name, type (+3 more)
 
 ### Community 23 - "Vitest Setup"
 Cohesion: 0.29
-Nodes (6): vite-tsconfig-paths@6.0.5, @vitejs/plugin-react@4.5.2, vitest@4.0.18, vite-tsconfig-paths, @vitejs/plugin-react, vitest
+Nodes (6): vite-tsconfig-paths@6.0.5, @vitejs/plugin-react@4.5.2, vitest@4.1.11, vite-tsconfig-paths, @vitejs/plugin-react, vitest
 
-### Community 24 - "(site)/page.tsx"
-Cohesion: 0.23
-Nodes (10): HomePage(), Approach(), Book(), Faq(), FirstVisit(), Move(), Services(), Illustration() (+2 more)
+### Community 24 - "on"
+Cohesion: 0.50
+Nodes (4): on, pull_request, push, branches
 
 ### Community 25 - "Prettier Config"
 Cohesion: 0.40
@@ -175,41 +187,29 @@ Nodes (4): printWidth, semi, singleQuote, trailingComma
 Cohesion: 0.50
 Nodes (3): eslintConfig, eslint-config-next@16.5.1, eslint-config-next
 
-### Community 28 - "VideoRail.tsx"
-Cohesion: 0.30
-Nodes (6): Video player loads only on tap, RailVideo, VideoRail(), Watch(), toEmbedUrl(), Video
-
-### Community 30 - "Statement.tsx"
-Cohesion: 0.22
-Nodes (4): Task 6: home page, steps, Marquee(), Statement()
-
-### Community 31 - "Portfolio.tsx"
-Cohesion: 0.26
-Nodes (8): Doctor portfolio, Portfolio(), Media(), CountUp(), useMotion(), PointerEffects(), Portfolio, Practice
-
 ### Community 32 - "placeholder.ts"
-Cohesion: 0.13
-Nodes (12): dirname, __filename, nextConfig, dotenv@16.4.7, Resistance band photo: older woman doing a seated leg exercise, Hands-on shoulder assessment photo: therapist supporting a raised arm, dotenv, img() (+4 more)
+Cohesion: 0.20
+Nodes (9): Resistance band photo: older woman doing a seated leg exercise, Hands-on shoulder assessment photo: therapist supporting a raised arm, Run it locally, Illustration(), img(), lexical(), media(), seedPlaceholders() (+1 more)
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `Feature branches only`, `Obvious placeholders rule`, `Neon dev branch before use`, `Colour journey of sliding sheets`, `Glass and soft shadows` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 256 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 262 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Task 1: project setup` connect `Browser Tests and Tools` to `placeholder.ts`, `Content Model and Access`, `CI Workflow`, `Seed Content and Local Setup`, `Package Metadata`, `Vitest Setup`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Why does `Task 1: project setup` connect `Browser Tests and Tools` to `Content Model and Access`, `Seed Content and Local Setup`, `ci.yml`, `Package Metadata`, `Vitest Setup`?**
+  _High betweenness centrality (0.181) - this node is a cross-community bridge._
 - **What connects `Feature branches only`, `Obvious placeholders rule`, `Neon dev branch before use` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Inner Pages` be split into smaller, more focused modules?**
-  _Cohesion score 0.0957372466806429 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `Layout, Header and Motion` to `placeholder.ts`, `Inner Pages`, `@payloadcms/richtext-lexical`, `Content Model and Access`, `Payload Admin and API`, `Hero Banner and Slider`, `Enquiry Form Code`, `Runtime Dependencies`, `Services.tsx`, `Package Metadata`, `(site)/page.tsx`, `VideoRail.tsx`, `Portfolio.tsx`?**
-  _High betweenness centrality (0.125) - this node is a cross-community bridge._
+  _Cohesion score 0.05524634096062667 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `Inner Pages` to `placeholder.ts`, `Layout, Header and Motion`, `Content Model and Access`, `Payload Admin and API`, `Hero Banner and Slider`, `Enquiry Form Code`, `Runtime Dependencies`, `Package Metadata`?**
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
 - **Should `Layout, Header and Motion` be split into smaller, more focused modules?**
-  _Cohesion score 0.06949152542372881 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Layout, Header and Motion` to `Payload Admin and API`, `Browser Tests and Tools`, `Range of Motion and Body Figure`, `Hero Banner and Slider`, `Runtime Dependencies`, `Package Metadata`, `(site)/page.tsx`, `VideoRail.tsx`, `Portfolio.tsx`?**
+  _Cohesion score 0.054527750730282376 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `Layout, Header and Motion` to `Inner Pages`, `Payload Admin and API`, `Browser Tests and Tools`, `Range of Motion and Body Figure`, `Hero Banner and Slider`, `Enquiry Form Code`, `Runtime Dependencies`, `Package Metadata`?**
   _High betweenness centrality (0.094) - this node is a cross-community bridge._
 - **Should `Content Model and Access` be split into smaller, more focused modules?**
   _Cohesion score 0.08165057067603161 - nodes in this community are weakly interconnected._

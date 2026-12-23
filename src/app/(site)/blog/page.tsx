@@ -21,12 +21,12 @@ export default async function BlogPage() {
         <p>Articles will appear here.</p>
       ) : (
         <ul className={styles.list}>
-          {posts.map((post) => (
+          {posts.map((post, i) => (
             <li key={post.id} data-tilt>
               {/* A post without a photo gets the measuring arc, never an empty box. */}
               <div className={styles.cover}>
                 {typeof post.coverImage === 'object' && post.coverImage ? (
-                  <Media resource={post.coverImage} sizes="(min-width: 860px) 50vw, 92vw" />
+                  <Media resource={post.coverImage} priority={i === 0} sizes="(min-width: 860px) 50vw, 92vw" />
                 ) : (
                   <Arc className={styles.arc} ticks={25} value={0.7} />
                 )}

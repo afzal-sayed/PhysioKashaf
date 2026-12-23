@@ -1,7 +1,7 @@
 # Graph Report - Physio-website  (2026-12-23)
 
 ## Corpus Check
-- 160 files · ~42,115 words
+- 160 files · ~42,259 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .scss 1, .env 1)
 
@@ -62,12 +62,12 @@
   docs/superpowers/plans/2026-12-14-phase-1-public-site.md → src/payload-types.ts
 - `Rules` --semantically_similar_to--> `No real patient data rule`  [INFERRED] [semantically similar]
   docs/local-dev.md → CLAUDE.md
-- `Content shows without JavaScript` --semantically_similar_to--> `Content readable before JavaScript loads`  [INFERRED] [semantically similar]
-  CLAUDE.md → docs/superpowers/plans/2026-12-14-phase-1-public-site.md
-- `Content shows without JavaScript` --semantically_similar_to--> `Motion can be turned off`  [INFERRED] [semantically similar]
-  CLAUDE.md → docs/superpowers/plans/2026-12-14-phase-1-public-site.md
 - `Mobile first rule` --semantically_similar_to--> `Design for 360 px first`  [INFERRED] [semantically similar]
   CLAUDE.md → docs/spec.md
+- `Performance budgets` --semantically_similar_to--> `Mobile performance targets`  [INFERRED] [semantically similar]
+  CLAUDE.md → docs/spec.md
+- `Content shows without JavaScript` --semantically_similar_to--> `Content readable before JavaScript loads`  [INFERRED] [semantically similar]
+  CLAUDE.md → docs/superpowers/plans/2026-12-14-phase-1-public-site.md
 
 ## Import Cycles
 - None detected.
@@ -192,7 +192,7 @@ Cohesion: 0.13
 Nodes (12): dirname, __filename, nextConfig, dotenv@16.4.7, Resistance band photo: older woman doing a seated leg exercise, Hands-on shoulder assessment photo: therapist supporting a raised arm, dotenv, img() (+4 more)
 
 ## Knowledge Gaps
-- **13 isolated node(s):** `Neon dev branch before use`, `Colour journey of sliding sheets`, `Glass and soft shadows`, `SHA-256 repository object format`, `Self-reported entries labelled` (+8 more)
+- **13 isolated node(s):** `Feature branches only`, `Obvious placeholders rule`, `Neon dev branch before use`, `Colour journey of sliding sheets`, `Glass and soft shadows` (+8 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 256 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -201,7 +201,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Task 1: project setup` connect `Browser Tests and Tools` to `placeholder.ts`, `Content Model and Access`, `CI Workflow`, `Seed Content and Local Setup`, `Package Metadata`, `Vitest Setup`?**
   _High betweenness centrality (0.144) - this node is a cross-community bridge._
-- **What connects `Neon dev branch before use`, `Colour journey of sliding sheets`, `Glass and soft shadows` to the rest of the system?**
+- **What connects `Feature branches only`, `Obvious placeholders rule`, `Neon dev branch before use` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Inner Pages` be split into smaller, more focused modules?**
   _Cohesion score 0.0957372466806429 - nodes in this community are weakly interconnected._

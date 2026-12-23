@@ -36,7 +36,7 @@ export default async function MediaPage({ searchParams }: Props) {
           ))}
         </nav>
       )}
-      {shown.length === 0 ? <p>No videos yet.</p> : <VideoRail videos={shown} />}
+      {shown.length === 0 ? <p>No videos yet.</p> : <VideoRail videos={shown} eager={3} />}
     </PageShell>
   )
 }
