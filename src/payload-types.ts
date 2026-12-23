@@ -363,6 +363,14 @@ export interface Faq {
  */
 export interface Enquiry {
   id: number;
+  /**
+   * New: nobody has replied yet. Closed: no visit needed.
+   */
+  status: 'new' | 'called' | 'booked' | 'closed';
+  /**
+   * For staff only, for example "Call back after 5". No medical details here.
+   */
+  notes?: string | null;
   name: string;
   phone: string;
   /**
@@ -370,6 +378,8 @@ export interface Enquiry {
    */
   area?:
     ('neck' | 'shoulder' | 'upper-back' | 'lower-back' | 'elbow' | 'wrist' | 'hip' | 'knee' | 'ankle' | 'other') | null;
+  day?: ('monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday') | null;
+  time?: ('morning' | 'afternoon' | 'evening') | null;
   message: string;
   consent: boolean;
   updatedAt: string;
@@ -608,9 +618,13 @@ export interface FaqsSelect<T extends boolean = true> {
  * via the `definition` "enquiries_select".
  */
 export interface EnquiriesSelect<T extends boolean = true> {
+  status?: T;
+  notes?: T;
   name?: T;
   phone?: T;
   area?: T;
+  day?: T;
+  time?: T;
   message?: T;
   consent?: T;
   updatedAt?: T;

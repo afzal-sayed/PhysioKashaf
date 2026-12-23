@@ -70,9 +70,20 @@ describe('users and roles', () => {
 
 describe('receptionist', () => {
   it('has full use of enquiries', async () => {
-    const e = await payload.create({ collection: 'enquiries', data: { name: 'Test Person', phone: '+910000000000', message: 'Invented', consent: true }, ...as('receptionist') })
+    const e = await payload.create({ collection: 'enquiries', data: { name: 'Test Person', phone: '+910000000000', message: 'Invented', consent: true, status: 'new' }, ...as('receptionist') })
     await payload.update({ collection: 'enquiries', id: e.id, data: { message: 'Invented 2' }, ...as('receptionist') })
     expect((await payload.delete({ collection: 'enquiries', id: e.id, ...as('receptionist') })).id).toBe(e.id)
+  })
+
+  it('can follow an enquiry up: change its status, add a note and list what is still new', async () => {
+    const e = await payload.create({ collection: 'enquiries', data: { name: `Follow ${uid}`, phone: '+910000000000', message: 'Invented', consent: true, status: 'new' }, ...as('receptionist') })
+    expect(e.status).toBe('new')
+    const open = () => payload.find({ collection: 'enquiries', where: { and: [{ status: { equals: 'new' } }, { name: { equals: `Follow ${uid}` } }] }, ...as('receptionist') })
+    expect((await open()).totalDocs).toBe(1)
+    const called = await payload.update({ collection: 'enquiries', id: e.id, data: { status: 'called', notes: 'Call back after 5' }, ...as('receptionist') })
+    expect([called.status, called.notes]).toEqual(['called', 'Call back after 5'])
+    expect((await open()).totalDocs).toBe(0)
+    await expect(payload.update({ collection: 'enquiries', id: e.id, data: { status: 'lost' as never }, ...as('receptionist') })).rejects.toThrow()
   })
 
   it('cannot change content, see drafts or change settings', async () => {

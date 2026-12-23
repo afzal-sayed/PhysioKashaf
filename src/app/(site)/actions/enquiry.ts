@@ -4,8 +4,8 @@ import { headers } from 'next/headers.js'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
-import { toBodyArea } from '@/lib/bodyAreas'
 import { processEnquiry, type EnquiryResult } from '@/lib/enquiry'
+import { enquiryValues } from '@/lib/enquirySchema'
 
 /**
  * The visitor's address, used only to rate-limit (it is hashed before it is stored).
@@ -22,7 +22,7 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
     const v = formData.get(key)
     return typeof v === 'string' ? v : ''
   }
-  const input = { name: text('name'), phone: text('phone'), area: text('area'), message: text('message'), consent: text('consent'), website: text('website') }
+  const input = { name: text('name'), phone: text('phone'), area: text('area'), day: text('day'), time: text('time'), message: text('message'), consent: text('consent'), website: text('website') }
   try {
     const payload = await getPayload({ config: await config })
     return await processEnquiry(payload, input, { ip: await clientAddress() })
@@ -32,7 +32,7 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
     return {
       ok: false,
       errors: { form: 'We could not send your enquiry just now. Please try again in a minute, or call us.' },
-      values: { name: input.name, phone: input.phone, area: toBodyArea(input.area), message: input.message, consent: input.consent === 'on' },
+      values: enquiryValues(input),
     }
   }
 }

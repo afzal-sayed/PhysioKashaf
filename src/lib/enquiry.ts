@@ -1,8 +1,7 @@
 import { createHash } from 'crypto'
 import type { Payload } from 'payload'
 
-import { toBodyArea } from './bodyAreas'
-import { parseEnquiry, type EnquiryInput, type EnquiryValues } from './enquirySchema'
+import { enquiryValues, parseEnquiry, type EnquiryInput, type EnquiryValues } from './enquirySchema'
 
 export type EnquiryResult =
   | { ok: true }
@@ -45,7 +44,7 @@ export async function processEnquiry(
     return {
       ok: false,
       errors: { form: 'Too many enquiries have come from this connection. Please try again in an hour, or call us.' },
-      values: { name: input.name ?? '', phone: input.phone ?? '', area: toBodyArea(input.area), message: input.message ?? '', consent: true },
+      values: enquiryValues(input),
     }
   }
   await payload.create({ collection: 'enquiry-attempts', data: { keyHash } })
@@ -66,6 +65,6 @@ export async function processEnquiry(
   })
   if (duplicate.totalDocs > 0) return { ok: true }
 
-  await payload.create({ collection: 'enquiries', data: { ...parsed.data, consent: true } })
+  await payload.create({ collection: 'enquiries', data: { ...parsed.data, consent: true, status: 'new' } })
   return { ok: true }
 }

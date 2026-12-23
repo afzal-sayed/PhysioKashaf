@@ -62,6 +62,27 @@ describe('processEnquiry', () => {
     }
   })
 
+  it('stores the preferred day and time, and ignores values that are not on the lists', async () => {
+    for (const [sent, stored] of [
+      [{ day: 'tuesday', time: 'evening' }, ['tuesday', 'evening']],
+      [{ day: '', time: 'morning' }, [null, 'morning']],
+      [{ day: 'someday', time: '3am' }, [null, null]],
+    ] as const) {
+      const phone = `9${Math.floor(100000000 + Math.random() * 899999999)}`
+      expect(await processEnquiry(payload, valid({ phone, ...sent }), { ip: ip() })).toEqual({ ok: true })
+      const { docs } = await payload.find({ collection: 'enquiries', where: { phone: { equals: `+91${phone}` } } })
+      expect([docs[0].day ?? null, docs[0].time ?? null]).toEqual(stored)
+    }
+  })
+
+  it('every enquiry starts as new, whatever the visitor sends', async () => {
+    const phone = `9${Math.floor(100000000 + Math.random() * 899999999)}`
+    await processEnquiry(payload, valid({ phone, status: 'booked', notes: 'from a visitor' }), { ip: ip() })
+    const { docs } = await payload.find({ collection: 'enquiries', where: { phone: { equals: `+91${phone}` } } })
+    expect(docs[0].status).toBe('new')
+    expect(docs[0].notes ?? null).toBeNull()
+  })
+
   it('returns a field error and stores nothing when consent is missing', async () => {
     const phone = `9${Math.floor(100000000 + Math.random() * 899999999)}`
     const r = await processEnquiry(payload, valid({ phone, consent: '' }), { ip: ip() })
@@ -126,10 +147,10 @@ describe('processEnquiry', () => {
   it('a refused enquiry comes back with everything the visitor entered', async () => {
     const same = ip()
     for (let i = 0; i < 5; i++) await processEnquiry(payload, valid(), { ip: same })
-    const input = valid({ phone: '098765 43210', area: 'knee' })
+    const input = valid({ phone: '098765 43210', area: 'knee', day: 'monday', time: 'morning' })
     expect(await processEnquiry(payload, input, { ip: same })).toMatchObject({
       ok: false,
-      values: { name: input.name, phone: '098765 43210', message: input.message, area: 'knee', consent: true },
+      values: { name: input.name, phone: '098765 43210', message: input.message, area: 'knee', day: 'monday', time: 'morning', consent: true },
     })
   })
 

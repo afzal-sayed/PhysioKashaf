@@ -6,22 +6,24 @@ import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type
 import { enquiryAction } from '@/app/(site)/actions/enquiry'
 
 import { Arc } from './Arc'
-import { BODY_AREAS, takeArea, toBodyArea } from '@/lib/bodyAreas'
+import { BODY_AREAS, takeArea } from '@/lib/bodyAreas'
 import type { EnquiryResult } from '@/lib/enquiry'
-import { parseEnquiry } from '@/lib/enquirySchema'
+import { enquiryValues, parseEnquiry } from '@/lib/enquirySchema'
+import { VISIT_DAYS, VISIT_TIMES } from '@/lib/visitTimes'
 
 import styles from './EnquiryForm.module.css'
+
+const toInput = (data: FormData) => Object.fromEntries([...data].map(([k, v]) => [k, String(v)]))
 
 /** A lost connection must not take the page down: keep the text and say what to do. */
 async function sendSafely(previous: EnquiryResult | null, data: FormData): Promise<EnquiryResult> {
   try {
     return await enquiryAction(previous, data)
   } catch {
-    const text = (key: string) => String(data.get(key) ?? '')
     return {
       ok: false,
       errors: { form: 'We could not send your enquiry. Please check your connection and try again, or call us.' },
-      values: { name: text('name'), phone: text('phone'), area: toBodyArea(text('area')), message: text('message'), consent: data.has('consent') },
+      values: enquiryValues(toInput(data)),
     }
   }
 }
@@ -65,12 +67,12 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
     // An error goes as soon as its field is right. New errors wait until the visitor sends the form.
     const field = (event.target as HTMLInputElement).name
     if (!errors[field]) return
-    const check = parseEnquiry(Object.fromEntries([...data].map(([k, v]) => [k, String(v)])))
+    const check = parseEnquiry(toInput(data))
     if (check.ok || !check.errors[field]) setCorrected({ state, fields: [...fixed, field] })
   }
   const done = sent && filled === 0 ? 4 : filled
 
-  const fieldKey = values ? `${values.name}|${values.phone}|${values.area}|${values.message}|${values.consent}` : sent ? 'sent' : 'new'
+  const fieldKey = values ? JSON.stringify(values) : sent ? 'sent' : 'new'
 
   return (
     <form ref={formRef} action={formAction} className={styles.form} noValidate onInput={track} onReset={() => setFilled(0)}>
@@ -143,6 +145,35 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
         </select>
       </div>
 
+      <fieldset className={styles.when} key={`w-${fieldKey}`} aria-describedby="enq-when-hint">
+        <legend>When suits you? (optional)</legend>
+        <div className={styles.field}>
+          <label htmlFor="enq-day">Day</label>
+          <select id="enq-day" name="day" defaultValue={values?.day ?? ''}>
+            <option value="">Any day</option>
+            {VISIT_DAYS.map((d) => (
+              <option key={d.value} value={d.value}>
+                {d.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="enq-time">Time</label>
+          <select id="enq-time" name="time" defaultValue={values?.time ?? ''}>
+            <option value="">Any time</option>
+            {VISIT_TIMES.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p id="enq-when-hint" className={styles.hint}>
+          This is not a booking yet. We will confirm a time with you.
+        </p>
+      </fieldset>
+
       <div className={styles.field} key={`m-${fieldKey}`}>
         <label htmlFor="enq-message">How can we help?</label>
         <textarea
@@ -184,7 +215,7 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
           aria-describedby={errors.consent ? 'enq-consent-err' : undefined}
         />
         <label htmlFor="enq-consent">
-          I agree that {practiceName} may store my name, number, message and the area I choose to reply to this enquiry.
+          I agree that {practiceName} may store my name, number, message, preferred time and the area I choose, to reply to this enquiry.
         </label>
       </div>
       {errors.consent && (

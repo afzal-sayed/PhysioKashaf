@@ -41,7 +41,7 @@ describe('access control', () => {
     })
     await payload.create({
       collection: 'enquiries',
-      data: { name: 'Test Person', phone: '+910000000000', message: 'Invented test', consent: true },
+      data: { name: 'Test Person', phone: '+910000000000', message: 'Invented test', consent: true, status: 'new' },
     })
   })
 
@@ -80,7 +80,7 @@ describe('access control', () => {
     await expect(
       payload.create({
         collection: 'enquiries',
-        data: { name: 'x', phone: '1', message: 'x', consent: true },
+        data: { name: 'x', phone: '1', message: 'x', consent: true, status: 'new' },
         ...anon,
       }),
     ).rejects.toThrow()
