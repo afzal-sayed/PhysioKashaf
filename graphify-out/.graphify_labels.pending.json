@@ -1,10 +1,5 @@
 {
-  "0": "Accordion.tsx",
-  "18": "Services.tsx",
-  "24": "Reveal",
-  "27": "SEO, accessibility and responsive design",
-  "28": "Performance and low-end mobile",
-  "30": "Statement.tsx",
-  "31": "Portfolio.tsx",
-  "32": "dotenv"
+  "0": "placeholder.ts",
+  "16": "Architecture, data and security",
+  "24": "(site)/page.tsx"
 }

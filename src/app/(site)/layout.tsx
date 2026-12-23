@@ -5,9 +5,9 @@ import { ActionBar } from '@/components/ActionBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { PointerEffects } from '@/components/motion/PointerEffects'
+import { MotionScript } from '@/components/motion/MotionScript'
 import { MotionProvider } from '@/components/motion/MotionProvider'
 import { getPractice } from '@/lib/content'
-import { motionInitScript } from '@/lib/motion'
 
 import './tokens.css'
 import './skip.css'
@@ -36,9 +36,9 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const practice = await getPractice()
 
   return (
-    <html lang="en-IN" className={manrope.variable} data-motion="on" suppressHydrationWarning>
+    <html lang="en-IN" className={manrope.variable} data-motion="on" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
+        <MotionScript />
         <noscript>
           {/* Without JavaScript every accordion answer is shown. */}
           <style>{`[data-acc-panel]{grid-template-rows:1fr!important}[data-acc-panel]>div{visibility:visible!important}[data-acc-panel] [class*="inner"]{opacity:1!important}`}</style>

@@ -107,3 +107,11 @@ test('pages read without JavaScript', async ({ browser }) => {
   await expect(page.locator('article').getByText(/not medical advice/i)).toBeVisible()
   await ctx.close()
 })
+
+test('the browser tab icon exists, for browsers that ask for the old and the new kind', async ({ page, request }) => {
+  expect((await request.get('/favicon.ico')).status()).toBe(200)
+  await page.goto('/')
+  for (const href of await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"]').evaluateAll((l) => l.map((e) => (e as HTMLLinkElement).href))) {
+    expect((await request.get(href)).status(), href).toBe(200)
+  }
+})

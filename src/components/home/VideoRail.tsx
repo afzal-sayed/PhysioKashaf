@@ -15,12 +15,12 @@ export type RailVideo = {
 }
 
 /** Shows a thumbnail per video. The player is created only after a tap. */
-export function VideoRail({ videos }: { videos: RailVideo[] }) {
+export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How many thumbnails are on screen when the page opens. */ eager?: number }) {
   const [playing, setPlaying] = useState<string | null>(null)
 
   return (
     <div className={styles.rail}>
-      {videos.map((v) => {
+      {videos.map((v, i) => {
         const embed = playing === v.id ? toEmbedUrl(v.videoUrl) : null
         return (
           <div key={v.id} className={styles.card} data-tilt={embed ? undefined : ''}>
@@ -42,7 +42,7 @@ export function VideoRail({ videos }: { videos: RailVideo[] }) {
                   height={v.thumb.height}
                   sizes="(min-width: 800px) 330px, 78vw"
                   className={styles.thumb}
-                  loading="lazy"
+                  loading={i < eager ? 'eager' : 'lazy'}
                 />
                 <span className={styles.icon} aria-hidden="true">
                   ▶
