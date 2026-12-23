@@ -13,6 +13,7 @@ import { Videos } from './collections/Videos'
 import { Faqs } from './collections/Faqs'
 import { Enquiries } from './collections/Enquiries'
 import { EnquiryAttempts } from './collections/EnquiryAttempts'
+import { ensureOwner } from './hooks/owner'
 import { Practice } from './globals/Practice'
 import { HomePage } from './globals/HomePage'
 import { Portfolio } from './globals/Portfolio'
@@ -29,6 +30,7 @@ export default buildConfig({
   },
   collections: [Users, Media, Services, Posts, Videos, Faqs, Enquiries, EnquiryAttempts],
   globals: [Practice, HomePage, Portfolio],
+  onInit: ensureOwner,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -42,6 +42,19 @@ The full plan is in [docs/superpowers/plans/2026-12-14-phase-1-public-site.md](d
 - **Hero (Home page):** with no slides, the hero is a layered banner: a giant word (the practice name, or your **Hero word**) behind a cut-out person. To use your own person, upload a **Hero cutout** with a transparent background. A plain **Hero image** without a cut-out gives a classic photo banner. Two to five **Hero slides** turn it into a slider that never advances by itself.
 - **Doctor (Portfolio):** name, title, photo, introduction, highlights, qualifications, areas of focus and memberships. Facts stay in square brackets until real ones are entered; real numbers count up on screen.
 
+## Staff accounts and roles
+
+The first account created is the **Owner**, and there is always at least one. Owners add people under **Users**. Rules are enforced on the server (`src/access/roles.ts`), not just hidden in the admin.
+
+| | Owner | Receptionist | Content editor |
+| --- | --- | --- | --- |
+| Enquiries | Full | Full | None |
+| Services, posts, videos, FAQs | Full | None | Drafts only; the owner publishes |
+| Photos | Full | None | Upload only |
+| Practice, home page, portfolio, users | Full | None | None |
+
+Passwords need 12 characters with a capital and small letter, a number and a symbol, and no common words, name or email. Five wrong tries lock an account for 15 minutes.
+
 ## Enquiry form
 
 - Stores only name, mobile number, message and consent, checked on the server. It works without JavaScript.

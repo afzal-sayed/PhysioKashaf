@@ -90,7 +90,7 @@ describe('access control', () => {
     await expect(
       payload.create({
         collection: 'users',
-        data: { email: `a-${uid}@example.test`, password: 'Test-pass-123!' },
+        data: { email: `a-${uid}@example.test`, password: 'Test-pass-123!', role: 'editor' },
         ...anon,
       }),
     ).rejects.toThrow()

@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import { isStaff } from '../access/isStaff'
+import { allow, hiddenExcept } from '../access/roles'
+
+const frontDesk = allow('owner', 'receptionist')
 
 /**
  * Phase 1 stores only what a visitor types into the enquiry form.
@@ -9,8 +11,8 @@ import { isStaff } from '../access/isStaff'
  */
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'phone', 'createdAt'] },
-  access: { read: isStaff, create: isStaff, update: isStaff, delete: isStaff },
+  admin: { hidden: hiddenExcept('owner', 'receptionist'), useAsTitle: 'name', defaultColumns: ['name', 'phone', 'createdAt'] },
+  access: { read: frontDesk, create: frontDesk, update: frontDesk, delete: frontDesk },
   timestamps: true,
   fields: [
     { name: 'name', type: 'text', required: true, maxLength: 120 },

@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { isStaff } from '../access/isStaff'
+import { hiddenExcept, ownerOnly } from '../access/roles'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 /**
@@ -9,7 +9,8 @@ import { revalidateGlobal } from '../hooks/revalidate'
  */
 export const Portfolio: GlobalConfig = {
   slug: 'portfolio',
-  access: { read: () => true, update: isStaff },
+  admin: { hidden: hiddenExcept('owner') },
+  access: { read: () => true, update: ownerOnly },
   hooks: { afterChange: [revalidateGlobal('portfolio')] },
   fields: [
     { name: 'doctorName', type: 'text', required: true, defaultValue: '[Doctor name]' },
