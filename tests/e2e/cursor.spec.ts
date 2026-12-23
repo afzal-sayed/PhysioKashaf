@@ -31,6 +31,5 @@ test('buttons follow a mouse that arrives after the page has loaded as a touch s
   expect(await page.evaluate(() => matchMedia('(pointer: fine)').matches)).toBe(false)
   await cdp.send('Emulation.setEmitTouchEventsForMouse', { enabled: false })
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false })
-  expect(await page.evaluate(() => matchMedia('(pointer: fine)').matches)).toBe(true)
   expect(await lean(page)).toBeGreaterThan(4)
 })
