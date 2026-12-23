@@ -99,6 +99,7 @@ test('the form works without JavaScript', async ({ browser }) => {
 })
 
 test('the sixth try from one address is refused with a clear message', async ({ page }) => {
+  test.setTimeout(120_000) // six full submissions and reloads
   await open(page)
   let last = page.locator('#book form')
   for (let i = 0; i < 6; i++) {

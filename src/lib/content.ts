@@ -29,6 +29,12 @@ export const getPractice = cached(
   ['practice'],
 )
 
+export const getPortfolio = cached(
+  async () => (await client()).findGlobal({ slug: 'portfolio', depth: 1, ...anon }),
+  ['portfolio'],
+  ['portfolio', 'media'],
+)
+
 export const getHome = cached(
   async () => (await client()).findGlobal({ slug: 'home-page', depth: 2, ...anon }),
   ['home'],

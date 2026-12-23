@@ -10,11 +10,14 @@ export function PageShell({
   title,
   lead,
   crumbs = [],
+  wide = false,
   children,
 }: {
   title: string
   lead?: string
   crumbs?: Crumb[]
+  /** Let the content use the full page width (for the portfolio layout). */
+  wide?: boolean
   children?: ReactNode
 }) {
   return (
@@ -31,7 +34,7 @@ export function PageShell({
       </nav>
       <h1 className={styles.title}>{title}</h1>
       {lead && <p className={styles.lead}>{lead}</p>}
-      <div className={styles.body}>{children}</div>
+      <div className={wide ? `${styles.body} ${styles.wide}` : styles.body}>{children}</div>
     </div>
   )
 }

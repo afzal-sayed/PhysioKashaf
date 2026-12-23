@@ -15,6 +15,7 @@ import { Enquiries } from './collections/Enquiries'
 import { EnquiryAttempts } from './collections/EnquiryAttempts'
 import { Practice } from './globals/Practice'
 import { HomePage } from './globals/HomePage'
+import { Portfolio } from './globals/Portfolio'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -27,7 +28,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Services, Posts, Videos, Faqs, Enquiries, EnquiryAttempts],
-  globals: [Practice, HomePage],
+  globals: [Practice, HomePage, Portfolio],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

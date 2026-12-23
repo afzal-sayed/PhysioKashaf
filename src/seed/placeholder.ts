@@ -119,6 +119,31 @@ export async function seedPlaceholders(payload: Payload) {
     if (v.docs[0] && !v.docs[0].topic) await payload.update({ collection: 'videos', id: v.docs[0].id, data: { topic }, draft: false })
   }
 
+  // The doctor's portfolio. Every fact is a bracketed placeholder until the owner supplies real values.
+  const portfolio = await payload.findGlobal({ slug: 'portfolio' })
+  if (!portfolio.stats || portfolio.stats.length === 0) {
+    await payload.updateGlobal({
+      slug: 'portfolio',
+      data: {
+        intro: lexical(
+          'Placeholder: a short, honest introduction to the physiotherapist, their approach to care and the kind of patients they see most.',
+          'Placeholder: what a patient can expect from the first visit and how progress is reviewed.',
+        ),
+        stats: [
+          { value: '[00]+', label: 'years of practice' },
+          { value: '[0,000]', label: 'patients treated' },
+          { value: '[00]', label: 'conditions treated' },
+        ],
+        qualifications: [
+          { degree: '[Degree, for example BPT]', institution: '[University or college]', year: '[Year]' },
+          { degree: '[Further qualification]', institution: '[Institution]', year: '[Year]' },
+        ],
+        specialties: [{ name: 'Back and neck pain' }, { name: 'Sports injuries' }, { name: 'Recovery after surgery' }],
+        memberships: [{ name: '[Professional body or council]' }],
+      },
+    })
+  }
+
   // Touch the globals so they exist with their placeholder defaults.
   const practice = await payload.findGlobal({ slug: 'practice' })
   await payload.updateGlobal({
@@ -126,7 +151,6 @@ export async function seedPlaceholders(payload: Payload) {
     data: {
       // The site name is PhysioKashaf; replace the old bracketed placeholder if it is still there.
       ...(practice.name.startsWith('[') ? { name: 'PhysioKashaf' } : {}),
-      ...(practice.about ? {} : { about: lexical('Placeholder: a short note about the physiotherapist, their approach and experience.') }),
     },
   })
   const home = await payload.findGlobal({ slug: 'home-page' })

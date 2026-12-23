@@ -102,10 +102,12 @@ export interface Config {
   globals: {
     practice: Practice;
     'home-page': HomePage;
+    portfolio: Portfolio;
   };
   globalsSelect: {
     practice: PracticeSelect<false> | PracticeSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
   };
   locale: null;
   widgets: {
@@ -610,23 +612,6 @@ export interface Practice {
   whatsapp?: string | null;
   registrationNumber?: string | null;
   address?: string | null;
-  qualifications?: string | null;
-  about?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  aboutImage?: (number | null) | Media;
   hours?:
     | {
         days: string;
@@ -646,6 +631,25 @@ export interface HomePage {
   heroHeading: string;
   heroSubheading?: string | null;
   heroImage?: (number | null) | Media;
+  /**
+   * Optional. Leave empty (or add one) for a simple banner built from the heading above. Add two or more to turn the hero into a slider.
+   */
+  slides?:
+    | {
+        heading: string;
+        subheading?: string | null;
+        image?: (number | null) | Media;
+        /**
+         * Button text, e.g. Book an assessment.
+         */
+        ctaLabel?: string | null;
+        /**
+         * A page on this site (/about) or a section (#book), or an https link.
+         */
+        ctaHref?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   intro?: {
     root: {
       type: string;
@@ -667,6 +671,69 @@ export interface HomePage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio".
+ */
+export interface Portfolio {
+  id: number;
+  doctorName: string;
+  title: string;
+  /**
+   * A real photo with consent. Optional.
+   */
+  photo?: (number | null) | Media;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  stats?:
+    | {
+        /**
+         * For example 12+
+         */
+        value: string;
+        /**
+         * For example years of practice
+         */
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  qualifications?:
+    | {
+        degree: string;
+        institution?: string | null;
+        year?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  specialties?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  memberships?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "practice_select".
  */
 export interface PracticeSelect<T extends boolean = true> {
@@ -676,9 +743,6 @@ export interface PracticeSelect<T extends boolean = true> {
   whatsapp?: T;
   registrationNumber?: T;
   address?: T;
-  qualifications?: T;
-  about?: T;
-  aboutImage?: T;
   hours?:
     | T
     | {
@@ -698,8 +762,58 @@ export interface HomePageSelect<T extends boolean = true> {
   heroHeading?: T;
   heroSubheading?: T;
   heroImage?: T;
+  slides?:
+    | T
+    | {
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        ctaLabel?: T;
+        ctaHref?: T;
+        id?: T;
+      };
   intro?: T;
   featuredServices?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio_select".
+ */
+export interface PortfolioSelect<T extends boolean = true> {
+  doctorName?: T;
+  title?: T;
+  photo?: T;
+  intro?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  qualifications?:
+    | T
+    | {
+        degree?: T;
+        institution?: T;
+        year?: T;
+        id?: T;
+      };
+  specialties?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  memberships?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

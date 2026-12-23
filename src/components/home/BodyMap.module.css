@@ -28,7 +28,8 @@
   height: 48px;
   border-radius: 50%;
   border: 3px solid var(--pine);
-  background: var(--white);
+  background: var(--mist);
+  box-shadow: var(--neu-raised-sm);
   cursor: pointer;
   transition:
     background-color var(--fast) var(--ease),
@@ -44,6 +45,7 @@
 }
 
 .spot[aria-pressed='true'] {
+  box-shadow: var(--neu-inset);
   background: var(--gold);
   transform: translate(-50%, -50%) scale(1.2);
 }
@@ -51,13 +53,15 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+  padding: 4px;
   margin-bottom: 18px;
 }
 
 .chip {
   border: 2px solid var(--pine);
-  background: none;
+  background: var(--mist);
+  box-shadow: var(--neu-raised-sm);
   border-radius: 99px;
   padding: 9px 18px;
   cursor: pointer;
@@ -68,12 +72,14 @@
 .chip[aria-pressed='true'] {
   background: var(--pine);
   color: var(--mist);
+  box-shadow: var(--neu-inset);
 }
 
 .panel {
-  background: var(--white);
+  background: var(--mist);
   border-radius: 28px;
   padding: 28px;
+  box-shadow: var(--neu-raised);
 }
 
 .panel h3 {

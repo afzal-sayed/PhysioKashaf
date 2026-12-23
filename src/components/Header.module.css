@@ -2,7 +2,11 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--hero);
+  /* frosted glass; the high opacity keeps white text readable over light sections */
+  background: rgba(8, 36, 44, 0.84);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
   color: var(--on);
   padding-top: env(safe-area-inset-top);
 }

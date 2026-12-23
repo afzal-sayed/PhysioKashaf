@@ -7,12 +7,15 @@ import { BodyMap } from '@/components/home/BodyMap'
 import { Services } from '@/components/home/Services'
 import { Statement } from '@/components/home/Statement'
 import { Watch } from '@/components/home/Watch'
-import { getFaqs, getHome, getPractice, getServices, getVideos } from '@/lib/content'
+import { Portfolio } from '@/components/home/Portfolio'
+import { getFaqs, getHome, getPortfolio, getPractice, getServices, getVideos } from '@/lib/content'
+import { getHeroSlides } from '@/lib/heroSlides'
 
 export default async function HomePage() {
-  const [home, practice, services, videos, faqs] = await Promise.all([
+  const [home, practice, portfolio, services, videos, faqs] = await Promise.all([
     getHome(),
     getPractice(),
+    getPortfolio(),
     getServices(),
     getVideos(),
     getFaqs(),
@@ -20,8 +23,9 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero home={home} />
+      <Hero slides={getHeroSlides(home)} />
       <Statement />
+      <Portfolio portfolio={portfolio} practice={practice} />
       <Approach />
       <Services services={services} />
       <BodyMap />

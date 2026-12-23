@@ -20,7 +20,8 @@
   padding: 12px;
   border-radius: 12px;
   border: 2px solid transparent;
-  background: var(--white);
+  background: var(--field-bg, var(--mist));
+  box-shadow: var(--field-shadow, var(--neu-inset));
   color: var(--ink);
   font-size: 16px; /* 16px stops iPhone zooming in when a field is focused */
 }

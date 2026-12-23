@@ -8,9 +8,12 @@
   grid-template-columns: 1fr 1fr 1.4fr;
   gap: 8px;
   padding: 8px;
-  background: var(--white);
+  background: var(--glass-light);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: 22px;
-  box-shadow: 0 10px 30px rgba(4, 25, 32, 0.35);
+  box-shadow: var(--glass-shadow);
 }
 
 .bar :global(.btn) {
@@ -21,6 +24,12 @@
 
 .alt {
   background: var(--leaf);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar {
+    background: var(--white);
+  }
 }
 
 @media (min-width: 800px) {

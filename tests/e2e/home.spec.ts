@@ -5,7 +5,7 @@ test('sections appear in the prototype order', async ({ page }) => {
   const ids = await page.evaluate(() =>
     Array.from(document.querySelectorAll('main > section[id]')).map((s) => s.id),
   )
-  expect(ids).toEqual(['hero', 'band', 'approach', 'services', 'pain', 'visit', 'watch', 'faq', 'book'])
+  expect(ids).toEqual(['hero', 'band', 'portfolio', 'approach', 'services', 'pain', 'visit', 'watch', 'faq', 'book'])
 })
 
 test('the hero has one h1, a priority image and a Book button', async ({ page }) => {

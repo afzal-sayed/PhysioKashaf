@@ -1,9 +1,20 @@
 .accordion {
-  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  display: grid;
+  gap: 18px;
+  padding: 6px 2px 12px; /* room for the soft shadows */
 }
 
+/* each question is a soft raised card; the open one looks pressed in (neumorphism) */
 .item {
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--mist);
+  box-shadow: var(--neu-raised-sm);
+  transition: box-shadow var(--mid) var(--ease);
+}
+
+.item:has(.button[aria-expanded='true']) {
+  box-shadow: var(--neu-inset);
 }
 
 .heading {
@@ -27,6 +38,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--ink);
+  border-radius: 18px;
 }
 
 .title {

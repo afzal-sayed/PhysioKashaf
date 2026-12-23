@@ -1,17 +1,17 @@
-# Graph Report - Physio-website  (2026-12-14)
+# Graph Report - Physio-website  (2026-12-23)
 
 ## Corpus Check
-- 124 files · ~23,632 words
+- 133 files · ~27,585 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .scss 1, .env 1)
 
 ## Summary
-- 524 nodes · 944 edges · 27 communities (24 shown, 3 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.86)
+- 549 nodes · 1018 edges · 32 communities (29 shown, 3 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cc571ce2`
+- Built from commit: `c091926a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,7 +27,7 @@
 - compilerOptions
 - dependencies
 - devDependencies
-- (site)/page.tsx
+- Reveal
 - next
 - scripts
 - Payload Blank Template
@@ -42,15 +42,20 @@
 - access.int.spec.ts
 - lib/enquiry.ts
 - package.json
+- Watch.tsx
+- Book.tsx
+- heroSlides.ts
+- Portfolio.tsx
+- Hero.tsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `payload` - 27 edges
-2. `next` - 26 edges
+1. `payload` - 28 edges
+2. `next` - 27 edges
 3. `getPractice` - 25 edges
-4. `PageShell()` - 17 edges
-5. `compilerOptions` - 17 edges
-6. `Reveal()` - 16 edges
-7. `HomePage()` - 15 edges
+4. `HomePage()` - 18 edges
+5. `Reveal()` - 18 edges
+6. `PageShell()` - 17 edges
+7. `compilerOptions` - 17 edges
 8. `pageTitle()` - 15 edges
 9. `Phase 1 build plan: public site` - 13 edges
 10. `scripts` - 13 edges
@@ -64,17 +69,17 @@
   src/app/(site)/layout.tsx → src/lib/content.ts
 - `EnquiryForm()` --indirect_call--> `enquiryAction()`  [INFERRED]
   src/components/EnquiryForm.tsx → src/app/(site)/actions/enquiry.ts
-- `ContactPage()` --calls--> `EnquiryForm()`  [EXTRACTED]
-  src/app/(site)/contact/page.tsx → src/components/EnquiryForm.tsx
+- `HeroSliderFixture()` --calls--> `Hero()`  [EXTRACTED]
+  src/app/(site)/dev/hero-slider/page.tsx → src/components/home/Hero.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (27 total, 3 thin omitted)
+## Communities (32 total, 3 thin omitted)
 
 ### Community 0 - "Phase 1 build plan: public site"
-Cohesion: 0.13
-Nodes (14): Phase 1 build plan: public site, Review focus, Rules for every task, Task 10: release gates and deployment, Task 1: project setup, Task 2: content model and access, Task 3: theme, layout and mobile bar, Task 4: motion system (+6 more)
+Cohesion: 0.15
+Nodes (12): Phase 1 build plan: public site, Review focus, Rules for every task, Task 10: release gates and deployment, Task 1: project setup, Task 3: theme, layout and mobile bar, Task 4: motion system, Task 5: smooth accordion (+4 more)
 
 ### Community 1 - "Physiotherapy website: structure and build spec"
 Cohesion: 0.22
@@ -89,12 +94,12 @@ Cohesion: 0.08
 Nodes (15): @payloadcms/next@3.96.0, @payloadcms/next, importMap, Args, Args, GET, OPTIONS, POST (+7 more)
 
 ### Community 5 - "payload.config.ts"
-Cohesion: 0.10
-Nodes (29): dirname, __filename, nextConfig, payload, isStaff(), publishedOrStaff(), Enquiries, EnquiryAttempts (+21 more)
+Cohesion: 0.09
+Nodes (30): dirname, __filename, nextConfig, payload, isStaff(), publishedOrStaff(), Enquiries, EnquiryAttempts (+22 more)
 
 ### Community 6 - "payload-types.ts"
 Cohesion: 0.06
-Nodes (33): Auth, CollectionsWidget, Config, EnquiriesSelect, Enquiry, EnquiryAttempt, EnquiryAttemptsSelect, Faq (+25 more)
+Nodes (30): Auth, CollectionsWidget, Config, EnquiriesSelect, Enquiry, EnquiryAttempt, EnquiryAttemptsSelect, FaqsSelect (+22 more)
 
 ### Community 7 - "check"
 Cohesion: 0.08
@@ -109,20 +114,20 @@ Cohesion: 0.10
 Nodes (20): compilerOptions, allowJs, baseUrl, esModuleInterop, incremental, isolatedModules, jsx, lib (+12 more)
 
 ### Community 10 - "dependencies"
-Cohesion: 0.12
-Nodes (16): dependencies, cross-env@^7.0.3, graphql@^16.8.1, gsap@3.15.1, next@16.5.1, payload@3.96.0, @payloadcms/db-postgres@3.96.0, @payloadcms/richtext-lexical@3.96.0 (+8 more)
+Cohesion: 0.13
+Nodes (15): dependencies, cross-env@^7.0.3, graphql@^16.8.1, gsap@3.15.1, next@16.5.1, payload@3.96.0, @payloadcms/db-postgres@3.96.0, @payloadcms/ui@3.96.0 (+7 more)
 
 ### Community 11 - "devDependencies"
 Cohesion: 0.13
-Nodes (15): devDependencies, eslint@^9.16.0, jsdom@28.0.0, prettier@^3.4.2, @testing-library/react@16.3.0, @types/node@22.19.9, @types/react@19.2.14, @types/react-dom@19.2.3 (+7 more)
+Nodes (15): devDependencies, eslint@^9.16.0, jsdom@28.0.0, prettier@^3.4.2, @testing-library/react@16.3.0, tsx@4.23.15, @types/react@19.2.14, typescript@5.7.3 (+7 more)
 
-### Community 12 - "(site)/page.tsx"
-Cohesion: 0.07
-Nodes (31): react@19.2.9, react, AccordionFixture(), HomePage(), Accordion(), AccordionItem, Props, Approach() (+23 more)
+### Community 12 - "Reveal"
+Cohesion: 0.10
+Nodes (16): @payloadcms/richtext-lexical@3.96.0, @payloadcms/richtext-lexical, AccordionFixture(), Accordion(), AccordionItem, Props, Approach(), Faq() (+8 more)
 
 ### Community 13 - "next"
-Cohesion: 0.11
-Nodes (34): next, @payloadcms/richtext-lexical, AboutPage(), generateMetadata(), BlogPage(), generateMetadata(), generateMetadata(), PostPage() (+26 more)
+Cohesion: 0.09
+Nodes (43): AboutPage(), generateMetadata(), BlogPage(), generateMetadata(), generateMetadata(), PostPage(), Props, ContactPage() (+35 more)
 
 ### Community 14 - "scripts"
 Cohesion: 0.15
@@ -137,16 +142,16 @@ Cohesion: 0.08
 Nodes (14): dotenv@16.4.7, @playwright/test@1.63.0, dotenv, @playwright/test, height(), panel(), addr(), fill() (+6 more)
 
 ### Community 18 - "(site)/layout.tsx"
-Cohesion: 0.09
-Nodes (22): generateMetadata(), manrope, RootLayout(), viewport, ActionBar(), Footer(), Header(), MotionContext (+14 more)
+Cohesion: 0.10
+Nodes (21): react@19.2.9, react, generateMetadata(), manrope, RootLayout(), viewport, Footer(), Header() (+13 more)
 
 ### Community 19 - "Local development setup"
 Cohesion: 0.33
 Nodes (5): Local development setup, Neon (hosted, planned), Neon project, PostgreSQL (local), Rules
 
 ### Community 20 - "vite-tsconfig-paths"
-Cohesion: 0.29
-Nodes (6): vite-tsconfig-paths@6.0.5, @vitejs/plugin-react@4.5.2, vitest@4.0.18, vite-tsconfig-paths, @vitejs/plugin-react, vitest
+Cohesion: 0.40
+Nodes (4): vite-tsconfig-paths@6.0.5, @vitejs/plugin-react@4.5.2, vite-tsconfig-paths, @vitejs/plugin-react
 
 ### Community 21 - ".prettierrc.json"
 Cohesion: 0.40
@@ -157,16 +162,36 @@ Cohesion: 0.50
 Nodes (3): eslintConfig, eslint-config-next@16.5.1, eslint-config-next
 
 ### Community 24 - "access.int.spec.ts"
-Cohesion: 0.33
-Nodes (4): sharp@^0.35.6, sharp, anon, uid
+Cohesion: 0.25
+Nodes (6): sharp@^0.35.6, vitest@4.0.18, sharp, vitest, anon, uid
 
 ### Community 25 - "lib/enquiry.ts"
-Cohesion: 0.14
-Nodes (14): clientAddress(), enquiryAction(), submitEnquiry(), EnquiryForm(), EnquiryResult, keyFor(), MAX_ATTEMPTS_PER_HOUR, processEnquiry() (+6 more)
+Cohesion: 0.12
+Nodes (14): next, clientAddress(), enquiryAction(), submitEnquiry(), EnquiryResult, keyFor(), MAX_ATTEMPTS_PER_HOUR, processEnquiry() (+6 more)
 
 ### Community 26 - "package.json"
 Cohesion: 0.17
-Nodes (11): description, tsx@4.23.15, typescript@5.7.3, engines, node, license, name, type (+3 more)
+Nodes (11): description, @types/node@22.19.9, @types/react-dom@19.2.3, engines, node, license, name, type (+3 more)
+
+### Community 27 - "Watch.tsx"
+Cohesion: 0.28
+Nodes (6): toRailVideos(), RailVideo, VideoRail(), Watch(), toEmbedUrl(), Video
+
+### Community 28 - "Book.tsx"
+Cohesion: 0.42
+Nodes (5): ActionBar(), Book(), digits(), telHref(), whatsappHref()
+
+### Community 29 - "heroSlides.ts"
+Cohesion: 0.29
+Nodes (8): DEFAULT_CTA, getHeroSlides(), HeroImage, MAX_SLIDES, safeHref(), toImage(), HomePage, base
+
+### Community 30 - "Portfolio.tsx"
+Cohesion: 0.22
+Nodes (5): Task 2: content model and access, Props, Media, Portfolio, Practice
+
+### Community 31 - "Hero.tsx"
+Cohesion: 0.50
+Nodes (4): HeroSliderFixture(), Hero(), HeroSlideView(), HeroSlide
 
 ## Knowledge Gaps
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -174,17 +199,17 @@ Nodes (11): description, tsx@4.23.15, typescript@5.7.3, engines, node, license, 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `@payloadcms/next`, `payload.config.ts`, `payload-types.ts`, `dependencies`, `(site)/page.tsx`, `(site)/layout.tsx`, `lib/enquiry.ts`, `package.json`?**
-  _High betweenness centrality (0.176) - this node is a cross-community bridge._
-- **Should `Phase 1 build plan: public site` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `payload` connect `payload.config.ts` to `@payloadcms/next`, `dependencies`, `(site)/page.tsx`, `next`, `access.int.spec.ts`, `lib/enquiry.ts`, `package.json`?**
-  _High betweenness centrality (0.084) - this node is a cross-community bridge._
+- **Why does `next` connect `lib/enquiry.ts` to `@payloadcms/next`, `payload.config.ts`, `dependencies`, `Reveal`, `next`, `(site)/layout.tsx`, `package.json`, `Watch.tsx`, `Book.tsx`, `Portfolio.tsx`, `Hero.tsx`?**
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **Should `@payloadcms/next` be split into smaller, more focused modules?**
   _Cohesion score 0.08045977011494253 - nodes in this community are weakly interconnected._
+- **Why does `payload` connect `payload.config.ts` to `@payloadcms/next`, `dependencies`, `next`, `access.int.spec.ts`, `lib/enquiry.ts`, `package.json`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Should `payload.config.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.09427609427609428 - nodes in this community are weakly interconnected._
 - **Why does `@playwright/test` connect `@playwright/test` to `package.json`?**
   _High betweenness centrality (0.070) - this node is a cross-community bridge._
-- **Should `payload.config.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09579100145137881 - nodes in this community are weakly interconnected._
 - **Should `payload-types.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
+- **Should `check` be split into smaller, more focused modules?**
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._

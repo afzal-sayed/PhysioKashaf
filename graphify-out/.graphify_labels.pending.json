@@ -11,7 +11,7 @@
   "9": "compilerOptions",
   "10": "dependencies",
   "11": "devDependencies",
-  "12": "(site)/page.tsx",
+  "12": "Reveal",
   "13": "next",
   "14": "scripts",
   "15": "Payload Blank Template",
@@ -25,5 +25,10 @@
   "23": "AGENTS.md",
   "24": "access.int.spec.ts",
   "25": "lib/enquiry.ts",
-  "26": "package.json"
+  "26": "package.json",
+  "27": "Watch.tsx",
+  "28": "Book.tsx",
+  "29": "heroSlides.ts",
+  "30": "Portfolio.tsx",
+  "31": "Hero.tsx"
 }

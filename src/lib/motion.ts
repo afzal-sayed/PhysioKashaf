@@ -50,6 +50,8 @@ export function startScrollEffects(): () => void {
     gsap.registerPlugin(ScrollTrigger)
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        // Decorative layers can ask for a minimum screen width, so phones do less work.
+        if (window.innerWidth < Number(el.dataset.parallaxMin ?? 0)) return
         const amount = Number(el.dataset.parallax) || 40
         gsap.fromTo(
           el,

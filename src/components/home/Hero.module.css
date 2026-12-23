@@ -1,41 +1,52 @@
 .hero {
   position: relative;
+  background: var(--hero);
+  color: var(--on);
+}
+
+/* One slide of the hero. The glass panel sits over the photo. */
+.slide {
+  position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   min-height: calc(100svh - 62px);
-  background: var(--hero);
-  color: var(--on);
+  background: linear-gradient(160deg, var(--glow), var(--hero));
 }
 
-.picture,
+/* Taller than the slide so the parallax drift never shows an edge. */
+.picture {
+  position: absolute;
+  inset: -32px 0;
+  display: block;
+  z-index: -2;
+  will-change: transform;
+}
+
 .img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -2;
-}
-
-.img {
   object-fit: cover;
   object-position: 50% 0;
 }
 
-.hero::before {
+.slide::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(transparent 25%, color-mix(in srgb, var(--hero) 88%, transparent) 65%, var(--hero));
+  background: linear-gradient(transparent 25%, color-mix(in srgb, var(--hero) 80%, transparent) 62%, var(--hero));
 }
 
 .label {
   position: absolute;
   top: 12px;
   right: 16px;
+  z-index: 1;
   padding: 4px 10px;
   border-radius: 99px;
   font-size: 0.7rem;
@@ -44,39 +55,141 @@
 }
 
 .content {
-  padding-bottom: 32px;
+  padding-bottom: 88px; /* room for the slider controls */
+  width: 100%;
+}
+
+.panel {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 18px;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 28px;
   text-wrap: balance;
+  /* frosted glass, dark enough for white text on any photo */
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
-.content p {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel {
+    background: color-mix(in srgb, var(--hero) 88%, transparent);
+  }
+}
+
+.panel p {
   max-width: 34ch;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
-.content :global(.btn) {
+.panel :global(.btn) {
   align-self: stretch;
 }
 
+/* slider */
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.arrow,
+.dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--on);
+  cursor: pointer;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dots {
+  display: flex;
+}
+
+.dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  transition: transform var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+
+.dot[aria-current='true']::before {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
 @media (min-width: 800px) {
-  .hero {
+  .slide {
     min-height: 88vh;
   }
   .img {
     object-position: 50% 20%;
   }
-  .hero::before {
+  .slide::before {
     background:
       linear-gradient(transparent 70%, var(--hero)),
-      linear-gradient(90deg, var(--hero) 15%, transparent 68%);
+      linear-gradient(90deg, var(--hero) 12%, transparent 62%);
   }
   .content {
-    padding-bottom: 64px;
+    padding-bottom: 96px;
   }
-  .content :global(.btn) {
+  .panel {
+    max-width: 560px;
+    padding: 32px;
+  }
+  .panel :global(.btn) {
     align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
   }
 }

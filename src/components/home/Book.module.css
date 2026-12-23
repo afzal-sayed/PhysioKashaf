@@ -1,8 +1,62 @@
 .book {
   --form-error: #ffb4ab; /* light red: readable on the dark background */
-  background: var(--pine);
+  --field-bg: var(--white);
+  --field-shadow: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--pine), #0d4452 60%, var(--pine));
   color: var(--mist);
   padding: 70px 0;
+}
+
+/* soft colour blobs behind the glass card; they drift as the page scrolls */
+.blob {
+  position: absolute;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.blobA {
+  top: -80px;
+  right: -60px;
+  background: #2aa7a1;
+}
+
+.blobB {
+  bottom: -100px;
+  left: -80px;
+  background: #cfe6e2;
+  opacity: 0.35;
+}
+
+.glass {
+  padding: 28px 22px;
+  border-radius: 30px;
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(8, 36, 44, 0.9);
+  }
+}
+
+.glass :global(a:not(.btn)) {
+  color: inherit;
+}
+
+.glass :global(.btn) {
+  background: var(--gold);
 }
 
 .actions {
@@ -12,10 +66,9 @@
   margin-top: 24px;
 }
 
-.book :global(a:not(.btn)) {
-  color: inherit;
-}
-
-.book :global(.btn) {
-  background: var(--gold);
+@media (min-width: 800px) {
+  .glass {
+    padding: 40px;
+    max-width: 720px;
+  }
 }

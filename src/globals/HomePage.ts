@@ -11,6 +11,23 @@ export const HomePage: GlobalConfig = {
     { name: 'heroHeading', type: 'text', required: true, defaultValue: 'Move freely again.' },
     { name: 'heroSubheading', type: 'textarea', defaultValue: 'One-to-one physiotherapy in [City], built around what you want to get back to.' },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
+    {
+      name: 'slides',
+      type: 'array',
+      maxRows: 5,
+      labels: { singular: 'Hero slide', plural: 'Hero slides' },
+      admin: {
+        description:
+          'Optional. Leave empty (or add one) for a simple banner built from the heading above. Add two or more to turn the hero into a slider.',
+      },
+      fields: [
+        { name: 'heading', type: 'text', required: true, maxLength: 80 },
+        { name: 'subheading', type: 'textarea', maxLength: 200 },
+        { name: 'image', type: 'upload', relationTo: 'media' },
+        { name: 'ctaLabel', type: 'text', maxLength: 30, admin: { description: 'Button text, e.g. Book an assessment.' } },
+        { name: 'ctaHref', type: 'text', admin: { description: 'A page on this site (/about) or a section (#book), or an https link.' } },
+      ],
+    },
     { name: 'intro', type: 'richText' },
     {
       name: 'featuredServices',

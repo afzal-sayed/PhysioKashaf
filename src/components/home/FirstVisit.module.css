@@ -7,6 +7,7 @@
   list-style: none;
   counter-reset: s;
   margin-top: 30px;
+  padding: 4px;
 }
 
 .visit li {
@@ -14,8 +15,11 @@
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 16px;
-  padding: 22px 0;
-  border-top: 2px solid var(--pine);
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 24px;
+  background: var(--leaf);
+  box-shadow: var(--neu-raised-sm);
 }
 
 .visit li::before {

@@ -15,9 +15,6 @@ export const Practice: GlobalConfig = {
     { name: 'whatsapp', type: 'text', defaultValue: '[WhatsApp number]' },
     { name: 'registrationNumber', type: 'text', defaultValue: '[Registration number]' },
     { name: 'address', type: 'textarea', defaultValue: '[Clinic address]' },
-    { name: 'qualifications', type: 'textarea', defaultValue: '[Qualifications]' },
-    { name: 'about', type: 'richText' },
-    { name: 'aboutImage', type: 'upload', relationTo: 'media' },
     {
       name: 'hours',
       type: 'array',

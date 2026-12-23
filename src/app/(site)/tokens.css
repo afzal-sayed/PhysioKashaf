@@ -23,6 +23,37 @@
   --slow: 700ms;
 
   --bar-h: 76px;
+
+  /* Neumorphism: soft shapes that look pushed out of (or into) the page.
+     Used for cards and tiles on light backgrounds only; text keeps full contrast. */
+  --neu-dark: rgba(10, 46, 54, 0.16);
+  --neu-light: rgba(255, 255, 255, 0.95);
+  --neu-raised: 9px 9px 20px var(--neu-dark), -9px -9px 20px var(--neu-light);
+  --neu-raised-sm: 5px 5px 11px var(--neu-dark), -5px -5px 11px var(--neu-light);
+  --neu-inset: inset 5px 5px 11px var(--neu-dark), inset -5px -5px 11px var(--neu-light);
+
+  /* Glassmorphism: frosted panels over photos and gradients.
+     The background is dark enough for light text, and a solid colour is used where blur is unsupported. */
+  --glass-dark: rgba(8, 36, 44, 0.58);
+  --glass-light: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(14px) saturate(140%);
+  --glass-shadow: 0 12px 36px rgba(2, 18, 24, 0.35);
+}
+
+/* People who ask for less transparency, and browsers without blur, get solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-dark: rgb(8, 36, 44);
+    --glass-light: rgb(255, 255, 255);
+    --glass-blur: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --glass-border: CanvasText;
+  }
 }
 
 *,

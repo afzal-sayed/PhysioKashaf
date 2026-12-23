@@ -58,3 +58,7 @@
   color: inherit;
   text-underline-offset: 3px;
 }
+
+.wide {
+  max-width: none;
+}
