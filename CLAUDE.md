@@ -2,6 +2,7 @@
 
 Website for a physiotherapy practice in India: public site, booking, patient portal, admin panel.
 **Current phase: 1 (public site and admin content only).** No booking, patient login or health data yet.
+Tasks 1 to 9 of the plan are done. Task 10 (accessibility checks, launch checks, deployment) is in progress.
 
 ## Read first
 - `docs/spec.md`: pages, roles, security, performance, phases.
@@ -11,8 +12,20 @@ Website for a physiotherapy practice in India: public site, booking, patient por
 ## Stack
 Node 22, Next.js 16.5.1, Payload 3.96.0 on PostgreSQL, TypeScript, CSS Modules, CSS scroll-driven animations (no animation library), Vitest, Playwright.
 
-## Task 1 trap
-This folder is not empty, and `create-payload-app` expects a new directory. Scaffold into `_scaffold/`, move the files to the root, keep this `CLAUDE.md`, `.claude/`, `docs/`, `design/`, and merge `.gitignore`.
+## Where things go
+- Pages read content only through `src/lib/content.ts`.
+- Every page builds its metadata with `pageMetadata` in `src/lib/seo.ts`. Add new public pages to `src/app/sitemap.ts`.
+- Structured data never contains a placeholder. `SITE_URL` must be set before a production build.
+- Enquiry rules live in `src/lib/enquirySchema.ts`; the server decides, the browser only clears errors early.
+
+## Accessibility
+- New pages go into `routes` in `tests/e2e/a11y.spec.ts`. Small text over photos needs a dark enough backing: axe cannot judge it, so measure it.
+- Check `forced-colors` (Windows high contrast) when a control is drawn only with backgrounds or shadows.
+
+## Local traps
+- "Possible data loss detected if schema is pushed" means the database is newer than the branch. Never answer yes: go back to the newer branch.
+- Browser tests use their own database (`_e2e`), port 3100 and `.next-e2e`. On this PC run them with `--workers=3`; more can run out of memory.
+- `EPERM ... rename` errors come from another program holding the build files, not from the code. Delete `.next-e2e` and run again.
 
 ## Rules
 - Mobile first: design at 360 px, nothing breaks at 320 px, touch targets 44 px or more.

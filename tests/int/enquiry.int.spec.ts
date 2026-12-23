@@ -104,6 +104,26 @@ describe('processEnquiry', () => {
     expect(await count(`+91${phone}`)).toBe(5)
   })
 
+  it('mistakes do not use up tries: a visitor can still send after many errors', async () => {
+    const same = ip()
+    for (let i = 0; i < 8; i++) {
+      const r = await processEnquiry(payload, valid({ message: 'abc' }), { ip: same })
+      expect(r.ok).toBe(false)
+      if (!r.ok) expect(Object.keys(r.errors)).toEqual(['message'])
+    }
+    expect(await processEnquiry(payload, valid(), { ip: same })).toEqual({ ok: true })
+  })
+
+  it('a refused enquiry comes back with everything the visitor entered', async () => {
+    const same = ip()
+    for (let i = 0; i < 5; i++) await processEnquiry(payload, valid(), { ip: same })
+    const input = valid({ phone: '098765 43210' })
+    expect(await processEnquiry(payload, input, { ip: same })).toMatchObject({
+      ok: false,
+      values: { name: input.name, phone: '098765 43210', message: input.message, consent: true },
+    })
+  })
+
   it('the limit is per address: another address is not affected', async () => {
     const a = ip()
     for (let i = 0; i < 5; i++) await processEnquiry(payload, valid({ phone: '9000000001' }), { ip: a })

@@ -79,8 +79,16 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 70px;
+  /* Phones: whatever gets the keyboard focus stops above the fixed Call, WhatsApp and Book bar. */
+  scroll-padding-bottom: calc(var(--bar-h) + 20px + env(safe-area-inset-bottom));
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 800px) {
+  html {
+    scroll-padding-bottom: 0;
+  }
 }
 
 body {
@@ -246,4 +254,21 @@ textarea {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Windows high-contrast themes replace every colour. */
+@media (forced-colors: active) {
+  /* The faint decorative words would turn solid and cover the headings. */
+  .giant {
+    display: none;
+  }
+  [aria-pressed='true'] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  /* Keeps the focus ring different from the mark on a chosen button. */
+  :focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 3px;
+  }
 }

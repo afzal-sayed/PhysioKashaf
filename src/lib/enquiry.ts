@@ -5,9 +5,9 @@ import { parseEnquiry, type EnquiryInput, type EnquiryValues } from './enquirySc
 
 export type EnquiryResult =
   | { ok: true }
-  | { ok: false; errors: Record<string, string>; values?: EnquiryValues }
+  | { ok: false; errors: Record<string, string>; values: EnquiryValues }
 
-export const MAX_ATTEMPTS_PER_HOUR = 5
+const MAX_ENQUIRIES_PER_HOUR = 5
 const HOUR = 60 * 60 * 1000
 const DUPLICATE_WINDOW = 10 * 60 * 1000
 
@@ -25,28 +25,31 @@ export async function processEnquiry(
   input: EnquiryInput,
   opts: { ip: string; now?: Date },
 ): Promise<EnquiryResult> {
+  // 1. Honeypot: a filled hidden field means a bot. Look successful, store nothing.
+  if ((input.website ?? '').trim() !== '') return { ok: true }
+
+  // 2. Validate on the server. Mistakes do not count towards the limit below.
+  const parsed = parseEnquiry(input)
+  if (!parsed.ok) return parsed
+
+  // 3. Rate limit: five complete enquiries per address per hour.
   const now = opts.now ?? new Date()
   const keyHash = keyFor(opts.ip)
   const since = new Date(now.getTime() - HOUR).toISOString()
-
-  // 1. Rate limit: five tries per address per hour.
   const recent = await payload.count({
     collection: 'enquiry-attempts',
     where: { and: [{ keyHash: { equals: keyHash } }, { createdAt: { greater_than: since } }] },
   })
-  if (recent.totalDocs >= MAX_ATTEMPTS_PER_HOUR) {
-    return { ok: false, errors: { form: 'Too many attempts. Please try again in an hour, or call us.' } }
+  if (recent.totalDocs >= MAX_ENQUIRIES_PER_HOUR) {
+    return {
+      ok: false,
+      errors: { form: 'Too many enquiries have come from this connection. Please try again in an hour, or call us.' },
+      values: { name: input.name ?? '', phone: input.phone ?? '', message: input.message ?? '', consent: true },
+    }
   }
   await payload.create({ collection: 'enquiry-attempts', data: { keyHash } })
   // Housekeeping: attempts older than an hour are no longer needed.
   await payload.delete({ collection: 'enquiry-attempts', where: { createdAt: { less_than: since } } })
-
-  // 2. Honeypot: a filled hidden field means a bot. Look successful, store nothing.
-  if ((input.website ?? '').trim() !== '') return { ok: true }
-
-  // 3. Validate on the server.
-  const parsed = parseEnquiry(input)
-  if (!parsed.ok) return parsed
 
   // 4. The same phone and message within 10 minutes is a double submit: keep one record.
   const dupSince = new Date(now.getTime() - DUPLICATE_WINDOW).toISOString()

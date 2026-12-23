@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useId, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import styles from './Accordion.module.css'
 
@@ -20,6 +20,8 @@ type Props = {
  */
 export function Accordion({ items, defaultOpenId, variant = 'cards' }: Props) {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null)
+  // A page can hold several accordions whose items share database ids.
+  const uid = useId()
   // False on the server and during hydration, true afterwards. `inert` is added only once
   // React has taken over, so the page never depends on it before then.
   const ready = useSyncExternalStore(
@@ -32,8 +34,8 @@ export function Accordion({ items, defaultOpenId, variant = 'cards' }: Props) {
     <div className={`${styles.accordion} ${variant === 'rows' ? styles.rows : ''}`}>
       {items.map((item) => {
         const open = openId === item.id
-        const buttonId = `acc-btn-${item.id}`
-        const panelId = `acc-panel-${item.id}`
+        const buttonId = `${uid}-btn-${item.id}`
+        const panelId = `${uid}-panel-${item.id}`
         return (
           <div key={item.id} className={styles.item}>
             <h3 className={styles.heading}>

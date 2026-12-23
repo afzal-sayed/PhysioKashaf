@@ -16,7 +16,7 @@ export const Videos: CollectionConfig = {
       required: true,
       admin: { description: 'Shown first. The player loads only when a visitor taps it.' },
     },
-    { name: 'videoUrl', type: 'text', required: true, admin: { description: 'Link to the video (https).' } },
+    { name: 'videoUrl', type: 'text', required: true, admin: { description: 'Link to the video (https). Add captions to the video on YouTube first, so people who cannot hear it can follow.' } },
     { name: 'topic', type: 'text', index: true, admin: { description: 'Used for the filter on the videos page, e.g. Neck.' } },
     {
       name: 'description',

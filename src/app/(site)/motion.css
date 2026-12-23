@@ -30,6 +30,7 @@
 }
 
 /* Motion off (button or system setting): nothing animates, everything shows. */
+html[data-motion='off'],
 html[data-motion='off'] *,
 html[data-motion='off'] *::before,
 html[data-motion='off'] *::after {

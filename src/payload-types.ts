@@ -310,7 +310,7 @@ export interface Video {
    */
   thumbnail: number | Media;
   /**
-   * Link to the video (https).
+   * Link to the video (https). Add captions to the video on YouTube first, so people who cannot hear it can follow.
    */
   videoUrl: string;
   /**

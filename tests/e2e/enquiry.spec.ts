@@ -108,7 +108,11 @@ test('the sixth try from one address is refused with a clear message', async ({ 
     if (i < 5) await expect(page.locator('#book').getByRole('status')).toContainText(/thank you/i)
     if (i < 5) await open(page)
   }
-  await expect(page.locator('#book').getByText(/too many attempts/i)).toBeVisible()
+  await expect(page.locator('#book').getByText(/too many enquiries/i)).toBeVisible()
+  // Nothing the visitor typed is lost.
+  await expect(last.getByLabel('Your name')).toHaveValue('Test Person')
+  await expect(last.getByLabel(/how can we help/i)).toHaveValue(/E2E rate message 5/)
+  await expect(last.getByLabel(/i agree/i)).toBeChecked()
 })
 
 test('no sideways scroll at 320px with the form showing', async ({ page }) => {
