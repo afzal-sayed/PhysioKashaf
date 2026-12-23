@@ -115,3 +115,11 @@ test('the browser tab icon exists, for browsers that ask for the old and the new
     expect((await request.get(href)).status(), href).toBe(200)
   }
 })
+
+test('the legal pages say what is stored, how to have it deleted, and that the form is not a booking', async ({ page }) => {
+  await page.goto('/privacy')
+  const main = page.getByRole('main')
+  for (const text of [/how we followed it up/i, /delete it/i, /withdrawing your consent/i, /Data Protection Board of India/i, /under 18/i]) await expect(main.getByText(text).first()).toBeVisible()
+  await page.goto('/terms')
+  for (const text of [/call 112/i, /a request, not a booking/i, /not medical advice/i]) await expect(main.getByText(text).first()).toBeVisible()
+})
