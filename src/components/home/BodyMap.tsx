@@ -1,8 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 
 import { useMotion } from '@/components/motion/MotionProvider'
+import { rememberArea } from '@/lib/bodyAreas'
+import { BOOK_HREF } from '@/lib/contact'
 
 import { BodyFigure } from './BodyFigure'
 import styles from './BodyMap.module.css'
@@ -88,9 +91,9 @@ export function BodyMap() {
                   ))}
                 </ul>
               </div>
-              <a className="btn" href="#book">
+              <Link className="btn" href={BOOK_HREF} onClick={() => rememberArea(area.name)}>
                 Book for this
-              </a>
+              </Link>
               <p className={styles.warn}>
                 Sudden weakness or numbness, or severe pain after a fall, needs a doctor urgently.
               </p>

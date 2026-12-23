@@ -6,6 +6,7 @@ import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type
 import { enquiryAction } from '@/app/(site)/actions/enquiry'
 
 import { Arc } from './Arc'
+import { BODY_AREAS, takeArea, toBodyArea } from '@/lib/bodyAreas'
 import type { EnquiryResult } from '@/lib/enquiry'
 import { parseEnquiry } from '@/lib/enquirySchema'
 
@@ -20,7 +21,7 @@ async function sendSafely(previous: EnquiryResult | null, data: FormData): Promi
     return {
       ok: false,
       errors: { form: 'We could not send your enquiry. Please check your connection and try again, or call us.' },
-      values: { name: text('name'), phone: text('phone'), message: text('message'), consent: data.has('consent') },
+      values: { name: text('name'), phone: text('phone'), area: toBodyArea(text('area')), message: text('message'), consent: data.has('consent') },
     }
   }
 }
@@ -48,7 +49,14 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
   }, [state])
 
-  // The arc follows how many of the four fields are filled in.
+  // A joint chosen on the body map is already filled in.
+  const areaField = useRef<HTMLSelectElement>(null)
+  useEffect(() => {
+    const area = takeArea()
+    if (area && areaField.current) areaField.current.value = area
+  }, [])
+
+  // The arc follows how many of the four required fields are filled in.
   const [filled, setFilled] = useState(0)
   function track(event: FormEvent<HTMLFormElement>) {
     const data = new FormData(event.currentTarget)
@@ -62,7 +70,7 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
   }
   const done = sent && filled === 0 ? 4 : filled
 
-  const fieldKey = values ? `${values.name}|${values.phone}|${values.message}|${values.consent}` : sent ? 'sent' : 'new'
+  const fieldKey = values ? `${values.name}|${values.phone}|${values.area}|${values.message}|${values.consent}` : sent ? 'sent' : 'new'
 
   return (
     <form ref={formRef} action={formAction} className={styles.form} noValidate onInput={track} onReset={() => setFilled(0)}>
@@ -123,6 +131,18 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
         )}
       </div>
 
+      <div className={styles.field} key={`a-${fieldKey}`}>
+        <label htmlFor="enq-area">Where does it hurt? (optional)</label>
+        <select ref={areaField} id="enq-area" name="area" defaultValue={values?.area ?? ''}>
+          <option value="">Choose an area</option>
+          {BODY_AREAS.map((a) => (
+            <option key={a.value} value={a.value}>
+              {a.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div className={styles.field} key={`m-${fieldKey}`}>
         <label htmlFor="enq-message">How can we help?</label>
         <textarea
@@ -164,7 +184,7 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
           aria-describedby={errors.consent ? 'enq-consent-err' : undefined}
         />
         <label htmlFor="enq-consent">
-          I agree that {practiceName} may store my name, number and message to reply to this enquiry.
+          I agree that {practiceName} may store my name, number, message and the area I choose to reply to this enquiry.
         </label>
       </div>
       {errors.consent && (

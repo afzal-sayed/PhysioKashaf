@@ -1,6 +1,7 @@
 import { createHash } from 'crypto'
 import type { Payload } from 'payload'
 
+import { toBodyArea } from './bodyAreas'
 import { parseEnquiry, type EnquiryInput, type EnquiryValues } from './enquirySchema'
 
 export type EnquiryResult =
@@ -44,7 +45,7 @@ export async function processEnquiry(
     return {
       ok: false,
       errors: { form: 'Too many enquiries have come from this connection. Please try again in an hour, or call us.' },
-      values: { name: input.name ?? '', phone: input.phone ?? '', message: input.message ?? '', consent: true },
+      values: { name: input.name ?? '', phone: input.phone ?? '', area: toBodyArea(input.area), message: input.message ?? '', consent: true },
     }
   }
   await payload.create({ collection: 'enquiry-attempts', data: { keyHash } })

@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useRef } from 'react'
 
+import { BOOK_HREF } from '@/lib/contact'
+
 import { Arc } from './Arc'
 import styles from './MobileMenu.module.css'
 
@@ -27,7 +29,7 @@ export function MobileMenu({ links }: { links: [string, string][] }) {
             </li>
           ))}
         </ul>
-        <Link className="btn" href="/#book" onClick={() => menu.current?.hidePopover()}>
+        <Link className="btn" href={BOOK_HREF} onClick={() => menu.current?.hidePopover()}>
           Book an assessment
         </Link>
         <Arc className={styles.arc} ticks={37} value={0.75} />

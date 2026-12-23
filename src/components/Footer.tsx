@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { telHref, whatsappHref } from '@/lib/contact'
+import { BOOK_HREF, telHref, whatsappHref } from '@/lib/contact'
 import type { Practice } from '@/payload-types'
 
 import styles from './Footer.module.css'
@@ -11,7 +11,7 @@ export function Footer({ practice }: { practice: Practice }) {
       <div className={`wrap ${styles.grid}`}>
         <p className={styles.line}>Ready to move freely again?</p>
         <div className={styles.actions}>
-          <Link className="btn" href="/#book">
+          <Link className="btn" href={BOOK_HREF}>
             Book a visit
           </Link>
           <a href={telHref(practice.phone)}>Call</a>

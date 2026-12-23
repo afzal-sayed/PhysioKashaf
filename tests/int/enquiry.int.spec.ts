@@ -53,6 +53,15 @@ describe('processEnquiry', () => {
     expect(await count(`+91${phone}`)).toBe(1)
   })
 
+  it('stores the sore area when one is chosen, and nothing when it is left empty or made up', async () => {
+    for (const [sent, stored] of [['lower-back', 'lower-back'], ['', null], ['<script>', null]]) {
+      const phone = `9${Math.floor(100000000 + Math.random() * 899999999)}`
+      expect(await processEnquiry(payload, valid({ phone, area: sent! }), { ip: ip() })).toEqual({ ok: true })
+      const { docs } = await payload.find({ collection: 'enquiries', where: { phone: { equals: `+91${phone}` } } })
+      expect(docs[0].area ?? null).toBe(stored)
+    }
+  })
+
   it('returns a field error and stores nothing when consent is missing', async () => {
     const phone = `9${Math.floor(100000000 + Math.random() * 899999999)}`
     const r = await processEnquiry(payload, valid({ phone, consent: '' }), { ip: ip() })
@@ -117,10 +126,10 @@ describe('processEnquiry', () => {
   it('a refused enquiry comes back with everything the visitor entered', async () => {
     const same = ip()
     for (let i = 0; i < 5; i++) await processEnquiry(payload, valid(), { ip: same })
-    const input = valid({ phone: '098765 43210' })
+    const input = valid({ phone: '098765 43210', area: 'knee' })
     expect(await processEnquiry(payload, input, { ip: same })).toMatchObject({
       ok: false,
-      values: { name: input.name, phone: '098765 43210', message: input.message, consent: true },
+      values: { name: input.name, phone: '098765 43210', message: input.message, area: 'knee', consent: true },
     })
   })
 

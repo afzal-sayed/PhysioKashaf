@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Media } from '@/components/Media'
 import { CountUp } from '@/components/motion/CountUp'
 import { Reveal } from '@/components/motion/Reveal'
+import { BOOK_HREF } from '@/lib/contact'
 import type { Portfolio as PortfolioDoc, Practice } from '@/payload-types'
 
 import styles from './Portfolio.module.css'
@@ -113,7 +114,7 @@ export function Portfolio({
 
           <p className={styles.actions}>
             {full ? (
-              <Link className="btn" href="/#book">
+              <Link className="btn" href={BOOK_HREF}>
                 Book an assessment
               </Link>
             ) : (

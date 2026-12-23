@@ -5,7 +5,7 @@ import type { Practice } from '@/payload-types'
 
 import styles from './Book.module.css'
 
-/** Phase 1 has no online booking. Task 8 adds the enquiry form here. */
+/** The same form as on the contact page, for visitors who read to the end. Phase 1 has no online calendar. */
 export function Book({ practice }: { practice: Practice }) {
   return (
     <section id="book" className={`dark sheet ${styles.book}`}>

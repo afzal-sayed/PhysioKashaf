@@ -10,7 +10,7 @@ describe('getHeroSlides', () => {
     const slides = getHeroSlides(base)
     expect(slides).toHaveLength(1)
     expect(slides[0].heading).toBe('Move freely again.')
-    expect(slides[0].cta.href).toBe('#book')
+    expect(slides[0].cta.href).toBe('/contact#book')
   })
 
   it('puts the saved city in the hero text, on the banner and on slides', () => {
@@ -54,7 +54,7 @@ describe('getHeroSlides', () => {
         { id: 'c', heading: 'C', ctaLabel: 'Go', ctaHref: '/services/back-pain' },
       ],
     })
-    expect(slides[0].cta.href).toBe('#book')
+    expect(slides[0].cta.href).toBe('/contact#book')
     expect(slides[1].cta.href).toBe('https://example.com/x')
     expect(slides[2].cta.href).toBe('/services/back-pain')
   })
