@@ -1,9 +1,9 @@
 import { getPayload } from 'payload'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('next/cache', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }))
+vi.mock('next/cache.js', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }))
 
-import { revalidateTag } from 'next/cache'
+import { revalidateTag } from 'next/cache.js'
 import config from '@/payload.config'
 
 const uid = Date.now().toString(36)
@@ -22,7 +22,7 @@ describe('publishing refreshes cached pages', () => {
 
   it('updating the practice global revalidates the practice tag', async () => {
     const payload = await getPayload({ config: await config })
-    await payload.updateGlobal({ slug: 'practice', data: { name: `[Practice name] ${uid}` } })
+    await payload.updateGlobal({ slug: 'practice', data: { name: `PhysioKashaf ${uid}` } })
     expect(revalidateTag).toHaveBeenCalledWith('practice', 'max')
   })
 })

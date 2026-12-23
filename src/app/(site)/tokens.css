@@ -9,6 +9,8 @@
   --on: #f1f5f4;
   --pine: #0a2e36;
   --mist: #f1f5f4;
+  --night: #04171c;
+  --aqua: #8fe0d8;
   --ink: #0e2429;
   --gold: #cfe6e2;
   --leaf: #d9e8e6;
@@ -23,6 +25,44 @@
   --slow: 700ms;
 
   --bar-h: 76px;
+
+  /* Neumorphism: soft shapes that look pushed out of (or into) the page.
+     Used for cards and tiles on light backgrounds only; text keeps full contrast. */
+  --neu-dark: rgba(10, 46, 54, 0.22);
+  --neu-light: rgba(255, 255, 255, 0.95);
+  --neu-raised: 9px 9px 20px var(--neu-dark), -9px -9px 20px var(--neu-light);
+  --neu-raised-sm: 5px 5px 11px var(--neu-dark), -5px -5px 11px var(--neu-light);
+  --neu-inset: inset 5px 5px 11px var(--neu-dark), inset -5px -5px 11px var(--neu-light);
+
+  /* Buttons are raised: light from the top left, a soft dark shadow below and a light one above.
+     They sink in (inset) only while held down. Dark sections override these with a plain drop shadow. */
+  --btn-bg: linear-gradient(150deg, #eaf5f2, #c2dbd6);
+  --btn-shadow: 6px 7px 14px rgba(10, 46, 54, 0.3), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  --btn-shadow-hover: 9px 12px 22px rgba(10, 46, 54, 0.34), -6px -6px 14px rgba(255, 255, 255, 1);
+  --btn-shadow-pressed: inset 4px 4px 9px rgba(10, 46, 54, 0.32), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+
+  /* Glassmorphism: frosted panels over photos and gradients.
+     The background is dark enough for light text, and a solid colour is used where blur is unsupported. */
+  --glass-dark: rgba(8, 36, 44, 0.58);
+  --glass-light: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(14px) saturate(140%);
+  --glass-shadow: 0 12px 36px rgba(2, 18, 24, 0.35);
+}
+
+/* People who ask for less transparency, and browsers without blur, get solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-dark: rgb(8, 36, 44);
+    --glass-light: rgb(255, 255, 255);
+    --glass-blur: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --glass-border: CanvasText;
+  }
 }
 
 *,
@@ -48,8 +88,6 @@ body {
   background: var(--mist);
   color: var(--ink);
   overflow-x: hidden;
-  /* room for the fixed Call / WhatsApp / Book bar on phones */
-  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
 }
 
 h1,
@@ -84,7 +122,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--glow);
+  outline: 3px solid var(--focus, var(--glow));
   outline-offset: 3px;
 }
 
@@ -96,12 +134,16 @@ textarea {
 }
 
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--gold);
+  background: var(--btn-bg);
+  box-shadow: var(--btn-shadow);
   color: var(--ink);
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 99px;
   padding: 12px 26px;
   font-weight: 600;
@@ -109,12 +151,6 @@ textarea {
   min-height: 48px;
   min-width: 48px;
   cursor: pointer;
-}
-
-@media (min-width: 800px) {
-  body {
-    padding-bottom: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -129,7 +165,85 @@ textarea {
   }
 }
 
+/* Dark sections: light text, plain drop shadows and a focus ring that shows up. */
+.dark {
+  --focus: var(--aqua);
+  --btn-bg: linear-gradient(150deg, #f1f8f6, #cfe6e2);
+  --btn-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --btn-shadow-hover: 0 14px 26px rgba(0, 0, 0, 0.5), 0 3px 6px rgba(0, 0, 0, 0.3);
+  --btn-shadow-pressed: inset 0 4px 10px rgba(0, 0, 0, 0.4);
+  color: var(--on);
+}
+
+/* Home page: each section slides over the one before it like a sheet, changing the colour as you go. */
+.sheet {
+  position: relative;
+  margin-top: -36px;
+  padding: 84px 0 110px;
+  border-radius: 36px 36px 0 0;
+  background: var(--mist);
+}
+
+/* A row of choices. Phones swipe it sideways, edge to edge; wider screens wrap it. */
+.strip {
+  display: flex;
+  gap: 10px;
+  margin-inline: -20px;
+  padding: 6px 20px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 36px), transparent);
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip > * {
+  flex: none;
+}
+
+@media (min-width: 860px) {
+  .strip {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 4px 0;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+
+/* Giant fading section word, purely decorative. */
+.giant {
+  display: block;
+  font-weight: 300;
+  font-size: clamp(4.4rem, 17vw, 15rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, var(--giant, rgba(31, 95, 107, 0.34)), transparent 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  pointer-events: none;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.42em;
+}
+
 .block {
   padding: 48px 0;
   min-height: 30vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

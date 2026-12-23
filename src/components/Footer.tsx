@@ -1,15 +1,28 @@
+import Link from 'next/link'
+
+import { telHref, whatsappHref } from '@/lib/contact'
 import type { Practice } from '@/payload-types'
 
 import styles from './Footer.module.css'
 
 export function Footer({ practice }: { practice: Practice }) {
   return (
-    <footer className={styles.footer} id="contact">
-      <div className="wrap">
-        <p className={styles.name}>{practice.name}</p>
-        {practice.address && <p className={styles.line}>{practice.address}</p>}
-        <p className={styles.line}>Phone: {practice.phone}</p>
-        {practice.registrationNumber && <p className={styles.line}>Registration: {practice.registrationNumber}</p>}
+    <footer className={`dark ${styles.footer}`} id="contact">
+      <div className={`wrap ${styles.grid}`}>
+        <p className={styles.line}>Ready to move freely again?</p>
+        <div className={styles.actions}>
+          <Link className="btn" href="/#book">
+            Book a visit
+          </Link>
+          <a href={telHref(practice.phone)}>Call</a>
+          <a href={whatsappHref(practice.whatsapp)}>WhatsApp</a>
+        </div>
+        <address className={styles.address}>
+          <strong>{practice.name}</strong>
+          {practice.address && <span>{practice.address}</span>}
+          <span>Phone: {practice.phone}</span>
+          {practice.registrationNumber && <span>Registration: {practice.registrationNumber}</span>}
+        </address>
         {practice.hours && practice.hours.length > 0 && (
           <ul className={styles.hours}>
             {practice.hours.map((h) => (
@@ -19,8 +32,19 @@ export function Footer({ practice }: { practice: Practice }) {
             ))}
           </ul>
         )}
+        <nav aria-label="Footer" className={styles.links}>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/media">Videos</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </nav>
         <p className={styles.small}>Information on this site is general and is not medical advice.</p>
       </div>
+      <span className={`giant ${styles.giant}`} aria-hidden="true">
+        {practice.name.toLowerCase()}
+      </span>
     </footer>
   )
 }

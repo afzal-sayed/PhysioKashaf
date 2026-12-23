@@ -2,14 +2,18 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--hero);
+  /* frosted glass; the high opacity keeps white text readable over light sections */
+  background: rgba(8, 36, 44, 0.84);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
   color: var(--on);
   padding-top: env(safe-area-inset-top);
 }
 
 .row {
   display: flex;
-  gap: 18px;
+  gap: 10px;
   align-items: center;
   min-height: 62px;
 }
@@ -17,9 +21,6 @@
 .brand {
   margin-right: auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-size: 1.1rem;
   font-weight: 600;
   color: inherit;
@@ -27,6 +28,20 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  gap: 10px;
+}
+
+.brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the arc is the brand mark; its needle shows how far down the page you are */
+.mark {
+  width: 34px;
+  flex: none;
+  --arc-stroke: 5;
 }
 
 .nav {

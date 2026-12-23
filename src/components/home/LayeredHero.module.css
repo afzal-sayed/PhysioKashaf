@@ -1,0 +1,158 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: calc(100svh - 62px);
+  padding-bottom: 36px; /* the next sheet overlaps this much */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(70% 55% at 62% 38%, #2f8390 0%, rgba(31, 95, 107, 0.6) 42%, transparent 78%),
+    linear-gradient(180deg, #0c3a45, var(--night));
+}
+
+.word {
+  position: absolute;
+  z-index: 1;
+  top: 4.5%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 300;
+  font-size: 33vw;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.word span {
+  display: block;
+  padding: 0.04em 0.07em 0.16em 0;
+  margin-bottom: -0.16em;
+  color: transparent;
+  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.12) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.arc {
+  position: absolute;
+  z-index: 1;
+  color: #fff;
+  width: 96vw;
+  left: 8vw;
+  top: 16%;
+  --arc-stroke: 1.1;
+  opacity: 0.75;
+}
+
+.arc :global(.arc-needle) {
+  display: none;
+}
+
+.person {
+  position: absolute;
+  z-index: 2;
+  top: 5%;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 550 / 1024;
+  margin-left: -48%;
+}
+
+.person img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+/* the text rests on a shadow that rises over the lower half of the picture */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 34% 0 0;
+  z-index: 3;
+  background: linear-gradient(transparent, rgba(4, 23, 28, 0.86) 48%, var(--night) 82%);
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  right: 16px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+.label:empty {
+  display: none;
+}
+
+.copy {
+  margin-block: auto 0; /* .wrap centres; keep the text at the bottom */
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 104px;
+}
+
+.copy h1 {
+  font-size: clamp(2.5rem, 11.5vw, 5rem);
+}
+
+.copy p {
+  max-width: 34ch;
+  font-size: 1.1rem;
+}
+
+@media (min-width: 800px) {
+  .word {
+    top: 5%;
+    font-size: 18.4vw;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .word span {
+    display: inline-block;
+    margin: 0;
+    padding: 0 0.04em 0.18em 0;
+    margin-right: -0.09em;
+  }
+  .arc {
+    width: min(74vw, 118vh);
+    left: auto;
+    right: -7vw;
+    top: 14%;
+  }
+  .person {
+    left: auto;
+    right: 9vw;
+    top: 2%;
+    margin: 0;
+    height: 108%;
+  }
+  .stage::after {
+    inset: 0;
+    background:
+      linear-gradient(transparent 72%, var(--night) 98%),
+      linear-gradient(75deg, rgba(4, 23, 28, 0.82) 8%, transparent 46%);
+  }
+  .copy {
+    padding-bottom: 56px;
+  }
+  .copy h1 {
+    max-width: 10ch;
+    font-size: clamp(3rem, 5.6vw, 5.4rem);
+  }
+}

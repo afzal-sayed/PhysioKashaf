@@ -1,0 +1,97 @@
+.list {
+  list-style: none;
+  display: grid;
+  gap: 28px;
+}
+
+.list li {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  border-radius: 28px;
+  background: var(--mist);
+  box-shadow: var(--neu-raised);
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  background: radial-gradient(90% 90% at 70% 20%, #2f8390, var(--pine));
+  color: #fff;
+}
+
+.cover figure {
+  height: 100%;
+  border-radius: 0;
+}
+
+.cover img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+
+.list li:hover .cover img {
+  transform: scale(1.06);
+}
+
+.arc {
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  top: 24%;
+}
+
+.text {
+  padding: 24px;
+}
+
+.meta {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.list h2 {
+  margin: 8px 0 10px;
+}
+
+.list h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* the whole card is the link */
+.list h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+
+.list h2 a:focus-visible {
+  outline: none;
+}
+
+.list h2 a:focus-visible::after {
+  outline: 3px solid var(--glow);
+  outline-offset: -6px;
+}
+
+@media (min-width: 860px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .text {
+    padding: 32px;
+  }
+  /* the newest article leads */
+  .list li:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+  .list li:first-child h2 {
+    font-size: 3rem;
+  }
+}

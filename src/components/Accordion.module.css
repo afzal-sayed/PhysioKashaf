@@ -1,9 +1,23 @@
 .accordion {
-  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  display: grid;
+  gap: 18px;
+  padding: 6px 2px 12px; /* room for the soft shadows */
 }
 
+/* each question is a soft raised card; the open one is lifted higher (neumorphism) */
 .item {
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--mist);
+  border-left: 5px solid transparent;
+  box-shadow: var(--neu-raised-sm);
+  transition: box-shadow var(--mid) var(--ease);
+}
+
+.item:has(.button[aria-expanded='true']) {
+  /* the open question is lifted higher, with an accent edge, not pressed in */
+  box-shadow: var(--neu-raised);
+  border-left-color: var(--glow);
 }
 
 .heading {
@@ -27,6 +41,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--ink);
+  border-radius: 18px;
 }
 
 .title {
@@ -102,6 +117,60 @@
 
 .inner > * + * {
   margin-top: 0.9em;
+}
+
+/* large rows for dark sections */
+.rows {
+  gap: 0;
+  counter-reset: row;
+}
+
+.rows .item {
+  counter-increment: row;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--glass-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.rows .item:has(.button[aria-expanded='true']) {
+  box-shadow: none;
+}
+
+.rows .button {
+  color: inherit;
+  min-height: 76px;
+  padding: 16px 0;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.rows .button::before {
+  content: '0' counter(row);
+  align-self: flex-start;
+  min-width: 3ch;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--aqua);
+}
+
+.rows .title {
+  margin-right: auto;
+  transition: transform var(--mid) var(--ease);
+}
+
+.rows .inner {
+  padding: 4px 0 34px;
+}
+
+@media (hover: hover) {
+  .rows .button:hover .title {
+    transform: translateX(18px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

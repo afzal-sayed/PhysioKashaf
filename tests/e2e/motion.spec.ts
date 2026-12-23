@@ -70,24 +70,10 @@ test('the motion button is a 44px touch target', async ({ page }) => {
   expect(box!.width).toBeGreaterThanOrEqual(44)
 })
 
-test('scroll effects load after idle when motion is on and revert when it is switched off', async ({ page }) => {
+test('scroll effects are CSS only and stop with the Motion button', async ({ page }) => {
   await page.goto('/')
-  const html = page.locator('html')
-  // GSAP is a separate chunk loaded after the page is idle.
-  await expect(html).toHaveAttribute('data-scroll-fx', 'ready', { timeout: 10000 })
+  const name = () => page.locator('[data-parallax]').first().evaluate((el) => getComputedStyle(el).animationName)
+  expect(await name()).not.toBe('none')
   await page.getByRole('button', { name: /motion/i }).click()
-  await expect(html).not.toHaveAttribute('data-scroll-fx', 'ready')
-  const transform = await page.locator('[data-parallax]').first().evaluate((el) => (el as HTMLElement).style.transform)
-  expect(transform).toBe('')
-})
-
-test.describe('reduced motion', () => {
-  test.use({ reducedMotion: 'reduce' })
-
-  test('scroll effects never load', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-    await page.waitForTimeout(1500)
-    await expect(page.locator('html')).not.toHaveAttribute('data-scroll-fx', 'ready')
-  })
+  await expect.poll(name).toBe('none')
 })

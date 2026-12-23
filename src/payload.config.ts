@@ -12,8 +12,10 @@ import { Posts } from './collections/Posts'
 import { Videos } from './collections/Videos'
 import { Faqs } from './collections/Faqs'
 import { Enquiries } from './collections/Enquiries'
+import { EnquiryAttempts } from './collections/EnquiryAttempts'
 import { Practice } from './globals/Practice'
 import { HomePage } from './globals/HomePage'
+import { Portfolio } from './globals/Portfolio'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -25,8 +27,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Services, Posts, Videos, Faqs, Enquiries],
-  globals: [Practice, HomePage],
+  collections: [Users, Media, Services, Posts, Videos, Faqs, Enquiries, EnquiryAttempts],
+  globals: [Practice, HomePage, Portfolio],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -74,6 +74,7 @@ export interface Config {
     videos: Video;
     faqs: Faq;
     enquiries: Enquiry;
+    'enquiry-attempts': EnquiryAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     videos: VideosSelect<false> | VideosSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'enquiry-attempts': EnquiryAttemptsSelect<false> | EnquiryAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -100,10 +102,12 @@ export interface Config {
   globals: {
     practice: Practice;
     'home-page': HomePage;
+    portfolio: Portfolio;
   };
   globalsSelect: {
     practice: PracticeSelect<false> | PracticeSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
   };
   locale: null;
   widgets: {
@@ -166,6 +170,10 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  /**
+   * Shows the label "Illustrative image". Untick only for real photos with consent.
+   */
+  illustrative?: boolean | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -206,6 +214,10 @@ export interface Service {
    * Optional. Without an image the service shows as text only.
    */
   image?: (number | null) | Media;
+  /**
+   * Optional. A general safety note is shown when left empty.
+   */
+  whenToSeeDoctor?: string | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -237,6 +249,18 @@ export interface Post {
   } | null;
   coverImage?: (number | null) | Media;
   publishedAt?: string | null;
+  /**
+   * Shown on every article. Health articles need a named author.
+   */
+  author: string;
+  /**
+   * When the content was last checked.
+   */
+  reviewedAt?: string | null;
+  /**
+   * One source per line.
+   */
+  sources?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -256,6 +280,10 @@ export interface Video {
    * Link to the video (https).
    */
   videoUrl: string;
+  /**
+   * Used for the filter on the videos page, e.g. Neck.
+   */
+  topic?: string | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -298,6 +326,16 @@ export interface Enquiry {
   phone: string;
   message: string;
   consent: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-attempts".
+ */
+export interface EnquiryAttempt {
+  id: number;
+  keyHash: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -352,6 +390,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'enquiry-attempts';
+        value: number | EnquiryAttempt;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -424,6 +466,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  illustrative?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -446,6 +489,7 @@ export interface ServicesSelect<T extends boolean = true> {
   summary?: T;
   body?: T;
   image?: T;
+  whenToSeeDoctor?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -462,6 +506,9 @@ export interface PostsSelect<T extends boolean = true> {
   body?: T;
   coverImage?: T;
   publishedAt?: T;
+  author?: T;
+  reviewedAt?: T;
+  sources?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -474,6 +521,7 @@ export interface VideosSelect<T extends boolean = true> {
   title?: T;
   thumbnail?: T;
   videoUrl?: T;
+  topic?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -500,6 +548,15 @@ export interface EnquiriesSelect<T extends boolean = true> {
   phone?: T;
   message?: T;
   consent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-attempts_select".
+ */
+export interface EnquiryAttemptsSelect<T extends boolean = true> {
+  keyHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -574,6 +631,33 @@ export interface HomePage {
   heroHeading: string;
   heroSubheading?: string | null;
   heroImage?: (number | null) | Media;
+  /**
+   * Optional. The person only, on a transparent background (PNG or WebP). Lets the giant word sit behind them.
+   */
+  heroCutout?: (number | null) | Media;
+  /**
+   * Optional. The giant word behind the person. Left empty, the practice name is used.
+   */
+  heroWord?: string | null;
+  /**
+   * Optional. Leave empty (or add one) for a simple banner built from the heading above. Add two or more to turn the hero into a slider.
+   */
+  slides?:
+    | {
+        heading: string;
+        subheading?: string | null;
+        image?: (number | null) | Media;
+        /**
+         * Button text, e.g. Book an assessment.
+         */
+        ctaLabel?: string | null;
+        /**
+         * A page on this site (/about) or a section (#book), or an https link.
+         */
+        ctaHref?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   intro?: {
     root: {
       type: string;
@@ -590,6 +674,69 @@ export interface HomePage {
     [k: string]: unknown;
   } | null;
   featuredServices?: (number | Service)[] | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio".
+ */
+export interface Portfolio {
+  id: number;
+  doctorName: string;
+  title: string;
+  /**
+   * A real photo with consent. Optional.
+   */
+  photo?: (number | null) | Media;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  stats?:
+    | {
+        /**
+         * For example 12+
+         */
+        value: string;
+        /**
+         * For example years of practice
+         */
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  qualifications?:
+    | {
+        degree: string;
+        institution?: string | null;
+        year?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  specialties?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  memberships?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -623,8 +770,60 @@ export interface HomePageSelect<T extends boolean = true> {
   heroHeading?: T;
   heroSubheading?: T;
   heroImage?: T;
+  heroCutout?: T;
+  heroWord?: T;
+  slides?:
+    | T
+    | {
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        ctaLabel?: T;
+        ctaHref?: T;
+        id?: T;
+      };
   intro?: T;
   featuredServices?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio_select".
+ */
+export interface PortfolioSelect<T extends boolean = true> {
+  doctorName?: T;
+  title?: T;
+  photo?: T;
+  intro?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  qualifications?:
+    | T
+    | {
+        degree?: T;
+        institution?: T;
+        year?: T;
+        id?: T;
+      };
+  specialties?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  memberships?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

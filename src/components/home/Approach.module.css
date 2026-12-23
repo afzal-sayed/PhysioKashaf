@@ -1,0 +1,42 @@
+.two {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.two p {
+  margin-bottom: 20px;
+}
+
+.layer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.first {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64%;
+  height: 78%;
+}
+
+.second {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 66%;
+  height: 48%;
+  border-radius: 20px;
+  box-shadow: 0 0 0 8px var(--mist);
+}
+
+@media (min-width: 860px) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}

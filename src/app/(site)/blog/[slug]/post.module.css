@@ -1,0 +1,29 @@
+.article {
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(10, 46, 54, 0.25);
+  font-size: 0.95rem;
+}
+
+.article :global(p) + :global(p) {
+  margin-top: 1em;
+}
+
+.article .note {
+  margin-top: 36px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border-left: 5px solid var(--glow);
+  background: var(--mist);
+  box-shadow: var(--neu-raised-sm);
+  font-size: 1rem;
+  line-height: 1.6;
+}

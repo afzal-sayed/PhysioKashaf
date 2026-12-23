@@ -14,7 +14,8 @@ export function MotionToggle() {
       onClick={toggle}
       title={locked ? 'Motion is off because your device asks for reduced motion' : undefined}
     >
-      Motion: {enabled ? 'on' : 'off'}
+      <span className={styles.icon} aria-hidden="true" />
+      <span className={styles.text}>Motion: {enabled ? 'on' : 'off'}</span>
     </button>
   )
 }

@@ -1,0 +1,61 @@
+'use client'
+
+import Image from 'next/image'
+import { useState } from 'react'
+
+import { toEmbedUrl } from '@/lib/video'
+
+import styles from './VideoRail.module.css'
+
+export type RailVideo = {
+  id: string
+  title: string
+  videoUrl: string
+  thumb: { url: string; width: number; height: number; alt: string }
+}
+
+/** Shows a thumbnail per video. The player is created only after a tap. */
+export function VideoRail({ videos }: { videos: RailVideo[] }) {
+  const [playing, setPlaying] = useState<string | null>(null)
+
+  return (
+    <div className={styles.rail}>
+      {videos.map((v) => {
+        const embed = playing === v.id ? toEmbedUrl(v.videoUrl) : null
+        return (
+          <div key={v.id} className={styles.card} data-tilt={embed ? undefined : ''}>
+            {embed ? (
+              <iframe
+                className={styles.player}
+                src={embed}
+                title={v.title}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            ) : (
+              <button type="button" className={styles.play} data-cursor="Play" onClick={() => setPlaying(v.id)}>
+                <Image
+                  src={v.thumb.url}
+                  alt=""
+                  width={v.thumb.width}
+                  height={v.thumb.height}
+                  sizes="(min-width: 800px) 330px, 78vw"
+                  className={styles.thumb}
+                  loading="lazy"
+                />
+                <span className={styles.icon} aria-hidden="true">
+                  ▶
+                </span>
+                <span className={styles.title}>
+                  <span className="sr-only">Play video: </span>
+                  {v.title}
+                </span>
+              </button>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}

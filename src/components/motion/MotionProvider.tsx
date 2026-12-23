@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
-import { prefersReducedMotion, readEnabled, saveEnabled, startScrollEffects } from '@/lib/motion'
+import { prefersReducedMotion, readEnabled, saveEnabled } from '@/lib/motion'
 
 type MotionState = { enabled: boolean; locked: boolean; toggle: () => void }
 
@@ -28,7 +28,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.motion = enabled ? 'on' : 'off'
-    return enabled ? startScrollEffects() : undefined
   }, [enabled])
 
   const toggle = useCallback(() => {

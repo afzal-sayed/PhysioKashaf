@@ -1,0 +1,172 @@
+'use client'
+
+import Link from 'next/link'
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+
+import { enquiryAction } from '@/app/(site)/actions/enquiry'
+
+import { Arc } from './Arc'
+import type { EnquiryResult } from '@/lib/enquiry'
+
+import styles from './EnquiryForm.module.css'
+
+/** A lost connection must not take the page down: keep the text and say what to do. */
+async function sendSafely(previous: EnquiryResult | null, data: FormData): Promise<EnquiryResult> {
+  try {
+    return await enquiryAction(previous, data)
+  } catch {
+    const text = (key: string) => String(data.get(key) ?? '')
+    return {
+      ok: false,
+      errors: { form: 'We could not send your enquiry. Please check your connection and try again, or call us.' },
+      values: { name: text('name'), phone: text('phone'), message: text('message') },
+    }
+  }
+}
+
+export function EnquiryForm({ practiceName }: { practiceName: string }) {
+  // The plain server action is what works without JavaScript; the safe wrapper takes over after that.
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
+  const [state, formAction, pending] = useActionState(ready ? sendSafely : enquiryAction, null)
+  const formRef = useRef<HTMLFormElement>(null)
+  const errors = state && !state.ok ? state.errors : {}
+  const values = state && !state.ok ? state.values : undefined
+  const sent = state?.ok === true
+
+  // Move focus to the first field with a problem so it is announced.
+  useEffect(() => {
+    if (!state || state.ok) return
+    const first = ['name', 'phone', 'message', 'consent'].find((k) => state.errors[k])
+    if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+  }, [state])
+
+  // The arc follows how many of the four fields are filled in.
+  const [filled, setFilled] = useState(0)
+  function track() {
+    const data = new FormData(formRef.current!)
+    setFilled(['name', 'phone', 'message', 'consent'].filter((k) => String(data.get(k) ?? '').trim()).length)
+  }
+  const done = sent && filled === 0 ? 4 : filled
+
+  const fieldKey = values ? `${values.name}|${values.phone}|${values.message}` : sent ? 'sent' : 'new'
+
+  return (
+    <form ref={formRef} action={formAction} className={styles.form} noValidate onInput={track} onReset={() => setFilled(0)}>
+      <div className={styles.gauge} data-progress={done} data-busy={pending || undefined} aria-hidden="true">
+        <Arc ticks={13} value={done / 4} />
+        <span>{sent && filled === 0 ? '✓' : `${done}/4`}</span>
+      </div>
+      <p role="status" className={styles.status}>
+        {sent && 'Thank you. We have your enquiry and will contact you soon.'}
+      </p>
+      {errors.form && (
+        <p role="alert" className={styles.formError}>
+          {errors.form}
+        </p>
+      )}
+
+      <div className={styles.field} key={`n-${fieldKey}`}>
+        <label htmlFor="enq-name">Your name</label>
+        <input
+          id="enq-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          maxLength={120}
+          defaultValue={values?.name ?? ''}
+          aria-invalid={errors.name ? true : undefined}
+          aria-describedby={errors.name ? 'enq-name-err' : undefined}
+        />
+        {errors.name && (
+          <p id="enq-name-err" className={styles.error}>
+            {errors.name}
+          </p>
+        )}
+      </div>
+
+      <div className={styles.field} key={`p-${fieldKey}`}>
+        <label htmlFor="enq-phone">Mobile number</label>
+        <input
+          id="enq-phone"
+          name="phone"
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          required
+          maxLength={20}
+          defaultValue={values?.phone ?? ''}
+          aria-invalid={errors.phone ? true : undefined}
+          aria-describedby={errors.phone ? 'enq-phone-hint enq-phone-err' : 'enq-phone-hint'}
+        />
+        <p id="enq-phone-hint" className={styles.hint}>
+          10 digits, for example 98765 43210
+        </p>
+        {errors.phone && (
+          <p id="enq-phone-err" className={styles.error}>
+            {errors.phone}
+          </p>
+        )}
+      </div>
+
+      <div className={styles.field} key={`m-${fieldKey}`}>
+        <label htmlFor="enq-message">How can we help?</label>
+        <textarea
+          id="enq-message"
+          name="message"
+          rows={4}
+          required
+          maxLength={2000}
+          defaultValue={values?.message ?? ''}
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? 'enq-message-hint enq-message-err' : 'enq-message-hint'}
+        />
+        <p id="enq-message-hint" className={styles.hint}>
+          Please do not include medical details. We will ask about those at your visit.
+        </p>
+        {errors.message && (
+          <p id="enq-message-err" className={styles.error}>
+            {errors.message}
+          </p>
+        )}
+      </div>
+
+      {/* Honeypot: people never see it; bots fill it. */}
+      <div className={styles.trap} aria-hidden="true">
+        <label>
+          Leave this empty
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      <div className={styles.consent}>
+        <input
+          id="enq-consent"
+          name="consent"
+          type="checkbox"
+          aria-invalid={errors.consent ? true : undefined}
+          aria-describedby={errors.consent ? 'enq-consent-err' : undefined}
+        />
+        <label htmlFor="enq-consent">
+          I agree that {practiceName} may store my name, number and message to reply to this enquiry.
+        </label>
+      </div>
+      {errors.consent && (
+        <p id="enq-consent-err" className={styles.error}>
+          {errors.consent}
+        </p>
+      )}
+      <p className={styles.hint}>
+        Read our <Link href="/privacy">privacy page</Link>.
+      </p>
+
+      <button type="submit" className="btn" disabled={pending}>
+        {pending ? 'Sending…' : 'Send enquiry'}
+      </button>
+    </form>
+  )
+}

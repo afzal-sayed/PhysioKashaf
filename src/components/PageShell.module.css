@@ -1,0 +1,138 @@
+.top {
+  --giant: rgba(255, 255, 255, 0.3);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 10px 0 88px;
+  background:
+    radial-gradient(60% 90% at 82% 30%, rgba(47, 131, 144, 0.85), transparent 72%),
+    linear-gradient(180deg, #0c3a45, var(--night));
+}
+
+.word {
+  z-index: -1;
+  margin-left: 14px;
+  padding-top: 8px;
+}
+
+/* the big arc on the right doubles as this page's reading progress */
+.arc {
+  position: absolute;
+  z-index: -1;
+  right: -90px;
+  bottom: 24px;
+  width: 300px;
+  opacity: 0.26;
+  --arc-stroke: 1.6;
+}
+
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font-size: 0.9rem;
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.title {
+  font-size: clamp(2.5rem, 11vw, 5.4rem);
+  max-width: 14ch;
+  margin: 6px 0 16px;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: 1.15rem;
+  max-width: 46ch;
+}
+
+.visual {
+  margin-top: 28px;
+}
+
+/* tall photos are cropped so the heading and the start of the text stay on screen */
+.visual figure {
+  aspect-ratio: 4 / 3 !important;
+}
+
+.visual img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheet {
+  min-height: 34vh;
+  padding: 56px 0 72px;
+}
+
+.body {
+  max-width: 68ch;
+}
+
+.wide {
+  max-width: none;
+}
+
+.body > * + * {
+  margin-top: 1em;
+}
+
+.body h2 {
+  font-size: clamp(1.7rem, 5.6vw, 2.5rem);
+}
+
+.body:not(.wide) h2 {
+  margin: 1.5em 0 0.4em;
+}
+
+.body:not(.wide) ul,
+.body:not(.wide) ol {
+  padding-left: 1.3em;
+}
+
+@media (min-width: 860px) {
+  .top {
+    padding: 22px 0 112px;
+  }
+  .arc {
+    right: 5vw;
+    bottom: 60px;
+    width: min(34vw, 460px);
+    opacity: 0.8;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: end;
+  }
+  .visual {
+    margin: 40px 0 0;
+  }
+  .sheet {
+    padding: 88px 0 104px;
+  }
+}

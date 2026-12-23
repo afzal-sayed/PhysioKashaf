@@ -1,6 +1,7 @@
 .button {
-  background: none;
-  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--glass-border);
   color: inherit;
   border-radius: 99px;
   padding: 0 14px;
@@ -14,4 +15,35 @@
 .button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Phones show only a pause or play sign; the words stay for screen readers. */
+.icon {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    padding: 0;
+  }
+  .icon {
+    display: block;
+    width: 12px;
+    height: 14px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .button[aria-pressed='true'] .icon {
+    clip-path: polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }

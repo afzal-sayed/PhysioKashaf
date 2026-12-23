@@ -1,0 +1,114 @@
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--field-bg, var(--mist));
+  box-shadow: var(--field-shadow, var(--neu-inset));
+  color: var(--ink);
+  font-size: 16px; /* 16px stops iPhone zooming in when a field is focused */
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--form-error, #b3261e);
+}
+
+.hint a {
+  color: inherit;
+}
+
+.hint {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.error {
+  color: var(--form-error, #b3261e);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.formError {
+  background: #fde7e5;
+  color: #7a1b15;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.status:not(:empty) {
+  background: var(--leaf);
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.consent input {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.trap {
+  display: none;
+}
+
+/* progress arc in the corner of the form */
+.gauge {
+  position: relative;
+  justify-self: end;
+  width: 128px;
+  margin: -8px 0 -6px;
+  text-align: center;
+  --arc-on: var(--gauge, var(--glow));
+}
+
+.gauge span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge[data-busy] :global(.arc-needle) {
+  animation: sweep 900ms var(--ease) infinite alternate;
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
