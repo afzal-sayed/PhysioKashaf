@@ -56,7 +56,7 @@ The first account created is the owner, and there is always at least one.
 | Images | Sharp and the Next.js image optimiser | AVIF and WebP in the right size, JPEG for link previews |
 | Tests | Vitest, Playwright (Chromium and WebKit), axe-core | Rules, real browsers and accessibility |
 | Automation | GitHub Actions, CodeQL, Dependabot | Every pull request is checked |
-| Packaging | Docker (standalone Next.js server) | Runs on any container host |
+| Hosting | Vercel, or Docker (standalone Next.js server) | Photos can live in any S3-compatible storage |
 
 Exact versions are in `package.json`.
 
@@ -94,6 +94,7 @@ Open <http://localhost:3000>, and <http://localhost:3000/admin> to create the fi
 | `DATABASE_URL` | PostgreSQL connection string |
 | `PAYLOAD_SECRET` | Long random string that protects sign-ins |
 | `SITE_URL` | Public address, for example `https://example.com`. Set it before building: canonical links, the sitemap and link previews use it |
+| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Optional. Cloud storage for photos; without them photos go to the local `media` folder |
 | `TEST_DATABASE_URL` | Separate database for the integration tests |
 | `E2E_DATABASE_URL` | Optional. Database for the browser tests; by default the development name plus `_e2e`, created on first use |
 
@@ -137,7 +138,8 @@ docker build --secret id=env,src=.env -t physio-site .
 ```
 
 - Create the tables with Payload migrations (`npm run payload migrate:create`, then `migrate`). Only development databases update themselves.
-- Keep `/app/media` on permanent storage: uploaded photos are saved there.
+- Keep `/app/media` on permanent storage, or set the `S3_` variables to save photos in a cloud bucket. On Vercel the bucket is required, and photos must be under 4 MB.
+- On Vercel, `vercel.json` runs the site in Mumbai, and `SITE_URL` is needed only once the site has its own domain.
 - Behind a proxy or CDN, make sure it sets `x-forwarded-for` itself, because the enquiry limit relies on it.
 
 ## Contributing
