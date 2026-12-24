@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -39,8 +40,28 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+      // Vercel runs many small copies of the server; together they must not use up the database's connections.
+      max: process.env.VERCEL ? 3 : undefined,
     },
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    // Photos go to the local media folder unless a storage bucket is set. Hosts such as Vercel do not keep local files.
+    s3Storage({
+      enabled: Boolean(process.env.S3_BUCKET),
+      // Same database columns with and without a bucket, so one code base fits every database.
+      alwaysInsertFields: true,
+      collections: { media: true },
+      bucket: process.env.S3_BUCKET || '',
+      config: {
+        endpoint: process.env.S3_ENDPOINT,
+        region: process.env.S3_REGION,
+        credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID || '', secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '' },
+        // Supabase and other S3-compatible services: bucket in the path, and no newer checksum headers.
+        forcePathStyle: true,
+        requestChecksumCalculation: 'WHEN_REQUIRED',
+        responseChecksumValidation: 'WHEN_REQUIRED',
+      },
+    }),
+  ],
 })
