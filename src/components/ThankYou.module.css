@@ -1,0 +1,57 @@
+.popup {
+  width: min(400px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  border: 1px solid transparent; /* shows as an outline in high contrast */
+  border-radius: 28px;
+  background: var(--mist);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(2, 18, 24, 0.45);
+}
+
+.popup[open] {
+  animation: rise var(--mid) var(--ease);
+}
+
+.popup::backdrop {
+  background: rgba(4, 23, 28, 0.6);
+}
+
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 24px 28px;
+  text-align: center;
+}
+
+.panel h2 {
+  margin: 0;
+}
+
+.panel button {
+  margin-top: 8px;
+  min-width: 140px;
+}
+
+.arc {
+  width: 160px;
+  --arc-on: var(--glow);
+}
+
+.popup[open] :global(.arc-needle) {
+  animation: swing 1100ms var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-90deg);
+  }
+}

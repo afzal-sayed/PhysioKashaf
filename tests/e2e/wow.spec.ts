@@ -60,6 +60,29 @@ test.describe('drag to move', () => {
     await expect(page.locator('#move [data-reading]')).not.toHaveText(before!)
   })
 
+  test('a finger dragging the handle moves the arm and never scrolls the page', async ({ browser, browserName }) => {
+    test.skip(browserName === 'webkit', 'Real touch input needs Chromium')
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true })
+    const page = await ctx.newPage()
+    await page.goto('/')
+    await settle(page)
+    const handle = page.locator('#move [data-handle]')
+    await handle.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await page.waitForTimeout(900)
+    const b = (await handle.boundingBox())!
+    const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]
+    const before = await page.evaluate(() => scrollY)
+    const cdp = await ctx.newCDPSession(page)
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', touchPoints: { x: number; y: number }[]) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+    await touch('touchStart', [{ x, y }])
+    for (let i = 1; i <= 12; i++) await touch('touchMove', [{ x: x + i, y: y - i * 9 }])
+    await touch('touchEnd', [])
+    await expect.poll(async () => parseInt((await page.locator('#move [data-reading]').textContent())!)).toBeGreaterThan(100)
+    expect(await page.evaluate(() => scrollY)).toBe(before)
+    await ctx.close()
+  })
+
   test('nothing invisible covers a button: every control on the main pages can really be clicked', async ({ page }) => {
     test.setTimeout(150_000)
     for (const [path, width] of ['/', '/about', '/blog', '/contact', '/media', '/services/sports-injuries'].flatMap((p) => [[p, 390], [p, 1280]] as [string, number][])) {

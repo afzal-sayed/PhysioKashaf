@@ -47,6 +47,27 @@ test('after sending from the bottom of the form on a phone, the thank-you messag
   }
 })
 
+test('a thank-you popup opens after sending, works from the keyboard and leaves the message on the page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await open(page, '/contact')
+  const form = await fill(page)
+  const popup = page.getByRole('dialog', { name: /thank you/i })
+  await expect(popup).toHaveCount(0)
+  for (const close of ['Escape', 'Enter']) {
+    if (close === 'Enter') await fill(page)
+    await form.getByRole('button', { name: /send enquiry/i }).click()
+    await expect(popup).toBeVisible()
+    await expect(popup).toBeInViewport({ ratio: 1 })
+    const done = popup.getByRole('button', { name: /done/i })
+    await expect(done).toBeFocused()
+    expect((await done.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    await page.keyboard.press(close)
+    await expect(popup).toHaveCount(0)
+    await expect(page.locator('#book').getByRole('status')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('#book').getByRole('status')).toBeFocused()
+  }
+})
+
 test('a bad phone number and missing consent show field errors in words and keep what was typed', async ({ page }) => {
   await open(page)
   const form = await fill(page, { phone: '12345', name: 'Keep Me', consent: false })
@@ -144,6 +165,23 @@ test('a dropped connection keeps the page and the typed text, and says what to d
   await expect(form.getByRole('alert')).toContainText(/could not send/i)
   await expect(form.getByLabel('Your name')).toHaveValue('Keep Me')
   await expect(page.locator('h1')).toBeVisible()
+})
+
+test('an error about the whole form is in view on a phone, every time it happens', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await open(page, '/contact')
+  const form = await fill(page)
+  await page.route('**/*', (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()))
+  for (let i = 0; i < 2; i++) {
+    const answered = page.waitForEvent('requestfailed', (r) => r.method() === 'POST')
+    await form.getByRole('button', { name: /send enquiry/i }).click()
+    await answered
+    const alert = form.getByRole('alert')
+    await expect(alert).toContainText(/could not send/i)
+    await expect(alert).toBeInViewport({ ratio: 1 })
+    // Not tucked under the fixed header.
+    await expect.poll(async () => (await alert.boundingBox())!.y).toBeGreaterThan(80)
+  }
 })
 
 test('a short message says how much to write, and the error goes once that field is right', async ({ page }) => {
