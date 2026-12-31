@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { outline } from './outline'
 import styles from './RangeOfMotion.module.css'
@@ -78,6 +78,16 @@ export function RangeOfMotion() {
   const [index, setIndex] = useState(1)
   const [angle, setAngle] = useState(joints[1].start)
   const scene = useRef<SVGGElement>(null)
+  const handle = useRef<SVGGElement>(null)
+
+  // Browsers ignore touch-action on a shape inside an SVG, so a finger on the handle would scroll the
+  // page. React's own touch listeners cannot stop that; this one can.
+  useEffect(() => {
+    const el = handle.current
+    const hold = (e: TouchEvent) => e.preventDefault()
+    el?.addEventListener('touchstart', hold, { passive: false })
+    return () => el?.removeEventListener('touchstart', hold)
+  }, [])
   const joint = joints[index]
   const [zoom, viewX, viewY] = joint.view ?? [1, joint.x, joint.y]
   const u = 1 / zoom // keeps marks and handle the same size on screen when zoomed
@@ -152,6 +162,7 @@ export function RangeOfMotion() {
           <circle cx={joint.x} cy={joint.y} r={9 * u} strokeWidth={4 * u} className={styles.pivot} />
           <line x1={joint.x} y1={joint.y} x2={hx} y2={hy} strokeWidth={2 * u} strokeDasharray={`${4 * u} ${5 * u}`} className={styles.needle} />
           <g
+            ref={handle}
             data-handle
             className={styles.handle}
             transform={`translate(${hx} ${hy}) scale(${u})`}
