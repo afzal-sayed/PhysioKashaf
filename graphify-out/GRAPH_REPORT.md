@@ -1,7 +1,7 @@
 # Graph Report - Physio-website  (2026-12-31)
 
 ## Corpus Check
-- 183 files · ~64,103 words
+- 183 files · ~64,217 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .scss 1, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 182,460 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `882c35e0`
+- Built from commit: `8db44180`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -65,15 +65,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `next` - 38 edges
-2. `payload` - 34 edges
-3. `getPractice` - 34 edges
+2. `getPractice` - 34 edges
+3. `payload` - 34 edges
 4. `PageShell()` - 24 edges
 5. `pageMetadata()` - 24 edges
 6. `HomePage()` - 21 edges
 7. `@playwright/test` - 18 edges
 8. `compilerOptions` - 17 edges
-9. `react` - 16 edges
-10. `Reveal()` - 16 edges
+9. `Reveal()` - 16 edges
+10. `react` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Task 2: content model and access` --references--> `Practice`  [INFERRED]

@@ -51,6 +51,12 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
   }, [state])
 
+  // The button is at the bottom and the thank-you message at the top, off screen on a phone.
+  const statusRef = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (state?.ok) statusRef.current?.scrollIntoView({ block: 'center' })
+  }, [state])
+
   // A joint chosen on the body map is already filled in.
   const areaField = useRef<HTMLSelectElement>(null)
   useEffect(() => {
@@ -80,7 +86,7 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
         <Arc ticks={13} value={done / 4} />
         <span>{sent && filled === 0 ? '✓' : `${done}/4`}</span>
       </div>
-      <p role="status" className={styles.status}>
+      <p ref={statusRef} role="status" className={styles.status}>
         {sent && 'Thank you. We have your enquiry and will contact you soon.'}
       </p>
       {errors.form && (
