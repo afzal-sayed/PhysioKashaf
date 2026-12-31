@@ -33,6 +33,20 @@ test('a valid enquiry shows a thank-you message and clears the form', async ({ p
   await expect(page.locator('#book').getByRole('status')).toContainText(/thank you/i)
 })
 
+test('after sending from the bottom of the form on a phone, the thank-you message is in view', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  for (const path of ['/contact', '/']) {
+    await open(page, path)
+    const form = await fill(page)
+    await form.getByRole('button', { name: /send enquiry/i }).click()
+    const status = page.locator('#book').getByRole('status')
+    await expect(status).toContainText(/thank you/i)
+    await expect(status).toBeInViewport({ ratio: 1 })
+    // Not tucked under the fixed header.
+    await expect.poll(async () => (await status.boundingBox())!.y).toBeGreaterThan(80)
+  }
+})
+
 test('a bad phone number and missing consent show field errors in words and keep what was typed', async ({ page }) => {
   await open(page)
   const form = await fill(page, { phone: '12345', name: 'Keep Me', consent: false })

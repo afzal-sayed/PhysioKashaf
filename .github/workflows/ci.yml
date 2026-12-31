@@ -70,11 +70,15 @@ jobs:
       - name: Create a separate database for the integration tests
         run: PGPASSWORD=ci_only_password psql -h localhost -U postgres -c 'CREATE DATABASE physio_test'
       - run: npm run test:int
-      # Pages are built from the database, so use the one the integration tests filled with tables.
+      - name: Check that every database change has a migration
+        run: npm run check:migrations
+      - name: Create an empty database for the build
+        run: PGPASSWORD=ci_only_password psql -h localhost -U postgres -c 'CREATE DATABASE physio_migrated'
+      # The same build the hosted site runs: migrations first, then the pages.
       - name: Build
         env:
-          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
-        run: npm run build
+          DATABASE_URL: postgresql://postgres:ci_only_password@localhost:5432/physio_migrated
+        run: npm run build:deploy
 
   browser:
     needs: check

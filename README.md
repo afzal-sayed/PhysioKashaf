@@ -78,7 +78,7 @@ Exact versions are in `package.json`.
 
 ## Run it locally
 
-You need Node 22 or newer and PostgreSQL 17. Database notes are in [docs/local-dev.md](docs/local-dev.md).
+You need Node 22 (the version the live site uses) and PostgreSQL 17. Database notes are in [docs/local-dev.md](docs/local-dev.md).
 
 ```powershell
 Copy-Item .env.example .env   # then fill in the values; never commit .env
@@ -92,6 +92,7 @@ Open <http://localhost:3000>, and <http://localhost:3000/admin> to create the fi
 | Variable | Meaning |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
+| `MIGRATE_DATABASE_URL` | Optional, hosted sites only. Used for migrations instead of `DATABASE_URL`, for hosts whose usual address is pooled (on Neon, the direct address) |
 | `PAYLOAD_SECRET` | Long random string that protects sign-ins |
 | `SITE_URL` | Public address, for example `https://example.com`. Set it before building: canonical links, the sitemap and link previews use it |
 | `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Optional. Cloud storage for photos; without them photos go to the local `media` folder |
@@ -105,12 +106,26 @@ Open <http://localhost:3000>, and <http://localhost:3000/admin> to create the fi
 | `npm run dev` | Development server |
 | `npm run build`, `npm run start` | Production build and server |
 | `npm run seed` | Adds invented sample content; safe to repeat |
+| `npm run payload migrate:create <name>` | Writes the migration for a database change |
+| `npm run check:migrations` | Fails if a database change has no migration |
+| `npm run build:deploy` | Runs the migrations, then builds; for hosted databases |
 | `npm run lint`, `npx tsc --noEmit` | Code style and type checks |
 | `npm run test:int` | Integration tests |
 | `npm run test:e2e` | Browser tests, on their own port and database |
 | `npm run generate:types` | Updates `src/payload-types.ts` after changing a collection |
 
 Before the first browser test, run `npx playwright install chromium webkit`.
+
+## Database changes
+
+A database gets its tables in one of two ways. Never mix them on one database.
+
+- **Development and test databases** update themselves whenever Payload runs outside production.
+- **Hosted databases** change only through the migrations in `src/migrations`.
+
+After changing a collection or global, run `npm run payload migrate:create <name>` and commit the new files with the change. CI fails without them. A migration should only add: the running site still uses the old columns while the new version builds.
+
+Any command pointed at a hosted database, such as seeding or a script, needs `NODE_ENV=production`; without it Payload changes the tables by itself.
 
 ## Project layout
 
@@ -125,21 +140,24 @@ src/
   lib/              content, enquiries, SEO and helpers
   seed/             sample content
 tests/              browser (e2e/) and integration (int/) tests
-scripts/            sample content and the glass spine picture
+scripts/            sample content, migration checks and the glass spine picture
 docs/               specification and local setup
 ```
 
 ## Deployment
 
-The `Dockerfile` builds a standalone server. Pages are built from the database, so the build needs the environment file:
+The `Dockerfile` builds a standalone server. Pages are built from the database, so first create or update its tables, then build with the same environment file:
 
 ```powershell
+npm run payload migrate   # DATABASE_URL in .env: the hosted database, never a development one
 docker build --secret id=env,src=.env -t physio-site .
 ```
 
-- Create the tables with Payload migrations (`npm run payload migrate:create`, then `migrate`). Only development databases update themselves.
+- Run the migration step again before building each new version.
+- Afterwards, put the development address back in `.env`. Otherwise `npm run dev` changes the hosted tables by itself.
 - Keep `/app/media` on permanent storage, or set the `S3_` variables to save photos in a cloud bucket. On Vercel the bucket is required, and photos must be under 4 MB.
 - On Vercel, `vercel.json` runs the site in Mumbai, and `SITE_URL` is needed only once the site has its own domain.
+- Vercel builds with `npm run build:deploy`, so every deployment runs the migrations first. Give preview deployments their own database, or a branch that is not merged yet would change the live one.
 - Behind a proxy or CDN, make sure it sets `x-forwarded-for` itself, because the enquiry limit relies on it.
 
 ## Contributing
