@@ -38,6 +38,8 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // Hosted databases change only through these. Development and test databases update themselves.
+    migrationDir: path.resolve(dirname, 'migrations'),
     pool: {
       connectionString: process.env.DATABASE_URL || '',
       // Vercel runs many small copies of the server; together they must not use up the database's connections.

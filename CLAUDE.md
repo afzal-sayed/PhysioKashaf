@@ -16,6 +16,8 @@ Node 22, Next.js 16.5.1, Payload 3.96.0 on PostgreSQL, TypeScript, CSS Modules, 
 - Pages read content only through `src/lib/content.ts`.
 - Every page builds its metadata with `pageMetadata` in `src/lib/seo.ts`. Add new public pages to `src/app/sitemap.ts`.
 - Structured data never contains a placeholder. `SITE_URL` must be set before a production build.
+- A change to a collection or global needs a committed migration (`npm run payload migrate:create <name>`). Development databases update themselves and hosted ones use only migrations: never mix the two on one database.
+- Seeding or scripts against a hosted database need `NODE_ENV=production`.
 - Enquiry rules live in `src/lib/enquirySchema.ts`; the server decides, the browser only clears errors early.
 
 ## Accessibility
