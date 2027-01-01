@@ -157,7 +157,7 @@ docker build --secret id=env,src=.env -t physio-site .
 - Afterwards, put the development address back in `.env`. Otherwise `npm run dev` changes the hosted tables by itself.
 - Keep `/app/media` on permanent storage, or set the `S3_` variables to save photos in a cloud bucket. On Vercel the bucket is required, and photos must be under 4 MB.
 - On Vercel, `vercel.json` runs the site in Mumbai, and `SITE_URL` is needed only once the site has its own domain.
-- Vercel builds with `npm run build:deploy`, so every deployment runs the migrations first. Give preview deployments their own database, or a branch that is not merged yet would change the live one.
+- Vercel builds with `npm run build:deploy`, so every deployment runs the migrations first. Only `main` is deployed (`git` in `vercel.json`). Before turning on preview deployments, give them their own database, or a branch that is not merged yet would change the live one.
 - Behind a proxy or CDN, make sure it sets `x-forwarded-for` itself, because the enquiry limit relies on it.
 
 ## Contributing
