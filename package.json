@@ -49,6 +49,12 @@
     "vite-tsconfig-paths": "6.0.5",
     "vitest": "4.1.12"
   },
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  },
   "engines": {
     "node": "22.x"
   }

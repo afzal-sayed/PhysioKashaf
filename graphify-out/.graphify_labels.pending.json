@@ -24,17 +24,19 @@
   "33": "Services.tsx",
   "34": "2026-12-14-phase-1-public-site.md",
   "35": "placeholder.ts",
-  "36": "Statement.tsx",
+  "36": "(site)/page.tsx",
   "37": "Site map and pages",
   "38": "a11y.spec.ts",
   "39": "Rules",
   "40": "@payloadcms/db-postgres",
-  "41": "Task 6: home page",
+  "41": "BodyMap.tsx",
   "42": "enquiry.spec.ts",
   "43": "booking.spec.ts",
   "44": "seo.spec.ts",
   "45": "render-spine.mjs",
   "46": "accordion.spec.ts",
   "47": "inner.spec.ts",
-  "48": "wow.spec.ts"
+  "48": "wow.spec.ts",
+  "49": "overrides",
+  "50": "pages.spec.ts"
 }

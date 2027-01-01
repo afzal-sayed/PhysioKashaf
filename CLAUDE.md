@@ -18,6 +18,7 @@ Node 22, Next.js 16.5.1, Payload 3.96.0 on PostgreSQL, TypeScript, CSS Modules, 
 - Structured data never contains a placeholder. `SITE_URL` must be set before a production build.
 - A change to a collection or global needs a committed migration (`npm run payload migrate:create <name>`). Development databases update themselves and hosted ones use only migrations: never mix the two on one database.
 - Seeding or scripts against a hosted database need `NODE_ENV=production`.
+- Security headers are in `next.config.ts`. Anything loaded from another site (script, image, font, request) must be allowed in the content policy there.
 - Enquiry rules live in `src/lib/enquirySchema.ts`; the server decides, the browser only clears errors early.
 
 ## Accessibility
