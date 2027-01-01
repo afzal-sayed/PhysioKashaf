@@ -25,6 +25,8 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
+    // The usual picture comes from gravatar.com, which would be sent a code made from each staff email.
+    avatar: 'default',
     importMap: {
       baseDir: path.resolve(dirname),
     },
