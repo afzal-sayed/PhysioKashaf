@@ -26,8 +26,31 @@ export function telHref(phone?: string | null) {
   return d.length >= 8 ? `tel:${d}` : '#contact'
 }
 
-/** WhatsApp needs the full international number. */
-export function whatsappHref(number?: string | null) {
+/** WhatsApp needs the full international number. The message is typed in for the visitor, who can change it before sending. */
+export function whatsappHref(number?: string | null, message?: string) {
   const full = international(number)
-  return full ? `https://wa.me/${full}` : '#contact'
+  if (!full) return '#contact'
+  return `https://wa.me/${full}${message ? `?text=${encodeURIComponent(message)}` : ''}`
+}
+
+/** The first WhatsApp message. On a service page it names the service. */
+export const greeting = (practiceName: string, service?: string) =>
+  service
+    ? `Hello ${practiceName}, I have a question about: ${service}.`
+    : `Hello ${practiceName}, I would like to book an assessment.`
+
+const TOLL_FREE = /^18[06]0\d{6,7}$/
+
+/** Why a number typed in the admin would not work, or null. Placeholders in [brackets] are allowed. */
+export function phoneProblem(value: string, { whatsapp = false } = {}): string | null {
+  const text = value.trim()
+  if (/^\[.*\]$/.test(text)) return null
+  const wrong = 'This number would not work. Use 10 digits, or + and the country code.'
+  if (!/^\+?[\d\s().-]+$/.test(text)) return wrong
+
+  const d = digits(text)
+  if (text.startsWith('+') && !d.startsWith('91')) return d.length >= 8 && d.length <= 15 ? null : wrong
+  if (TOLL_FREE.test(d)) return whatsapp ? 'A toll-free number does not work on WhatsApp.' : null
+  const national = text.startsWith('+') || (d.length === 12 && d.startsWith('91')) ? d.slice(2) : d.replace(/^0/, '')
+  return /^[1-9]\d{9}$/.test(national) ? null : wrong
 }

@@ -34,6 +34,14 @@
   margin-top: 22px;
 }
 
+.ask {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  color: inherit;
+}
+
 .more {
   margin-top: 72px;
 }

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { BOOK_HREF, telHref, whatsappHref } from '@/lib/contact'
+import { BOOK_HREF, greeting, telHref, whatsappHref } from '@/lib/contact'
 import type { Practice } from '@/payload-types'
 
 import styles from './Footer.module.css'
@@ -15,7 +15,7 @@ export function Footer({ practice }: { practice: Practice }) {
             Book a visit
           </Link>
           <a href={telHref(practice.phone)}>Call</a>
-          <a href={whatsappHref(practice.whatsapp)}>WhatsApp</a>
+          <a href={whatsappHref(practice.whatsapp, greeting(practice.name))}>WhatsApp</a>
         </div>
         <address className={styles.address}>
           <strong>{practice.name}</strong>

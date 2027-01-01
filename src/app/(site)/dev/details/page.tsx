@@ -1,0 +1,37 @@
+import { notFound } from 'next/navigation'
+
+import { Fees } from '@/components/Fees'
+import { Notice } from '@/components/Notice'
+
+// Test fixture for the closure notice and the fees. Not available in production.
+// A real page has one notice at most; ?late shows the second case that is visible.
+export default async function DetailsFixture({ searchParams }: { searchParams: Promise<{ late?: string }> }) {
+  if (process.env.NODE_ENV === 'production') notFound()
+
+  const late = (await searchParams).late !== undefined
+  const past = '2020-01-01T12:00:00.000Z'
+  const future = '2999-01-01T12:00:00.000Z'
+  return (
+    <>
+      {late ? (
+        <Notice notice={{ text: 'Started after the page was built', from: past }} atBuild={false} />
+      ) : (
+        <Notice notice={{ text: 'Current notice: closed for a long holiday weekend, and open again on Monday morning', from: past, until: future }} atBuild />
+      )}
+      <Notice notice={{ text: 'Ended, but built while it was showing', until: past }} atBuild />
+      <Notice notice={{ text: 'Not started', from: future }} atBuild={false} />
+      <div className="wrap" style={{ paddingBlock: 24 }}>
+        <h1>Details fixture</h1>
+        <Fees
+          fees={[
+            { name: 'First visit', price: 1200, details: '45 minutes, with a full assessment and a plan to take home' },
+            { name: 'Follow-up', price: 800 },
+            { name: 'Short call', price: 0 },
+          ]}
+          note="Cash and UPI are accepted."
+        />
+        <Fees fees={[]} note="This note must not show." />
+      </div>
+    </>
+  )
+}

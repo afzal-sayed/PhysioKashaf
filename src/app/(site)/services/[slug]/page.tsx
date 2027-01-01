@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { Media } from '@/components/Media'
 import { PageShell } from '@/components/PageShell'
-import { BOOK_HREF } from '@/lib/contact'
+import { BOOK_HREF, greeting, whatsappHref } from '@/lib/contact'
 import { getPractice, getService, getServices } from '@/lib/content'
 import { pageTitle } from '@/lib/format'
 import { previewUrl } from '@/lib/preview'
@@ -33,8 +33,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params
-  const service = await getService(slug)
+  const [service, practice] = await Promise.all([getService(slug), getPractice()])
   if (!service) notFound()
+
+  const whatsapp = whatsappHref(practice.whatsapp, greeting(practice.name, service.title))
 
   const others = (await getServices()).filter((s) => s.id !== service.id)
 
@@ -61,6 +63,12 @@ export default async function ServicePage({ params }: Props) {
           <Link className="btn" href={BOOK_HREF}>
             Book an assessment
           </Link>
+          {/* Left out while there is no WhatsApp number. */}
+          {whatsapp.startsWith('https:') && (
+            <a className={styles.ask} href={whatsapp}>
+              Ask about this on WhatsApp
+            </a>
+          )}
         </aside>
       </div>
       {others.length > 0 && (

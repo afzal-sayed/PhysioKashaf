@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { Fees } from '@/components/Fees'
 import { Media } from '@/components/Media'
 import { PageShell } from '@/components/PageShell'
 import { BOOK_HREF } from '@/lib/contact'
@@ -19,7 +20,7 @@ export async function generateMetadata() {
 }
 
 export default async function ServicesPage() {
-  const services = await getServices()
+  const [services, practice] = await Promise.all([getServices(), getPractice()])
   return (
     <PageShell title="Services" word="treatments" crumbs={[{ label: 'Services' }]} lead="Find what is bothering you, and see how I can help." wide>
       {services.length === 0 ? (
@@ -40,6 +41,7 @@ export default async function ServicesPage() {
           ))}
         </ul>
       )}
+      <Fees fees={practice.fees} note={practice.feesNote} />
       <p className={styles.book}>
         <Link className="btn" href={BOOK_HREF}>
           Book an assessment

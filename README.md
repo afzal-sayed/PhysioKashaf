@@ -34,6 +34,8 @@ The booking form sends a request, which the practice confirms by phone or WhatsA
 
 Everything is edited at `/admin`: services, articles, videos, questions, photos, the home page, the portfolio, contact details, and how each page looks in Google and when shared.
 
+Under **Practice**, the owner can also show a notice across the top of every page between two dates, such as a holiday closure, and list fees for the Services page. Phone numbers that cannot work are refused.
+
 **Enquiries** arrive as New and can be marked Called, Booked or Closed, with a private note. The list shows the newest first and can be filtered by status.
 
 | | Owner | Receptionist | Content editor |

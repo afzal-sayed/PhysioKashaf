@@ -1,6 +1,6 @@
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { Reveal } from '@/components/motion/Reveal'
-import { telHref, whatsappHref } from '@/lib/contact'
+import { greeting, telHref, whatsappHref } from '@/lib/contact'
 import type { Practice } from '@/payload-types'
 
 import styles from './Book.module.css'
@@ -20,7 +20,7 @@ export function Book({ practice }: { practice: Practice }) {
           <a className="btn" href={telHref(practice.phone)}>
             Call
           </a>
-          <a className="btn" href={whatsappHref(practice.whatsapp)}>
+          <a className="btn" href={whatsappHref(practice.whatsapp, greeting(practice.name))}>
             WhatsApp
           </a>
         </div>
