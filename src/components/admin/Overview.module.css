@@ -11,6 +11,21 @@
   border-radius: 8px;
 }
 
+.todo {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 4px 16px;
+  border: 1px solid var(--theme-warning-500);
+  border-radius: 8px;
+  background: var(--theme-warning-50);
+}
+
+.todo a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .overview h2 {
   margin: 0 0 16px;
   font-size: 22px;

@@ -7,7 +7,7 @@ import { Arc } from './Arc'
 import styles from './ThankYou.module.css'
 
 /** Opens for every new answer. The same message stays in the form after it closes. */
-export function ThankYou({ answer, onClose }: { answer: object; onClose: () => void }) {
+export function ThankYou({ answer, text, onClose }: { answer: object; text: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal()
@@ -27,7 +27,7 @@ export function ThankYou({ answer, onClose }: { answer: object; onClose: () => v
       <div className={styles.panel}>
         <Arc className={styles.arc} value={1} />
         <h2 id="thanks-title">Thank you</h2>
-        <p id="thanks-text">We have your enquiry and will contact you soon to arrange a time.</p>
+        <p id="thanks-text">{text}</p>
         <button type="button" className="btn" onClick={close}>
           Done
         </button>

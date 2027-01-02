@@ -5,14 +5,14 @@ import { contentCollection, contentTeamOnly } from './content'
 
 const contentTeam: FieldAccess = ({ req }) => is(req.user, 'owner', 'editor')
 
-/** What patients say, typed in by staff. Publishing needs the patient's consent; how it was given stays private. */
+/** What patients say, typed in by staff or sent from the website. Publishing needs the patient's consent; how it was given stays private. */
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
   admin: {
     hidden: contentTeamOnly,
     useAsTitle: 'name',
-    defaultColumns: ['name', 'service', '_status'],
-    description: 'Real words from real patients only. Check your professional council’s rules on publishing patient reviews first.',
+    defaultColumns: ['name', 'service', 'source', '_status', 'createdAt'],
+    description: 'Reviews sent from the website wait here as drafts. Read each one and check that it is from a real patient, then publish it or delete it. Check your professional council’s rules on publishing patient reviews first.',
   },
   defaultSort: 'order',
   ...contentCollection('reviews'),
@@ -30,6 +30,18 @@ export const Reviews: CollectionConfig = {
       admin: { description: 'The patient agreed to these words, this name and the service shown here being published on the website. If they change their mind, unpublish the review.' },
     },
     { name: 'consentNote', label: 'How and when they agreed', type: 'text', maxLength: 200, access: { read: contentTeam }, admin: { description: 'Private, for example “Signed form, 4 January 2027”.' } },
+    {
+      name: 'source',
+      label: 'Came from',
+      type: 'select',
+      defaultValue: 'staff',
+      options: [
+        { value: 'staff', label: 'Typed in by staff' },
+        { value: 'website', label: 'Sent from the website' },
+      ],
+      access: { read: contentTeam, update: () => false },
+      admin: { readOnly: true, position: 'sidebar' },
+    },
     { name: 'order', type: 'number', required: true, defaultValue: 100 },
   ],
 }

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test'
  * A production build may load the shared styles after a component's own, unlike the development server
  * these tests run on. Loading the shared ones again at the end recreates that: nothing may change.
  */
-const routes = ['/', '/about', '/services', '/services/back-and-neck-pain', '/blog', '/blog/placeholder-first-post', '/media', '/placeholder-page', '/contact', '/privacy', '/dev/details']
+const routes = ['/', '/about', '/services', '/services/back-and-neck-pain', '/blog', '/blog/placeholder-first-post', '/media', '/placeholder-page', '/reviews', '/social', '/contact', '/privacy', '/dev/details']
 
 for (const width of [360, 1280]) {
   test(`components keep their own look whatever order styles load in, at ${width}px`, async ({ page }) => {

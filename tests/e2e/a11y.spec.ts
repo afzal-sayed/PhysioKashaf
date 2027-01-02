@@ -15,6 +15,8 @@ const routes = [
   '/blog/category/exercises-at-home',
   '/media',
   '/placeholder-page',
+  '/reviews',
+  '/social',
   '/contact',
   '/privacy',
   '/terms',

@@ -74,6 +74,7 @@ export interface Config {
     posts: Post;
     categories: Category;
     videos: Video;
+    'social-posts': SocialPost;
     reviews: Review;
     faqs: Faq;
     enquiries: Enquiry;
@@ -93,6 +94,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
+    'social-posts': SocialPostsSelect<false> | SocialPostsSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
@@ -460,7 +462,35 @@ export interface Category {
   createdAt: string;
 }
 /**
- * Real words from real patients only. Check your professional council’s rules on publishing patient reviews first.
+ * Posts from your Instagram or YouTube. The latest six appear on the home page and all of them on the Social page. Links to your profiles are under Practice.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-posts".
+ */
+export interface SocialPost {
+  id: number;
+  /**
+   * On Instagram or YouTube choose Share, then Copy link. The post must be public.
+   */
+  url: string;
+  /**
+   * What the post is about. Shown on the card.
+   */
+  title: string;
+  /**
+   * Optional. Without one the site’s own pattern is shown. The post itself loads when a visitor presses it.
+   */
+  image?: (number | null) | Media;
+  /**
+   * The newest post comes first.
+   */
+  postedAt: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Reviews sent from the website wait here as drafts. Read each one and check that it is from a real patient, then publish it or delete it. Check your professional council’s rules on publishing patient reviews first.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews".
@@ -487,6 +517,7 @@ export interface Review {
    * Private, for example “Signed form, 4 January 2027”.
    */
   consentNote?: string | null;
+  source?: ('staff' | 'website') | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -618,6 +649,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'videos';
         value: number | Video;
+      } | null)
+    | ({
+        relationTo: 'social-posts';
+        value: number | SocialPost;
       } | null)
     | ({
         relationTo: 'reviews';
@@ -861,6 +896,19 @@ export interface VideosSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-posts_select".
+ */
+export interface SocialPostsSelect<T extends boolean = true> {
+  url?: T;
+  title?: T;
+  image?: T;
+  postedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews_select".
  */
 export interface ReviewsSelect<T extends boolean = true> {
@@ -869,6 +917,7 @@ export interface ReviewsSelect<T extends boolean = true> {
   service?: T;
   consent?: T;
   consentNote?: T;
+  source?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1045,7 +1094,7 @@ export interface Menu {
   items?:
     | {
         type: 'site' | 'page' | 'link';
-        site?: ('/services' | '/about' | '/blog' | '/media' | '/contact') | null;
+        site?: ('/services' | '/about' | '/blog' | '/media' | '/contact' | '/reviews' | '/social') | null;
         page?: (number | null) | Page;
         url?: string | null;
         /**

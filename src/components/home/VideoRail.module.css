@@ -6,6 +6,20 @@
   padding: 24px 4px 30px;
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  overflow: visible;
+}
+
+.from {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .card {
   flex: 0 0 min(78%, 330px);
   scroll-snap-align: start;

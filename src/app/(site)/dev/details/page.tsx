@@ -1,13 +1,15 @@
 import { notFound } from 'next/navigation'
 
+import { FollowUs } from '@/components/FollowUs'
 import { Fees } from '@/components/Fees'
 import { Notice } from '@/components/Notice'
-import { VideoRail } from '@/components/home/VideoRail'
 import { Reviews } from '@/components/Reviews'
-import type { Review } from '@/payload-types'
+import type { Review, SocialPost } from '@/payload-types'
 
 const review = (id: number, name: string, text: string, service: string | null) =>
   ({ id, name, text, service: service && { id, title: service }, order: id }) as unknown as Review
+
+const post = (id: number, title: string, url: string) => ({ id, title, url, image: null }) as unknown as SocialPost
 
 // Test fixture for the closure notice, the fees and the reviews. Not available in production.
 // A real page has one notice at most; ?late shows the second case that is visible.
@@ -37,16 +39,19 @@ export default async function DetailsFixture({ searchParams }: { searchParams: P
           note="Cash and UPI are accepted."
         />
         <Reviews
+          title="Sample reviews"
           reviews={[
             review(1, 'Test name A', 'Invented test text that is long enough to wrap over several lines on a small phone, so that the card has to grow.', 'Back and neck pain'),
             review(2, 'Test name B', 'Invented and short.', null),
           ]}
         />
-        <VideoRail
-          videos={[
-            { id: 'ig', title: 'Instagram reel without a photo', videoUrl: 'https://www.instagram.com/reel/AbC_-12345/', thumb: null },
-            { id: 'yt', title: 'YouTube Short without a photo', videoUrl: 'https://www.youtube.com/shorts/abc12345', thumb: null },
+        <FollowUs
+          posts={[
+            post(1, 'Instagram reel without a photo', 'https://www.instagram.com/reel/AbC_-12345/'),
+            post(2, 'YouTube Short without a photo', 'https://www.youtube.com/shorts/abc12345'),
           ]}
+          profiles={[{ label: 'Instagram', href: 'https://www.instagram.com/example/' }]}
+          more
         />
         <Fees fees={[]} note="This note must not show." />
       </div>

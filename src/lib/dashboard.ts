@@ -40,11 +40,16 @@ async function visitFacts(payload: Payload, user: TypedUser) {
   }
 }
 
+/** Reviews sent from the website that nobody has published or deleted yet. */
+const reviewsWaiting = async (payload: Payload, user: TypedUser) =>
+  (await payload.count({ collection: 'reviews', where: { and: [{ source: { equals: 'website' } }, { _status: { equals: 'draft' } }] }, overrideAccess: false, user })).totalDocs
+
 /** What the first admin screen shows. Each role gets only what it may see. */
 export async function dashboardFacts(payload: Payload, user: TypedUser) {
-  const [enquiries, visits] = await Promise.all([
+  const [enquiries, visits, reviews] = await Promise.all([
     is(user, 'owner', 'receptionist') ? enquiryFacts(payload, user) : null,
     is(user, 'owner') ? visitFacts(payload, user) : null,
+    is(user, 'owner') ? reviewsWaiting(payload, user) : null,
   ])
-  return { enquiries, visits }
+  return { enquiries, visits, reviews }
 }

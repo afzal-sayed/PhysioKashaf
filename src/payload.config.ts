@@ -15,6 +15,7 @@ import { Categories } from './collections/Categories'
 import { Pages } from './collections/Pages'
 import { PageViews } from './collections/PageViews'
 import { Reviews } from './collections/Reviews'
+import { SocialPosts } from './collections/SocialPosts'
 import { Faqs } from './collections/Faqs'
 import { Enquiries } from './collections/Enquiries'
 import { EnquiryAttempts } from './collections/EnquiryAttempts'
@@ -37,7 +38,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages, Services, Posts, Categories, Videos, Reviews, Faqs, Enquiries, EnquiryAttempts, PageViews],
+  collections: [Users, Media, Pages, Services, Posts, Categories, Videos, SocialPosts, Reviews, Faqs, Enquiries, EnquiryAttempts, PageViews],
   globals: [Practice, Menu, HomePage, Portfolio],
   onInit: ensureOwner,
   editor: lexicalEditor(),

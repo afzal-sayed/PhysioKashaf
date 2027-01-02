@@ -1,0 +1,7 @@
+.write form {
+  margin-top: 24px;
+}
+
+section + .write.write {
+  margin-top: 72px;
+}
