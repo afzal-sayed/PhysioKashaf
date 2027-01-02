@@ -88,6 +88,13 @@ export async function seedPlaceholders(payload: Payload) {
     })
   }
 
+  const category = async (title: string, slug: string, order: number) => {
+    const found = await payload.find({ collection: 'categories', where: { slug: { equals: slug } }, limit: 1 })
+    return found.docs[0] ?? (await payload.create({ collection: 'categories', data: { title, slug, order } }))
+  }
+  const exercises = (await category('Exercises at home', 'exercises-at-home', 10)).id
+  const neck = (await payload.find({ collection: 'services', where: { slug: { equals: 'back-and-neck-pain' } }, limit: 1 })).docs[0]?.id
+
   const posts = [
     { slug: 'placeholder-first-post', title: 'Placeholder first post: easing a stiff neck', status: 'published' as const },
     { slug: 'placeholder-second-post', title: 'Placeholder second post: warming up before a run', status: 'published' as const },
@@ -95,7 +102,11 @@ export async function seedPlaceholders(payload: Payload) {
   ]
   for (const [i, post] of posts.entries()) {
     const found = await payload.find({ collection: 'posts', where: { slug: { equals: post.slug } }, limit: 1, draft: true })
-    if (found.docs[0]) continue
+    if (found.docs[0]) {
+      // Placeholders made before categories existed get theirs.
+      if (!found.docs[0].category) await payload.update({ collection: 'posts', id: found.docs[0].id, data: { category: exercises, service: i === 0 ? neck : undefined, _status: post.status } })
+      continue
+    }
     await payload.create({
       collection: 'posts',
       data: {
@@ -108,6 +119,8 @@ export async function seedPlaceholders(payload: Payload) {
         reviewedAt: new Date(Date.UTC(2026, 11, 12 - i)).toISOString(),
         sources: 'Placeholder source one\nPlaceholder source two',
         coverImage: i === 0 ? hands : undefined,
+        category: exercises,
+        service: i === 0 ? neck : undefined,
         _status: post.status,
       },
     })

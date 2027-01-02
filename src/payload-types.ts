@@ -71,10 +71,13 @@ export interface Config {
     media: Media;
     services: Service;
     posts: Post;
+    categories: Category;
     videos: Video;
+    reviews: Review;
     faqs: Faq;
     enquiries: Enquiry;
     'enquiry-attempts': EnquiryAttempt;
+    'page-views': PageView;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,10 +89,13 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'enquiry-attempts': EnquiryAttemptsSelect<false> | EnquiryAttemptsSelect<true>;
+    'page-views': PageViewsSelect<false> | PageViewsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -269,6 +275,14 @@ export interface Post {
     [k: string]: unknown;
   } | null;
   coverImage?: (number | null) | Media;
+  /**
+   * Visitors can filter the blog by it.
+   */
+  category?: (number | null) | Category;
+  /**
+   * Optional. The article and that service then link to each other.
+   */
+  service?: (number | null) | Service;
   publishedAt?: string | null;
   /**
    * Shown on every article. Health articles need a named author.
@@ -301,6 +315,23 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Topics for blog articles.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  /**
+   * The end of its web address, for example neck-pain.
+   */
+  slug: string;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "videos".
  */
@@ -327,6 +358,39 @@ export interface Video {
    * Optional. When the video first went online. Left empty, the day it was added here is used.
    */
   publishedAt?: string | null;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Real words from real patients only. Check your professional council’s rules on publishing patient reviews first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews".
+ */
+export interface Review {
+  id: number;
+  /**
+   * As the patient agreed, for example a first name and initial.
+   */
+  name: string;
+  /**
+   * The patient’s own words. Leave out medical details they did not agree to share.
+   */
+  text: string;
+  /**
+   * Optional. The review also appears on that service’s page, which shows what the patient was treated for.
+   */
+  service?: (number | null) | Service;
+  /**
+   * The patient agreed to these words, this name and the service shown here being published on the website. If they change their mind, unpublish the review.
+   */
+  consent?: boolean | null;
+  /**
+   * Private, for example “Signed form, 4 January 2027”.
+   */
+  consentNote?: string | null;
   order: number;
   updatedAt: string;
   createdAt: string;
@@ -399,6 +463,16 @@ export interface EnquiryAttempt {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-views".
+ */
+export interface PageView {
+  id: number;
+  day: string;
+  path: string;
+  views: number;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -438,8 +512,16 @@ export interface PayloadLockedDocument {
         value: number | Post;
       } | null)
     | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
         relationTo: 'videos';
         value: number | Video;
+      } | null)
+    | ({
+        relationTo: 'reviews';
+        value: number | Review;
       } | null)
     | ({
         relationTo: 'faqs';
@@ -452,6 +534,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiry-attempts';
         value: number | EnquiryAttempt;
+      } | null)
+    | ({
+        relationTo: 'page-views';
+        value: number | PageView;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -574,6 +660,8 @@ export interface PostsSelect<T extends boolean = true> {
   excerpt?: T;
   body?: T;
   coverImage?: T;
+  category?: T;
+  service?: T;
   publishedAt?: T;
   author?: T;
   reviewedAt?: T;
@@ -591,6 +679,17 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "videos_select".
  */
 export interface VideosSelect<T extends boolean = true> {
@@ -600,6 +699,21 @@ export interface VideosSelect<T extends boolean = true> {
   topic?: T;
   description?: T;
   publishedAt?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews_select".
+ */
+export interface ReviewsSelect<T extends boolean = true> {
+  name?: T;
+  text?: T;
+  service?: T;
+  consent?: T;
+  consentNote?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -642,6 +756,15 @@ export interface EnquiryAttemptsSelect<T extends boolean = true> {
   keyHash?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-views_select".
+ */
+export interface PageViewsSelect<T extends boolean = true> {
+  day?: T;
+  path?: T;
+  views?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

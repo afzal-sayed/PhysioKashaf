@@ -19,6 +19,8 @@ export function siteUrl() {
 
 export const absolute = (path: string) => new URL(path, siteUrl()).toString()
 
+export const categoryPath = (slug: string) => `/blog/category/${encodeURIComponent(slug)}`
+
 export const contentPath = (section: 'services' | 'blog', slug: string) => `/${section}/${encodeURIComponent(slug)}`
 
 /** The text, or undefined while it is empty or still a placeholder such as "[City]". */

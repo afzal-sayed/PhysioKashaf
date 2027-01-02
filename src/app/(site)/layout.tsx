@@ -2,6 +2,7 @@ import { Manrope } from 'next/font/google'
 import React from 'react'
 
 import { ActionBar } from '@/components/ActionBar'
+import { CountVisit } from '@/components/CountVisit'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Notice } from '@/components/Notice'
@@ -64,6 +65,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <Footer practice={practice} />
         <ActionBar phone={practice.phone} whatsapp={practice.whatsapp} name={practice.name} />
         <PointerEffects />
+        <CountVisit />
         </MotionProvider>
       </body>
     </html>

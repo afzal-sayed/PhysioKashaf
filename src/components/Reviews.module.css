@@ -1,0 +1,46 @@
+.reviews ul {
+  list-style: none;
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.reviews figure {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px;
+  border: 1px solid transparent; /* shows as an outline in high contrast */
+  border-radius: 28px;
+  background: var(--mist);
+  box-shadow: var(--neu-raised);
+}
+
+.reviews blockquote {
+  font-size: 1.12rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.reviews figcaption {
+  border-left: 4px solid var(--glow);
+  padding-left: 14px;
+  line-height: 1.4;
+}
+
+.reviews figcaption span {
+  display: block;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 700px) {
+  .reviews ul {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  /* one review on its own does not stretch across the page */
+  .reviews li:only-child {
+    max-width: 620px;
+  }
+}

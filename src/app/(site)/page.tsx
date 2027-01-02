@@ -10,7 +10,9 @@ import { JsonLd } from '@/components/JsonLd'
 import { Statement } from '@/components/home/Statement'
 import { Watch } from '@/components/home/Watch'
 import { Portfolio } from '@/components/home/Portfolio'
-import { getFaqs, getHome, getPortfolio, getPractice, getServices, getVideos } from '@/lib/content'
+import { Reveal } from '@/components/motion/Reveal'
+import { Reviews } from '@/components/Reviews'
+import { getFaqs, getHome, getPortfolio, getPractice, getReviews, getServices, getVideos } from '@/lib/content'
 import { getHeroSlides } from '@/lib/heroSlides'
 import { clinicData, pageMetadata } from '@/lib/seo'
 
@@ -28,13 +30,14 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [home, practice, portfolio, services, videos, faqs] = await Promise.all([
+  const [home, practice, portfolio, services, videos, faqs, reviews] = await Promise.all([
     getHome(),
     getPractice(),
     getPortfolio(),
     getServices(),
     getVideos(),
     getFaqs(),
+    getReviews(),
   ])
 
   const topics = [...new Set([...services.map((s) => s.title), ...(portfolio.specialties ?? []).map((s) => s.name)])]
@@ -50,6 +53,13 @@ export default async function HomePage() {
       <BodyMap />
       <FirstVisit />
       <Watch videos={videos} />
+      {reviews.length > 0 && (
+        <div className="sheet">
+          <Reveal className="wrap">
+            <Reviews reviews={reviews.slice(0, 6)} />
+          </Reveal>
+        </div>
+      )}
       <Faq faqs={faqs} />
       <Book practice={practice} />
       <JsonLd data={clinicData(practice)} />

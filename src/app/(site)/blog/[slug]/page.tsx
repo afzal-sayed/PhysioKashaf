@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation'
 
 import { Media } from '@/components/Media'
 import { JsonLd } from '@/components/JsonLd'
+import { MoreLinks } from '@/components/MoreLinks'
 import { PageShell } from '@/components/PageShell'
 import { BOOK_HREF } from '@/lib/contact'
-import { getPost, getPractice } from '@/lib/content'
+import { getPost, getPosts, getPractice } from '@/lib/content'
 import { formatDate, pageTitle } from '@/lib/format'
+import { relatedPosts } from '@/lib/related'
 import { articleData, contentPath, pageMetadata } from '@/lib/seo'
 
 import styles from './post.module.css'
@@ -33,6 +35,8 @@ export default async function PostPage({ params }: Props) {
   const { slug } = await params
   const [post, practice] = await Promise.all([getPost(slug), getPractice()])
   if (!post) notFound()
+  const related = relatedPosts(post, await getPosts())
+  const service = post.service && typeof post.service === 'object' ? post.service : null
   const sources = (post.sources ?? '').split('\n').map((s) => s.trim()).filter(Boolean)
 
   return (
@@ -78,6 +82,8 @@ export default async function PostPage({ params }: Props) {
           Book an assessment
         </Link>
       </p>
+      <MoreLinks id="service-title" title="How we treat this" items={service ? [{ href: contentPath('services', service.slug), label: service.title }] : []} />
+      <MoreLinks id="related-title" title="Related articles" items={related.map((p) => ({ href: contentPath('blog', p.slug), label: p.title }))} />
       <JsonLd data={articleData(post, practice)} />
     </PageShell>
   )

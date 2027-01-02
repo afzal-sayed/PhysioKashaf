@@ -1,7 +1,10 @@
 import type { CollectionConfig } from 'payload'
 
-import { allow, hiddenExcept } from '../access/roles'
+import { allow, hiddenExcept, is } from '../access/roles'
 import { BODY_AREAS } from '../lib/bodyAreas'
+import { enquiriesCsv } from '../lib/csv'
+import { ENQUIRY_STATUSES } from '../lib/enquiryStatus'
+import { dayInIndia } from '../lib/notice'
 import { VISIT_DAYS, VISIT_TIMES } from '../lib/visitTimes'
 
 const frontDesk = allow('owner', 'receptionist')
@@ -15,6 +18,24 @@ export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
   admin: { hidden: hiddenExcept('owner', 'receptionist'), useAsTitle: 'name', defaultColumns: ['name', 'status', 'phone', 'day', 'time', 'area', 'createdAt'] },
   access: { read: frontDesk, create: frontDesk, update: frontDesk, delete: frontDesk },
+  endpoints: [
+    {
+      // /api/enquiries/export
+      path: '/export',
+      method: 'get',
+      handler: async ({ payload, user }) => {
+        if (!is(user, 'owner')) return new Response('Only the owner can export enquiries.', { status: 403 })
+        const { docs } = await payload.find({ collection: 'enquiries', pagination: false, depth: 0, overrideAccess: false, user })
+        return new Response(enquiriesCsv(docs), {
+          headers: {
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': `attachment; filename="enquiries-${dayInIndia(new Date())}.csv"`,
+            'Cache-Control': 'private, no-store',
+          },
+        })
+      },
+    },
+  ],
   timestamps: true,
   // Newest first.
   defaultSort: '-createdAt',
@@ -25,12 +46,7 @@ export const Enquiries: CollectionConfig = {
       required: true,
       defaultValue: 'new',
       index: true,
-      options: [
-        { value: 'new', label: 'New' },
-        { value: 'called', label: 'Called' },
-        { value: 'booked', label: 'Booked' },
-        { value: 'closed', label: 'Closed' },
-      ],
+      options: ENQUIRY_STATUSES.map((s) => ({ ...s })),
       admin: { position: 'sidebar', description: 'New: nobody has replied yet. Closed: no visit needed.' },
     },
     {

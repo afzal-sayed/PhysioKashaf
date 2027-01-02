@@ -68,7 +68,20 @@ export const getPosts = cached(
   async () =>
     (await (await client()).find({ collection: 'posts', depth: 1, limit: 50, sort: '-publishedAt', ...anon })).docs,
   ['posts'],
-  ['posts'],
+  ['posts', 'categories', 'services', 'media'],
+)
+
+/** The categories that published articles use, in the owner's order. */
+export const getCategories = async () => {
+  const used = (await getPosts()).map((p) => p.category).filter((c) => c !== null && typeof c === 'object')
+  return [...new Map(used.map((c) => [c.id, c])).values()].sort((a, b) => a.order - b.order)
+}
+
+export const getReviews = cached(
+  async () =>
+    (await (await client()).find({ collection: 'reviews', depth: 1, limit: 50, sort: 'order', ...anon })).docs,
+  ['reviews'],
+  ['reviews', 'services'],
 )
 
 export const getPost = cached(
@@ -83,7 +96,7 @@ export const getPost = cached(
       })
     ).docs[0] ?? null,
   ['post'],
-  ['posts'],
+  ['posts', 'categories', 'services', 'media'],
 )
 
 export const getVideos = cached(

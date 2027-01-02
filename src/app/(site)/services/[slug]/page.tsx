@@ -3,11 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Media } from '@/components/Media'
+import { MoreLinks } from '@/components/MoreLinks'
 import { PageShell } from '@/components/PageShell'
+import { Reviews } from '@/components/Reviews'
 import { BOOK_HREF, greeting, whatsappHref } from '@/lib/contact'
-import { getPractice, getService, getServices } from '@/lib/content'
+import { getPosts, getPractice, getReviews, getService, getServices } from '@/lib/content'
 import { pageTitle } from '@/lib/format'
 import { previewUrl } from '@/lib/preview'
+import { postsAbout } from '@/lib/related'
 import { contentPath, pageMetadata, withCity } from '@/lib/seo'
 
 import styles from './service.module.css'
@@ -38,7 +41,10 @@ export default async function ServicePage({ params }: Props) {
 
   const whatsapp = whatsappHref(practice.whatsapp, greeting(practice.name, service.title))
 
-  const others = (await getServices()).filter((s) => s.id !== service.id)
+  const [services, allPosts, allReviews] = await Promise.all([getServices(), getPosts(), getReviews()])
+  const others = services.filter((s) => s.id !== service.id)
+  const articles = postsAbout(service.id, allPosts)
+  const reviews = allReviews.filter((r) => r.service && typeof r.service === 'object' && r.service.id === service.id).slice(0, 3)
 
   return (
     <PageShell
@@ -71,21 +77,9 @@ export default async function ServicePage({ params }: Props) {
           )}
         </aside>
       </div>
-      {others.length > 0 && (
-        <section className={styles.more} aria-labelledby="more-title">
-          <h2 id="more-title">Other ways I can help</h2>
-          <ul>
-            {others.map((s) => (
-              <li key={s.id}>
-                <a href={`/services/${s.slug}`} data-preview={previewUrl(s.image)}>
-                  <span>{s.title}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <Reviews reviews={reviews} />
+      <MoreLinks id="articles-title" title="Articles about this" items={articles.map((p) => ({ href: contentPath('blog', p.slug), label: p.title }))} />
+      <MoreLinks id="more-title" title="Other ways I can help" items={others.map((o) => ({ href: contentPath('services', o.slug), label: o.title, preview: previewUrl(o.image) }))} />
     </PageShell>
   )
 }

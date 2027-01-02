@@ -36,12 +36,12 @@ Everything is edited at `/admin`: services, articles, videos, questions, photos,
 
 Under **Practice**, the owner can also show a notice across the top of every page between two dates, such as a holiday closure, and list fees for the Services page. Phone numbers that cannot work are refused.
 
-**Enquiries** arrive as New and can be marked Called, Booked or Closed, with a private note. The list shows the newest first and can be filtered by status.
+**Enquiries** arrive as New and can be marked Called, Booked or Closed, with a private note. The list shows the newest first and can be filtered by status. The first admin screen shows how many are new, which have waited over a day, and lets the owner download all of them as a spreadsheet.
 
 | | Owner | Receptionist | Content editor |
 | --- | --- | --- | --- |
 | Enquiries | Full | Full | None |
-| Services, posts, videos, questions | Full | None | Drafts only; the owner publishes |
+| Services, posts, videos, reviews, questions | Full | None | Drafts only; the owner publishes |
 | Photos | Full | None | Upload only |
 | Practice, home page, portfolio, users | Full | None | None |
 
@@ -68,12 +68,14 @@ Exact versions are in `package.json`.
 - **Sending an enquiry:** a server action checks the fields, drops bots and double submits, limits each address to five complete enquiries an hour, and then saves. An error never costs the visitor what they typed.
 - **Search engines:** `src/lib/seo.ts` builds titles, canonical links, link previews and structured data (`Physiotherapy`, `BlogPosting`, `VideoObject`, breadcrumbs). The sitemap lists published pages only.
 - **Motion:** scroll effects are CSS in `src/app/(site)/scroll.css`; one listener, `PointerEffects`, handles the cursor. Older browsers and reduced motion get the finished layout with nothing hidden.
+- **Counting visits:** each page reports its own address to `/visit`, which adds one to that page's number for the day. Nothing about the visitor is stored, and robots, staff and browsers that ask not to be tracked are skipped.
 
 ## Security and privacy
 
 - Access is denied by default and checked on the server for every role.
 - Passwords need 12 characters with mixed types and no common words. Five wrong tries lock an account for 15 minutes.
 - An enquiry holds name, phone, message, consent and optional choices (area, day, time). No medical history.
+- A patient review cannot be published without the patient's consent, and the note on how they gave it is never public.
 - Visitor addresses are kept only as salted hashes, and only for the hourly limit. Errors are logged without personal data.
 - Uploads are limited to photos, so nobody can place a script on the site.
 - Never put real patient data in code, tests, sample content or documents.
