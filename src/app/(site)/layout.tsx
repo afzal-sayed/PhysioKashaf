@@ -4,16 +4,21 @@ import React from 'react'
 import { ActionBar } from '@/components/ActionBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { Notice } from '@/components/Notice'
 import { PointerEffects } from '@/components/motion/PointerEffects'
 import { MotionScript } from '@/components/motion/MotionScript'
 import { MotionProvider } from '@/components/motion/MotionProvider'
 import { getPractice } from '@/lib/content'
+import { noticeShows } from '@/lib/notice'
 import { siteUrl } from '@/lib/seo'
 
 import './tokens.css'
 import './skip.css'
 import './motion.css'
 import './scroll.css'
+
+// Pages are rebuilt at least hourly, so a notice comes and goes on its dates without anyone publishing.
+export const revalidate = 3600
 
 // One self-hosted variable font file; CSS uses weights 300, 400 and 600.
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -51,12 +56,13 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        {practice.notice?.text?.trim() && <Notice notice={practice.notice} atBuild={noticeShows(practice.notice)} />}
         <Header name={practice.name} />
         <main id="main" tabIndex={-1}>
           {props.children}
         </main>
         <Footer practice={practice} />
-        <ActionBar phone={practice.phone} whatsapp={practice.whatsapp} />
+        <ActionBar phone={practice.phone} whatsapp={practice.whatsapp} name={practice.name} />
         <PointerEffects />
         </MotionProvider>
       </body>

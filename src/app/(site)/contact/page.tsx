@@ -2,7 +2,7 @@ import { EnquiryForm } from '@/components/EnquiryForm'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { getPractice } from '@/lib/content'
-import { telHref, whatsappHref } from '@/lib/contact'
+import { greeting, telHref, whatsappHref } from '@/lib/contact'
 import { mapsHref } from '@/lib/format'
 import { clinicData, pageMetadata, withCity } from '@/lib/seo'
 
@@ -28,7 +28,7 @@ export default async function ContactPage() {
             <strong>Call</strong>
             <span>{p.phone}</span>
           </a>
-          <a className={styles.way} href={whatsappHref(p.whatsapp)} data-tilt>
+          <a className={styles.way} href={whatsappHref(p.whatsapp, greeting(p.name))} data-tilt>
             <strong>WhatsApp</strong>
             <span>{p.whatsapp}</span>
           </a>

@@ -1,0 +1,43 @@
+/* twice, to outrank the page frame's own spacing */
+.fees.fees {
+  margin-top: 64px;
+  max-width: 720px;
+}
+
+.fees dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(10, 46, 54, 0.25);
+}
+
+.fees dl {
+  border-bottom: 1px solid rgba(10, 46, 54, 0.25);
+}
+
+.fees dt {
+  min-width: 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fees dt span {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.fees dd {
+  flex: none;
+  font-size: 1.5rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.fees > p {
+  margin-top: 14px;
+  white-space: pre-line;
+}

@@ -702,6 +702,44 @@ export interface Practice {
         id?: string | null;
       }[]
     | null;
+  /**
+   * For example “Closed for Diwali, 7 to 9 November”. Leave the text empty to show nothing.
+   */
+  notice?: {
+    text?: string | null;
+    /**
+     * First day it shows. Empty: now.
+     */
+    from?: string | null;
+    /**
+     * Last day it shows. Empty: until you remove the text.
+     */
+    until?: string | null;
+  };
+  /**
+   * Shown on the Services page. With no fees here, the section is hidden.
+   */
+  fees?:
+    | {
+        /**
+         * For example “First visit”.
+         */
+        name: string;
+        /**
+         * 0 shows as “Free”.
+         */
+        price: number;
+        /**
+         * Optional, for example “45 minutes, with assessment”.
+         */
+        details?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional, for example how people can pay.
+   */
+  feesNote?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -858,6 +896,22 @@ export interface PracticeSelect<T extends boolean = true> {
         time?: T;
         id?: T;
       };
+  notice?:
+    | T
+    | {
+        text?: T;
+        from?: T;
+        until?: T;
+      };
+  fees?:
+    | T
+    | {
+        name?: T;
+        price?: T;
+        details?: T;
+        id?: T;
+      };
+  feesNote?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

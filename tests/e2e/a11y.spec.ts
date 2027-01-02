@@ -17,6 +17,7 @@ const routes = [
   '/privacy',
   '/terms',
   '/no-such-page',
+  '/dev/details', // the closure notice and the fees
 ]
 
 type Finding = { id: string; impact: string | null; help: string; nodes: string[] }

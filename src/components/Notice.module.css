@@ -1,0 +1,16 @@
+.notice {
+  background: var(--leaf);
+  color: var(--ink);
+  border-bottom: 1px solid transparent; /* shows as a line in high contrast */
+  padding-top: env(safe-area-inset-top);
+}
+
+.notice p {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
