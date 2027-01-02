@@ -50,6 +50,14 @@
   background: linear-gradient(transparent 40%, rgba(8, 42, 52, 0.9));
 }
 
+.pattern {
+  position: absolute;
+  left: 14%;
+  top: 30%;
+  width: 72%;
+  opacity: 0.7;
+}
+
 .icon {
   position: absolute;
   top: 20px;

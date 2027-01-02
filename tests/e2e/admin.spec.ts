@@ -8,11 +8,14 @@ import config from '../../src/payload.config'
 
 let payload: Payload
 const made: number[] = []
+const enquiries: number[] = []
 
 test.beforeAll(async () => {
   payload = await getPayload({ config: await config })
 })
 test.afterAll(async () => {
+  // The overview lists the five that wait longest, so an old one left here would hide the next run's.
+  for (const id of enquiries) await payload.delete({ collection: 'enquiries', id })
   for (const id of made) await payload.delete({ collection: 'users', id, context: { allowNoOwner: true } })
 })
 
@@ -35,23 +38,24 @@ async function signIn(page: Page, role: 'owner' | 'receptionist') {
 test('the owner sees waiting enquiries and visitors, and can download the spreadsheet', async ({ page }) => {
   test.setTimeout(90_000)
   const name = `Invented ${randomBytes(4).toString('hex')}`
-  await payload.create({ collection: 'enquiries', data: { name, phone: '+919876543210', message: 'Invented', consent: true, status: 'new', createdAt: '2026-01-01T10:00:00.000Z' } as never })
+  const { id } = await payload.create({ collection: 'enquiries', data: { name, phone: '+919876543210', message: 'Invented', consent: true, status: 'new', createdAt: '2026-01-01T10:00:00.000Z' } as never })
+  enquiries.push(id)
   await signIn(page, 'owner')
   await page.goto('/admin')
-  const enquiries = page.getByRole('region', { name: 'Enquiries' })
-  await expect(enquiries).toContainText('Waiting over a day')
-  await expect(enquiries.getByRole('link', { name })).toBeVisible()
+  const waiting = page.getByRole('region', { name: 'Enquiries' })
+  await expect(waiting).toContainText('Waiting over a day')
+  await expect(waiting.getByRole('link', { name })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Visitors' })).toBeVisible()
 
   const download = page.waitForEvent('download')
-  await enquiries.getByRole('link', { name: /spreadsheet/i }).click()
+  await waiting.getByRole('link', { name: /spreadsheet/i }).click()
   const file = await download
   expect(file.suggestedFilename()).toMatch(/^enquiries-.*\.csv$/)
   expect(await readFile(await file.path(), 'utf8')).toContain(name)
 
   // On a phone nothing runs off the screen.
   await page.setViewportSize({ width: 360, height: 740 })
-  expect(await enquiries.evaluate((e) => e.getBoundingClientRect().right - innerWidth)).toBeLessThanOrEqual(0)
+  expect(await waiting.evaluate((e) => e.getBoundingClientRect().right - innerWidth)).toBeLessThanOrEqual(0)
 })
 
 test('a receptionist sees enquiries, but no visitors and no spreadsheet', async ({ page }) => {
@@ -76,17 +80,14 @@ test('each page opened is reported once, by its address only', async ({ page }) 
   for (const body of sent) expect([null, '/about', '/services']).toContain(body)
 })
 
-test('visits are counted, except for robots, other sites and people who ask not to be', async ({ request }) => {
+test('a reported visit is added to that page’s number for the day', async ({ request }) => {
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
+  const path = '/services/recovery-after-surgery'
   const views = async () =>
-    (await payload.find({ collection: 'page-views', where: { and: [{ day: { equals: day } }, { path: { equals: '/services/recovery-after-surgery' } }] } })).docs[0]?.views ?? 0
-  const visit = (headers = {}) => request.post('/visit', { data: '/services/recovery-after-surgery', headers: { 'content-type': 'text/plain', 'user-agent': 'Mozilla/5.0 Test', ...headers } })
-  await visit()
-  expect(await views()).toBeGreaterThan(0)
-  for (const headers of [{ 'user-agent': 'Googlebot/2.1' }, { 'sec-gpc': '1' }, { dnt: '1' }, { 'sec-fetch-site': 'cross-site' }, { cookie: 'payload-token=x' }]) {
-    const before = await views()
-    expect((await visit(headers)).status()).toBe(204)
-    // Other tests may open the same page meanwhile, so allow for a real visit.
-    expect(await views() - before, JSON.stringify(headers)).toBeLessThanOrEqual(0)
-  }
+    (await payload.find({ collection: 'page-views', where: { and: [{ day: { equals: day } }, { path: { equals: path } }] } })).docs[0]?.views ?? 0
+  const before = await views()
+  const answer = await request.post('/visit', { data: path, headers: { 'content-type': 'text/plain', 'user-agent': 'Mozilla/5.0 Test' } })
+  expect(answer.status()).toBe(204)
+  // Other tests may open the same page meanwhile, so it can only be more.
+  expect(await views()).toBeGreaterThan(before)
 })

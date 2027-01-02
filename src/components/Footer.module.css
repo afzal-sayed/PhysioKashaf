@@ -30,6 +30,7 @@
 }
 
 .actions a:not(:global(.btn)),
+.social a,
 .links a {
   display: inline-flex;
   align-items: center;
@@ -60,6 +61,12 @@
   grid-template-columns: repeat(3, auto);
   justify-content: start;
   gap: 0 28px;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
 }
 
 .small {
@@ -99,6 +106,7 @@
     align-content: start;
     grid-template-columns: repeat(2, auto);
   }
+  .social,
   .small {
     grid-column: 1 / -1;
   }

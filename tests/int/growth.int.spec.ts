@@ -8,7 +8,7 @@ import { getCategories, getReviews } from '@/lib/content'
 import { enquiriesCsv } from '@/lib/csv'
 import { dashboardFacts } from '@/lib/dashboard'
 import { relatedPosts } from '@/lib/related'
-import { countVisit } from '@/lib/visits'
+import { countVisit, isVisitor } from '@/lib/visits'
 import config from '@/payload.config'
 import type { Enquiry, Post } from '@/payload-types'
 
@@ -87,6 +87,15 @@ describe('visitor statistics', () => {
 
   it.each(['/no-such-page', '/admin', '/blog/does-not-exist', 'https://example.com/', '/about?name=Priya', ''])('ignores %s', async (path) => {
     expect(await countVisit(payload, path)).toBe(false)
+  })
+
+  it('counts people, but not robots, other sites, staff or anyone who asks not to be', () => {
+    const person = { 'user-agent': 'Mozilla/5.0 (Android 14) Chrome/130', 'sec-fetch-site': 'same-origin', cookie: 'theme=dark' }
+    expect(isVisitor(new Headers(person))).toBe(true)
+    for (const over of [{ 'user-agent': 'Googlebot/2.1' }, { 'sec-gpc': '1' }, { dnt: '1' }, { 'sec-fetch-site': 'cross-site' }, { cookie: 'a=b; payload-token=x' }] as Record<string, string>[]) {
+      expect(isVisitor(new Headers({ ...person, ...over })), JSON.stringify(over)).toBe(false)
+    }
+    expect(isVisitor(new Headers())).toBe(false) // no browser sends nothing
   })
 
   it('is for the owner only, and nobody can write it through the API', async () => {

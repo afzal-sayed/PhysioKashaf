@@ -9,7 +9,7 @@ import { Notice } from '@/components/Notice'
 import { PointerEffects } from '@/components/motion/PointerEffects'
 import { MotionScript } from '@/components/motion/MotionScript'
 import { MotionProvider } from '@/components/motion/MotionProvider'
-import { getPractice } from '@/lib/content'
+import { getMenu, getPractice } from '@/lib/content'
 import { noticeShows } from '@/lib/notice'
 import { siteUrl } from '@/lib/seo'
 
@@ -41,7 +41,7 @@ export async function generateMetadata() {
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
-  const practice = await getPractice()
+  const [practice, menu] = await Promise.all([getPractice(), getMenu()])
 
   return (
     <html lang="en-IN" className={manrope.variable} data-motion="on" data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -58,11 +58,11 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
           Skip to content
         </a>
         {practice.notice?.text?.trim() && <Notice notice={practice.notice} atBuild={noticeShows(practice.notice)} />}
-        <Header name={practice.name} />
+        <Header name={practice.name} links={menu} />
         <main id="main" tabIndex={-1}>
           {props.children}
         </main>
-        <Footer practice={practice} />
+        <Footer practice={practice} links={menu} />
         <ActionBar phone={practice.phone} whatsapp={practice.whatsapp} name={practice.name} />
         <PointerEffects />
         <CountVisit />

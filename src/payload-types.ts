@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    pages: Page;
     services: Service;
     posts: Post;
     categories: Category;
@@ -87,6 +88,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -107,11 +109,13 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     practice: Practice;
+    menu: Menu;
     'home-page': HomePage;
     portfolio: Portfolio;
   };
   globalsSelect: {
     practice: PracticeSelect<false> | PracticeSelect<true>;
+    menu: MenuSelect<false> | MenuSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
   };
@@ -198,6 +202,130 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Your own pages, for example about home visits. They appear on the site once published.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * The end of the address: home-visits gives yoursite.com/home-visits. Changing it later breaks old links.
+   */
+  slug: string;
+  /**
+   * Optional. One or two sentences under the title.
+   */
+  lead?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Add parts and drag them into order.
+   */
+  parts?:
+    | (
+        | {
+            text: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            photo: number | Media;
+            caption?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'photo';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Add YouTube and Instagram links under Videos first, then choose them here.
+             */
+            videos: (number | Video)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'videos';
+          }
+        | {
+            label: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'booking';
+          }
+      )[]
+    | null;
+  /**
+   * Adds this page to the end of the menu. To choose its place, use Menu instead.
+   */
+  inMenu?: boolean | null;
+  seo?: {
+    /**
+     * Optional. The blue line in Google, shown exactly as typed. About 60 characters fit.
+     */
+    title?: string | null;
+    /**
+     * Optional. The grey text in Google. About 155 characters fit.
+     */
+    description?: string | null;
+    /**
+     * Optional. Shown when the page is shared, for example on WhatsApp. A wide photo works best (1200 × 630).
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * YouTube videos and Instagram posts. Published ones appear on the Videos page and the home page, and can be added to your own pages.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  title: string;
+  /**
+   * Optional. Shown first: the player loads only when a visitor taps it. Without a photo the site’s own pattern is shown.
+   */
+  thumbnail?: (number | null) | Media;
+  /**
+   * Paste the link of a YouTube video or Short, or of a public Instagram reel or post. Add captions there first, so people who cannot hear it can follow.
+   */
+  videoUrl: string;
+  /**
+   * Used for the filter on the videos page, e.g. Neck.
+   */
+  topic?: string | null;
+  /**
+   * Optional. One or two sentences for Google. Not shown on the page.
+   */
+  description?: string | null;
+  /**
+   * Optional. When the video first went online. Left empty, the day it was added here is used.
+   */
+  publishedAt?: string | null;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -330,38 +458,6 @@ export interface Category {
   order: number;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "videos".
- */
-export interface Video {
-  id: number;
-  title: string;
-  /**
-   * Shown first. The player loads only when a visitor taps it.
-   */
-  thumbnail: number | Media;
-  /**
-   * Link to the video (https). Add captions to the video on YouTube first, so people who cannot hear it can follow.
-   */
-  videoUrl: string;
-  /**
-   * Used for the filter on the videos page, e.g. Neck.
-   */
-  topic?: string | null;
-  /**
-   * Optional. One or two sentences for Google. Not shown on the page.
-   */
-  description?: string | null;
-  /**
-   * Optional. When the video first went online. Left empty, the day it was added here is used.
-   */
-  publishedAt?: string | null;
-  order: number;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * Real words from real patients only. Check your professional council’s rules on publishing patient reviews first.
@@ -504,6 +600,10 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
         relationTo: 'services';
         value: number | Service;
       } | null)
@@ -626,6 +726,61 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  lead?: T;
+  image?: T;
+  parts?:
+    | T
+    | {
+        text?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        photo?:
+          | T
+          | {
+              photo?: T;
+              caption?: T;
+              id?: T;
+              blockName?: T;
+            };
+        videos?:
+          | T
+          | {
+              heading?: T;
+              videos?: T;
+              id?: T;
+              blockName?: T;
+            };
+        booking?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  inMenu?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -826,6 +981,16 @@ export interface Practice {
       }[]
     | null;
   /**
+   * Paste the full link to each profile. Empty ones are not shown.
+   */
+  social?: {
+    instagram?: string | null;
+    youtube?: string | null;
+    facebook?: string | null;
+    linkedin?: string | null;
+    x?: string | null;
+  };
+  /**
    * For example “Closed for Diwali, 7 to 9 November”. Leave the text empty to show nothing.
    */
   notice?: {
@@ -863,6 +1028,33 @@ export interface Practice {
    * Optional, for example how people can pay.
    */
   feesNote?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The links at the top of the site, in the phone menu and at the bottom. Leave the list empty for the usual menu: Services, About, Blog, Videos, Contact.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu".
+ */
+export interface Menu {
+  id: number;
+  /**
+   * Drag to change the order. A page that is not published is left out. Privacy and Terms are always at the bottom of the site. With more than about seven links, computers show the menu button too.
+   */
+  items?:
+    | {
+        type: 'site' | 'page' | 'link';
+        site?: ('/services' | '/about' | '/blog' | '/media' | '/contact') | null;
+        page?: (number | null) | Page;
+        url?: string | null;
+        /**
+         * Optional for your own pages: the page’s title is used.
+         */
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1019,6 +1211,15 @@ export interface PracticeSelect<T extends boolean = true> {
         time?: T;
         id?: T;
       };
+  social?:
+    | T
+    | {
+        instagram?: T;
+        youtube?: T;
+        facebook?: T;
+        linkedin?: T;
+        x?: T;
+      };
   notice?:
     | T
     | {
@@ -1035,6 +1236,25 @@ export interface PracticeSelect<T extends boolean = true> {
         id?: T;
       };
   feesNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu_select".
+ */
+export interface MenuSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        type?: T;
+        site?: T;
+        page?: T;
+        url?: T;
+        label?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -81,8 +81,8 @@ export default async function PrivacyPage() {
       <p>These companies receive information only when you choose to use them, under their own privacy policies:</p>
       <ul>
         <li>
-          <strong>Videos:</strong> nothing loads from the video service until you press play. Most videos play through
-          YouTube, which belongs to Google.
+          <strong>Videos:</strong> nothing loads from the video service until you press play. Videos play through
+          YouTube, which belongs to Google, or Instagram, which belongs to Meta. They may then set their own cookies.
         </li>
         <li>
           <strong>WhatsApp:</strong> if you message us there, WhatsApp handles the conversation.

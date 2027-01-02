@@ -1,11 +1,14 @@
 import Link from 'next/link'
 
 import { BOOK_HREF, greeting, telHref, whatsappHref } from '@/lib/contact'
+import type { MenuLink } from '@/lib/menu'
+import { socialLinks } from '@/lib/social'
 import type { Practice } from '@/payload-types'
 
 import styles from './Footer.module.css'
 
-export function Footer({ practice }: { practice: Practice }) {
+export function Footer({ practice, links }: { practice: Practice; links: MenuLink[] }) {
+  const social = socialLinks(practice)
   return (
     <footer className={`dark ${styles.footer}`} id="contact">
       <div className={`wrap ${styles.grid}`}>
@@ -33,14 +36,23 @@ export function Footer({ practice }: { practice: Practice }) {
           </ul>
         )}
         <nav aria-label="Footer" className={styles.links}>
-          <Link href="/services">Services</Link>
-          <Link href="/about">About</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/media">Videos</Link>
-          <Link href="/contact">Contact</Link>
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href}>
+              {label}
+            </Link>
+          ))}
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </nav>
+        {social.length > 0 && (
+          <nav aria-label="Social media" className={styles.social}>
+            {social.map(({ href, label }) => (
+              <a key={label} href={href} rel="me noopener">
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
         <p className={styles.small}>Information on this site is general and is not medical advice.</p>
       </div>
       <span className={`giant ${styles.giant}`} aria-hidden="true">

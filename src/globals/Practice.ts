@@ -4,6 +4,7 @@ import { hiddenExcept, ownerOnly } from '../access/roles'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { phoneProblem } from '../lib/contact'
 import { dayInIndia } from '../lib/notice'
+import { isOn, SOCIAL_SITES } from '../lib/social'
 
 // The site name is PhysioKashaf. City, phone and registration number stay obvious placeholders until the owner supplies them.
 export const Practice: GlobalConfig = {
@@ -37,6 +38,19 @@ export const Practice: GlobalConfig = {
         { name: 'days', type: 'text', required: true },
         { name: 'time', type: 'text', required: true },
       ],
+    },
+    {
+      name: 'social',
+      type: 'group',
+      label: 'Social media',
+      admin: { description: 'Paste the full link to each profile. Empty ones are not shown.' },
+      fields: SOCIAL_SITES.map(({ name, label, hosts, example }) => ({
+        name,
+        label,
+        type: 'text' as const,
+        validate: (value: string | null | undefined) => !value?.trim() || isOn(hosts, value.trim()) || `Enter a link such as ${example}`,
+        admin: { placeholder: example },
+      })),
     },
     {
       name: 'notice',

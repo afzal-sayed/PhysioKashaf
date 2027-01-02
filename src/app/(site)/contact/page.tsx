@@ -4,6 +4,7 @@ import { PageShell } from '@/components/PageShell'
 import { getPractice } from '@/lib/content'
 import { greeting, telHref, whatsappHref } from '@/lib/contact'
 import { mapsHref } from '@/lib/format'
+import { socialLinks } from '@/lib/social'
 import { clinicData, pageMetadata, withCity } from '@/lib/seo'
 
 import styles from './contact.module.css'
@@ -20,6 +21,7 @@ export async function generateMetadata() {
 
 export default async function ContactPage() {
   const p = await getPractice()
+  const social = socialLinks(p)
   return (
     <PageShell title="Let’s talk" word="contact" crumbs={[{ label: 'Contact' }]} lead={`${p.name}, ${p.city}`} wide>
       <div className={styles.grid}>
@@ -48,6 +50,18 @@ export default async function ContactPage() {
                     </li>
                   ))}
                 </ul>
+              </>
+            )}
+            {social.length > 0 && (
+              <>
+                <h2>Follow us</h2>
+                <p className={styles.social}>
+                  {social.map(({ href, label }) => (
+                    <a key={label} href={href} rel="me noopener">
+                      {label}
+                    </a>
+                  ))}
+                </p>
               </>
             )}
           </div>

@@ -129,8 +129,15 @@
 }
 
 @media (min-width: 800px) {
-  .open,
-  .menu {
+  .open:not([data-size]),
+  .menu:not([data-size]) {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1180px) {
+  .open[data-size='long'],
+  .menu[data-size='long'] {
     display: none !important;
   }
 }

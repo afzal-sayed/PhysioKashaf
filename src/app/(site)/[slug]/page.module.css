@@ -1,0 +1,45 @@
+.parts {
+  display: grid;
+  gap: 44px;
+}
+
+.parts > * {
+  min-width: 0;
+}
+
+.text {
+  max-width: 68ch;
+  font-size: 1.12rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.text :global(* + *) {
+  margin-top: 1em;
+}
+
+.text :global(li + li) {
+  margin-top: 0.4em;
+}
+
+.text :global(:is(h1, h2, h3, h4)) {
+  margin-top: 1.4em;
+}
+
+.text :global(:is(ul, ol)) {
+  padding-left: 1.3em;
+}
+
+.text :global(a) {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.photo {
+  max-width: 900px;
+}
+
+.photo p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+}

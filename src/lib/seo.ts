@@ -4,6 +4,7 @@ import type { Media, Post, Practice, Service, Video } from '@/payload-types'
 
 import { telHref } from './contact'
 import { pageTitle } from './format'
+import { socialLinks } from './social'
 import { toEmbedUrl } from './video'
 
 /** The public address of the site, set by SITE_URL. Built into the site, so set it before building. */
@@ -83,6 +84,7 @@ const context = { '@context': 'https://schema.org' } as const
 
 export function clinicData(practice: Practice) {
   const tel = telHref(practice.phone)
+  const profiles = socialLinks(practice).map((s) => s.href)
   return {
     ...context,
     '@type': 'Physiotherapy',
@@ -90,6 +92,7 @@ export function clinicData(practice: Practice) {
     name: practice.name,
     url: absolute('/'),
     image: absolute('/social-card.png'),
+    sameAs: profiles.length > 0 ? profiles : undefined,
     telephone: tel.startsWith('tel:') ? tel.slice(4) : undefined,
     address:
       real(practice.address) || real(practice.city)
