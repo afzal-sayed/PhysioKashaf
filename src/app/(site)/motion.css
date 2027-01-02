@@ -1,32 +1,34 @@
-/* Reveal: transform and opacity only. Visible by default; hidden only after JS marks it. */
-[data-reveal] {
-  transition:
-    opacity var(--slow) var(--ease) var(--d, 0ms),
-    transform var(--slow) var(--ease) var(--d, 0ms);
-}
-
-[data-reveal='hidden'] {
-  opacity: 0;
-  transform: translateY(18px);
-}
-
-/* Hover lifts a button; it only sinks in while it is held down. CSS only. */
-.btn {
-  transition:
-    transform var(--fast) var(--ease),
-    box-shadow var(--fast) var(--ease);
-}
-
-@media (hover: hover) {
-  .btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: var(--btn-shadow-hover);
+@layer shared {
+  /* Reveal: transform and opacity only. Visible by default; hidden only after JS marks it. */
+  [data-reveal] {
+    transition:
+      opacity var(--slow) var(--ease) var(--d, 0ms),
+      transform var(--slow) var(--ease) var(--d, 0ms);
   }
-}
 
-.btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
-  box-shadow: var(--btn-shadow-pressed);
+  [data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  /* Hover lifts a button; it only sinks in while it is held down. CSS only. */
+  .btn {
+    transition:
+      transform var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--btn-shadow-hover);
+    }
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    box-shadow: var(--btn-shadow-pressed);
+  }
 }
 
 /* Motion off (button or system setting): nothing animates, everything shows. */

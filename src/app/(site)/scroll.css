@@ -1,65 +1,67 @@
-/* The arc: degree marks and a needle, reused across the site. */
-.arc {
-  display: block;
-  overflow: visible;
-}
+@layer shared {
+  /* The arc: degree marks and a needle, reused across the site. */
+  .arc {
+    display: block;
+    overflow: visible;
+  }
 
-.arc-tick {
-  stroke: currentColor;
-  stroke-width: var(--arc-stroke, 2.5);
-  stroke-linecap: round;
-  opacity: 0.4;
-  transition: opacity var(--mid) var(--ease);
-}
+  .arc-tick {
+    stroke: currentColor;
+    stroke-width: var(--arc-stroke, 2.5);
+    stroke-linecap: round;
+    opacity: 0.4;
+    transition: opacity var(--mid) var(--ease);
+  }
 
-.arc-tick[data-on='true'] {
-  opacity: 1;
-  stroke: var(--arc-on, var(--aqua));
-}
-
-.arc-needle {
-  stroke: var(--arc-on, var(--aqua));
-  fill: var(--arc-on, var(--aqua));
-  stroke-width: calc(var(--arc-stroke, 2.5) * 1.6);
-  stroke-linecap: round;
-  transition: transform var(--slow) var(--ease);
-}
-
-/* Buttons: a light sweep on hover and a ripple from the point you press. */
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%);
-  transform: translateX(-110%);
-}
-
-.ripple {
-  position: absolute;
-  z-index: -1;
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-  border-radius: 50%;
-  background: rgba(31, 95, 107, 0.38);
-  pointer-events: none;
-  animation: ripple 650ms var(--ease) both;
-}
-
-@keyframes ripple {
-  from {
-    transform: scale(0);
+  .arc-tick[data-on='true'] {
     opacity: 1;
+    stroke: var(--arc-on, var(--aqua));
   }
-  to {
-    transform: scale(22);
-    opacity: 0;
-  }
-}
 
-.cursor-follower {
-  display: none;
+  .arc-needle {
+    stroke: var(--arc-on, var(--aqua));
+    fill: var(--arc-on, var(--aqua));
+    stroke-width: calc(var(--arc-stroke, 2.5) * 1.6);
+    stroke-linecap: round;
+    transition: transform var(--slow) var(--ease);
+  }
+
+  /* Buttons: a light sweep on hover and a ripple from the point you press. */
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%);
+    transform: translateX(-110%);
+  }
+
+  .ripple {
+    position: absolute;
+    z-index: -1;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border-radius: 50%;
+    background: rgba(31, 95, 107, 0.38);
+    pointer-events: none;
+    animation: ripple 650ms var(--ease) both;
+  }
+
+  @keyframes ripple {
+    from {
+      transform: scale(0);
+      opacity: 1;
+    }
+    to {
+      transform: scale(22);
+      opacity: 0;
+    }
+  }
+
+  .cursor-follower {
+    display: none;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
