@@ -2,8 +2,13 @@ import { notFound } from 'next/navigation'
 
 import { Fees } from '@/components/Fees'
 import { Notice } from '@/components/Notice'
+import { Reviews } from '@/components/Reviews'
+import type { Review } from '@/payload-types'
 
-// Test fixture for the closure notice and the fees. Not available in production.
+const review = (id: number, name: string, text: string, service: string | null) =>
+  ({ id, name, text, service: service && { id, title: service }, order: id }) as unknown as Review
+
+// Test fixture for the closure notice, the fees and the reviews. Not available in production.
 // A real page has one notice at most; ?late shows the second case that is visible.
 export default async function DetailsFixture({ searchParams }: { searchParams: Promise<{ late?: string }> }) {
   if (process.env.NODE_ENV === 'production') notFound()
@@ -29,6 +34,12 @@ export default async function DetailsFixture({ searchParams }: { searchParams: P
             { name: 'Short call', price: 0 },
           ]}
           note="Cash and UPI are accepted."
+        />
+        <Reviews
+          reviews={[
+            review(1, 'Test name A', 'Invented test text that is long enough to wrap over several lines on a small phone, so that the card has to grow.', 'Back and neck pain'),
+            review(2, 'Test name B', 'Invented and short.', null),
+          ]}
         />
         <Fees fees={[]} note="This note must not show." />
       </div>

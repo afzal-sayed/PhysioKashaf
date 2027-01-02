@@ -5,7 +5,7 @@ import { seoField } from './seoField'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
-  admin: { hidden: contentTeamOnly, useAsTitle: 'title', defaultColumns: ['title', 'publishedAt', '_status'] },
+  admin: { hidden: contentTeamOnly, useAsTitle: 'title', defaultColumns: ['title', 'category', 'publishedAt', '_status'] },
   defaultSort: '-publishedAt',
   ...contentCollection('posts'),
   fields: [
@@ -14,6 +14,8 @@ export const Posts: CollectionConfig = {
     { name: 'excerpt', type: 'textarea', required: true },
     { name: 'body', type: 'richText' },
     { name: 'coverImage', type: 'upload', relationTo: 'media' },
+    { name: 'category', type: 'relationship', relationTo: 'categories', admin: { position: 'sidebar', description: 'Visitors can filter the blog by it.' } },
+    { name: 'service', label: 'Matching service', type: 'relationship', relationTo: 'services', admin: { position: 'sidebar', description: 'Optional. The article and that service then link to each other.' } },
     { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },
     {
       name: 'author',

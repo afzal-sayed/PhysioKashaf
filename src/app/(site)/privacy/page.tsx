@@ -21,7 +21,7 @@ export default async function PrivacyPage() {
       <p role="note">
         <strong>Draft: to be reviewed by a lawyer before launch.</strong> Details in square brackets are still to be confirmed.
       </p>
-      <p>Last updated: 24 December 2026</p>
+      <p>Last updated: 2 January 2027</p>
       <p>
         {p.name} is a physiotherapy practice in {p.city}. We decide how the information you give on this website is used, and
         we are responsible for looking after it. This page covers the website only. Records of your treatment are kept
@@ -54,6 +54,19 @@ export default async function PrivacyPage() {
         To stop spam, we limit how many enquiries can come from one internet connection. For this we store a scrambled code
         made from your internet address, not the address itself. A code counts for one hour and is removed when the next
         enquiry arrives after that.
+      </p>
+
+      <h2>Counting visits</h2>
+      <p>
+        We count how many times each page is opened on each day, to see what people find useful. We store only the page, the
+        day and the number. Nothing in it can be linked to you or your device. If your browser asks sites not to track, your
+        visit is not counted.
+      </p>
+
+      <h2>Patient reviews</h2>
+      <p>
+        We publish a patient’s words only with their consent, under the name they chose. A patient can ask us to remove their
+        review at any time.
       </p>
 
       <h2>Cookies and your browser</h2>

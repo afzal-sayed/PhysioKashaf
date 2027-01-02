@@ -12,6 +12,7 @@ const routes = [
   '/services/back-and-neck-pain',
   '/blog',
   '/blog/placeholder-first-post',
+  '/blog/category/exercises-at-home',
   '/media',
   '/contact',
   '/privacy',

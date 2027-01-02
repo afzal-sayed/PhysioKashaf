@@ -11,6 +11,9 @@ import { Media } from './collections/Media'
 import { Services } from './collections/Services'
 import { Posts } from './collections/Posts'
 import { Videos } from './collections/Videos'
+import { Categories } from './collections/Categories'
+import { PageViews } from './collections/PageViews'
+import { Reviews } from './collections/Reviews'
 import { Faqs } from './collections/Faqs'
 import { Enquiries } from './collections/Enquiries'
 import { EnquiryAttempts } from './collections/EnquiryAttempts'
@@ -27,11 +30,12 @@ export default buildConfig({
     user: Users.slug,
     // The usual picture comes from gravatar.com, which would be sent a code made from each staff email.
     avatar: 'default',
+    components: { beforeDashboard: ['/components/admin/Overview#Overview'] },
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Services, Posts, Videos, Faqs, Enquiries, EnquiryAttempts],
+  collections: [Users, Media, Services, Posts, Categories, Videos, Reviews, Faqs, Enquiries, EnquiryAttempts, PageViews],
   globals: [Practice, HomePage, Portfolio],
   onInit: ensureOwner,
   editor: lexicalEditor(),

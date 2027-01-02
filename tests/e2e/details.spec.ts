@@ -32,6 +32,16 @@ test('fees are a list of names, details and prices in rupees', async ({ page }) 
   await expect(fees).toContainText('Cash and UPI')
 })
 
+test('reviews are quotes with the name and, when given, the service', async ({ page }) => {
+  await page.goto(fixture)
+  const cards = page.getByRole('region', { name: 'What patients say' }).getByRole('figure')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.first()).toContainText('Test name A')
+  await expect(cards.first()).toContainText('Back and neck pain')
+  await page.goto('/')
+  await expect(page.getByRole('region', { name: 'What patients say' })).toHaveCount(0) // none published
+})
+
 test('nothing runs off a 320px screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   await page.goto(fixture)
