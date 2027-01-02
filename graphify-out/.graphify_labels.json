@@ -1,12 +1,9 @@
 {
-  "2": "Layout, Header and Motion",
   "3": "Content Model and Access",
   "4": "Videos and Generated Types",
-  "11": "Enquiry Form Code",
   "14": "TypeScript Config",
   "17": "Runtime Dependencies",
   "21": "NPM Scripts",
   "25": "Prettier Config",
-  "26": "ESLint Config",
   "29": "Other: setup-graphify.ps1"
 }
