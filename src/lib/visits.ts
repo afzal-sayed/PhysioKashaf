@@ -6,6 +6,17 @@ import { publicPages } from './publicPages'
 
 type Database = { drizzle: { execute: (query: ReturnType<typeof sql>) => Promise<unknown> } }
 
+const ROBOT = /bot|crawl|spider|slurp|preview|headless|lighthouse/i
+
+/** Whether a request comes from a person reading this site who has not asked to be left out. */
+export const isVisitor = (headers: Headers) =>
+  (headers.get('sec-fetch-site') ?? 'same-origin') === 'same-origin' &&
+  headers.get('sec-gpc') !== '1' &&
+  headers.get('dnt') !== '1' &&
+  !ROBOT.test(headers.get('user-agent') ?? 'bot') &&
+  // Staff looking at their own site are not visitors.
+  !/(^|;\s*)payload-token=/.test(headers.get('cookie') ?? '')
+
 /**
  * Adds one to today's number for a page. Only real public pages count, so nothing a visitor
  * sends is ever stored. One statement, so visits at the same moment are all counted.

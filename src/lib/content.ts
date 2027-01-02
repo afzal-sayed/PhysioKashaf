@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache.js'
 import { getPayload } from 'payload'
 
+import { menuLinks } from '@/lib/menu'
 import config from '@/payload.config'
 
 /**
@@ -77,6 +78,34 @@ export const getCategories = async () => {
   return [...new Map(used.map((c) => [c.id, c])).values()].sort((a, b) => a.order - b.order)
 }
 
+export const getPage = cached(
+  async (slug: string) =>
+    (
+      await (await client()).find({
+        collection: 'pages',
+        depth: 2,
+        limit: 1,
+        where: { slug: { equals: slug } },
+        ...anon,
+      })
+    ).docs[0] ?? null,
+  ['page'],
+  ['pages', 'videos', 'media'],
+)
+
+export const getMenu = cached(
+  async () => {
+    const payload = await client()
+    const [menu, ticked] = await Promise.all([
+      payload.findGlobal({ slug: 'menu', depth: 1, ...anon }),
+      payload.find({ collection: 'pages', depth: 0, limit: 10, sort: 'createdAt', where: { inMenu: { equals: true } }, select: { slug: true, title: true }, ...anon }),
+    ])
+    return menuLinks(menu, ticked.docs)
+  },
+  ['menu'],
+  ['menu', 'pages'],
+)
+
 export const getReviews = cached(
   async () =>
     (await (await client()).find({ collection: 'reviews', depth: 1, limit: 50, sort: 'order', ...anon })).docs,
@@ -113,7 +142,7 @@ export const getFaqs = cached(
 )
 
 /** Every published page of a collection, without a limit, for the sitemap. */
-const sitemapDocs = (collection: 'services' | 'posts') =>
+const sitemapDocs = (collection: 'services' | 'posts' | 'pages') =>
   cached(
     async () =>
       (
@@ -129,6 +158,6 @@ const sitemapDocs = (collection: 'services' | 'posts') =>
     [collection],
   )
 
-const sitemapGetters = { services: sitemapDocs('services'), posts: sitemapDocs('posts') }
+const sitemapGetters = { services: sitemapDocs('services'), posts: sitemapDocs('posts'), pages: sitemapDocs('pages') }
 
-export const getSitemapDocs = (collection: 'services' | 'posts') => sitemapGetters[collection]()
+export const getSitemapDocs = (collection: 'services' | 'posts' | 'pages') => sitemapGetters[collection]()

@@ -126,6 +126,27 @@ export async function seedPlaceholders(payload: Payload) {
     })
   }
 
+  const pageSlug = 'placeholder-page'
+  const ownPage = await payload.find({ collection: 'pages', where: { slug: { equals: pageSlug } }, limit: 1, draft: true })
+  if (!ownPage.docs[0]) {
+    const shown = await payload.find({ collection: 'videos', sort: 'order', limit: 2, depth: 0 })
+    await payload.create({
+      collection: 'pages',
+      data: {
+        title: 'Placeholder page',
+        slug: pageSlug,
+        lead: 'Placeholder introduction for a page made in the admin.',
+        parts: [
+          { blockType: 'text', text: lexical('Placeholder paragraph one.', 'Placeholder paragraph two.') },
+          { blockType: 'photo', photo: band, caption: 'Placeholder caption.' },
+          { blockType: 'videos', heading: 'Placeholder videos', videos: shown.docs.map((v) => v.id) },
+          { blockType: 'booking', label: 'Book an assessment' },
+        ],
+        _status: 'published',
+      },
+    })
+  }
+
   // The doctor's portfolio. Every fact is a bracketed placeholder until the owner supplies real values.
   const portfolio = await payload.findGlobal({ slug: 'portfolio' })
   if (!portfolio.stats || portfolio.stats.length === 0) {

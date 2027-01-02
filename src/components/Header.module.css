@@ -56,10 +56,17 @@
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
+  white-space: nowrap;
 }
 
 @media (min-width: 800px) {
-  .nav {
+  .nav:not([data-size]) {
+    display: flex;
+  }
+}
+
+@media (min-width: 1180px) {
+  .nav[data-size='long'] {
     display: flex;
   }
 }

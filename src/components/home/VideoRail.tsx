@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
+import { Arc } from '@/components/Arc'
 import { toEmbedUrl } from '@/lib/video'
 
 import styles from './VideoRail.module.css'
@@ -11,7 +12,8 @@ export type RailVideo = {
   id: string
   title: string
   videoUrl: string
-  thumb: { url: string; width: number; height: number; alt: string }
+  /** Without one the measuring arc is drawn. */
+  thumb: { url: string; width: number; height: number; alt: string } | null
 }
 
 /** Shows a thumbnail per video. The player is created only after a tap. */
@@ -42,15 +44,19 @@ export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How 
               />
             ) : (
               <button type="button" className={styles.play} data-cursor="Play" onClick={() => setPlaying(v.id)}>
-                <Image
-                  src={v.thumb.url}
-                  alt=""
-                  width={v.thumb.width}
-                  height={v.thumb.height}
-                  sizes="(min-width: 800px) 330px, 78vw"
-                  className={styles.thumb}
-                  loading={i < eager ? 'eager' : 'lazy'}
-                />
+                {v.thumb ? (
+                  <Image
+                    src={v.thumb.url}
+                    alt=""
+                    width={v.thumb.width}
+                    height={v.thumb.height}
+                    sizes="(min-width: 800px) 330px, 78vw"
+                    className={styles.thumb}
+                    loading={i < eager ? 'eager' : 'lazy'}
+                  />
+                ) : (
+                  <Arc className={styles.pattern} ticks={25} value={0.7} />
+                )}
                 <span className={styles.icon} aria-hidden="true">
                   ▶
                 </span>

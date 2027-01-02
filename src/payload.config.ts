@@ -12,12 +12,14 @@ import { Services } from './collections/Services'
 import { Posts } from './collections/Posts'
 import { Videos } from './collections/Videos'
 import { Categories } from './collections/Categories'
+import { Pages } from './collections/Pages'
 import { PageViews } from './collections/PageViews'
 import { Reviews } from './collections/Reviews'
 import { Faqs } from './collections/Faqs'
 import { Enquiries } from './collections/Enquiries'
 import { EnquiryAttempts } from './collections/EnquiryAttempts'
 import { ensureOwner } from './hooks/owner'
+import { Menu } from './globals/Menu'
 import { Practice } from './globals/Practice'
 import { HomePage } from './globals/HomePage'
 import { Portfolio } from './globals/Portfolio'
@@ -35,8 +37,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Services, Posts, Categories, Videos, Reviews, Faqs, Enquiries, EnquiryAttempts, PageViews],
-  globals: [Practice, HomePage, Portfolio],
+  collections: [Users, Media, Pages, Services, Posts, Categories, Videos, Reviews, Faqs, Enquiries, EnquiryAttempts, PageViews],
+  globals: [Practice, Menu, HomePage, Portfolio],
   onInit: ensureOwner,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

@@ -1,10 +1,11 @@
 import type { CollectionConfig } from 'payload'
 
+import { toEmbedUrl } from '../lib/video'
 import { contentCollection, contentTeamOnly } from './content'
 
 export const Videos: CollectionConfig = {
   slug: 'videos',
-  admin: { hidden: contentTeamOnly, useAsTitle: 'title' },
+  admin: { hidden: contentTeamOnly, useAsTitle: 'title', description: 'YouTube videos and Instagram posts. Published ones appear on the Videos page and the home page, and can be added to your own pages.' },
   defaultSort: 'order',
   ...contentCollection('videos'),
   fields: [
@@ -13,10 +14,17 @@ export const Videos: CollectionConfig = {
       name: 'thumbnail',
       type: 'upload',
       relationTo: 'media',
-      required: true,
-      admin: { description: 'Shown first. The player loads only when a visitor taps it.' },
+      admin: { description: 'Optional. Shown first: the player loads only when a visitor taps it. Without a photo the site’s own pattern is shown.' },
     },
-    { name: 'videoUrl', type: 'text', required: true, admin: { description: 'Link to the video (https). Add captions to the video on YouTube first, so people who cannot hear it can follow.' } },
+    {
+      name: 'videoUrl',
+      label: 'Link',
+      type: 'text',
+      required: true,
+      validate: (value: string | null | undefined) =>
+        Boolean(toEmbedUrl(value ?? '')) || 'Paste the link of one video or post, starting with https://. A link to a whole profile or playlist cannot be played.',
+      admin: { description: 'Paste the link of a YouTube video or Short, or of a public Instagram reel or post. Add captions there first, so people who cannot hear it can follow.' },
+    },
     { name: 'topic', type: 'text', index: true, admin: { description: 'Used for the filter on the videos page, e.g. Neck.' } },
     {
       name: 'description',

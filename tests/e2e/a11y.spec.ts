@@ -14,6 +14,7 @@ const routes = [
   '/blog/placeholder-first-post',
   '/blog/category/exercises-at-home',
   '/media',
+  '/placeholder-page',
   '/contact',
   '/privacy',
   '/terms',
