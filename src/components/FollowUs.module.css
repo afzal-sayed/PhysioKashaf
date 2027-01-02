@@ -1,0 +1,14 @@
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}

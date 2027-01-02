@@ -242,7 +242,7 @@ export function EnquiryForm({ practiceName }: { practiceName: string }) {
           {pending ? 'Sending…' : 'Send enquiry'}
         </button>
       </form>
-      {sent && <ThankYou answer={state} onClose={() => statusRef.current?.focus({ preventScroll: true })} />}
+      {sent && <ThankYou answer={state} text="We have your enquiry and will contact you soon to arrange a time." onClose={() => statusRef.current?.focus({ preventScroll: true })} />}
     </>
   )
 }

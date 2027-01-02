@@ -14,10 +14,12 @@ export type RailVideo = {
   videoUrl: string
   /** Without one the measuring arc is drawn. */
   thumb: { url: string; width: number; height: number; alt: string } | null
+  /** The site a social post is on. */
+  from?: string
 }
 
 /** Shows a thumbnail per video. The player is created only after a tap. */
-export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How many thumbnails are on screen when the page opens. */ eager?: number }) {
+export function VideoRail({ videos, eager = 0, grid = false }: { videos: RailVideo[]; /** Rows that wrap, instead of one row to swipe. */ grid?: boolean; /** How many thumbnails are on screen when the page opens. */ eager?: number }) {
   const [playing, setPlaying] = useState<string | null>(null)
   const player = useRef<HTMLIFrameElement>(null)
 
@@ -27,7 +29,7 @@ export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How 
   }, [playing])
 
   return (
-    <div className={styles.rail}>
+    <div className={`${styles.rail} ${grid ? styles.grid : ''}`}>
       {videos.map((v, i) => {
         const embed = playing === v.id ? toEmbedUrl(v.videoUrl) : null
         return (
@@ -61,8 +63,13 @@ export function VideoRail({ videos, eager = 0 }: { videos: RailVideo[]; /** How 
                   ▶
                 </span>
                 <span className={styles.title}>
-                  <span className="sr-only">Play video: </span>
+                  <span className="sr-only">{v.from ? `Show the ${v.from} post: ` : 'Play video: '}</span>
                   {v.title}
+                  {v.from && (
+                    <span className={styles.from} aria-hidden="true">
+                      {v.from}
+                    </span>
+                  )}
                 </span>
               </button>
             )}

@@ -19,12 +19,19 @@ function Fact({ value, label, alert }: { value: number; label: string; alert?: b
 /** The top of the first admin screen: enquiries waiting for an answer, and how many people visit. */
 export async function Overview({ payload, user }: ServerProps) {
   if (!user) return null
-  const { enquiries, visits } = await dashboardFacts(payload, user)
+  const { enquiries, visits, reviews } = await dashboardFacts(payload, user)
   if (!enquiries) return null
   const list = `${payload.config.routes.admin}/collections/enquiries`
 
   return (
     <div className={styles.overview}>
+      {reviews !== null && reviews > 0 && (
+        <p className={styles.todo}>
+          <a href={`${payload.config.routes.admin}/collections/reviews?where[or][0][and][0][_status][equals]=draft`}>
+            {reviews === 1 ? '1 review waits' : `${reviews} reviews wait`} for your approval
+          </a>
+        </p>
+      )}
       <section aria-labelledby="overview-enquiries">
         <h2 id="overview-enquiries">Enquiries</h2>
         <dl className={styles.facts}>

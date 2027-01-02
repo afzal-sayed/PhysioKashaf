@@ -38,14 +38,16 @@ Under **Practice**, the owner can also show a notice across the top of every pag
 
 **Pages** holds the practice's own pages, such as `/home-visits`, built from text, photos, videos and booking buttons. Tick "Show in the menu" to add one to the end of the menu, or use **Menu** to choose the links, their names and their order. Social media links are under **Practice**.
 
-**Videos** takes the link of a YouTube video or Short, or of a public Instagram reel or post. Nothing loads from either until a visitor presses play.
+**Videos** takes the link of a YouTube video or Short, or of a public Instagram reel or post. Nothing loads from either until a visitor presses play. **Social posts** takes the same kinds of links for "Follow us" on the home page and the Social page.
+
+**Reviews** can be typed in by staff or sent by patients from the Reviews page. Those wait as drafts until the owner publishes them, and the first admin screen says how many are waiting.
 
 **Enquiries** arrive as New and can be marked Called, Booked or Closed, with a private note. The list shows the newest first and can be filtered by status. The first admin screen shows how many are new, which have waited over a day, and lets the owner download all of them as a spreadsheet.
 
 | | Owner | Receptionist | Content editor |
 | --- | --- | --- | --- |
 | Enquiries | Full | Full | None |
-| Pages, services, posts, videos, reviews, questions | Full | None | Drafts only; the owner publishes |
+| Pages, services, posts, videos, social posts, reviews, questions | Full | None | Drafts only; the owner publishes |
 | Photos | Full | None | Upload only |
 | Practice, menu, home page, portfolio, users | Full | None | None |
 

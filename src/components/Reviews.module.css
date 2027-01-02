@@ -35,6 +35,14 @@
   font-size: 0.95rem;
 }
 
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
 @media (min-width: 700px) {
   .reviews ul {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

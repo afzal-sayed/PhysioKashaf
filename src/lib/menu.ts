@@ -2,19 +2,24 @@ import type { Menu, Page } from '@/payload-types'
 
 export type MenuLink = { href: string; label: string }
 
-/** The built-in pages, in the usual order. */
+/** The built-in pages that can be in the menu. */
 export const SITE_PAGES = [
   { value: '/services', label: 'Services' },
   { value: '/about', label: 'About' },
   { value: '/blog', label: 'Blog' },
   { value: '/media', label: 'Videos' },
   { value: '/contact', label: 'Contact' },
+  { value: '/reviews', label: 'Reviews' },
+  { value: '/social', label: 'Social' },
 ] as const
+
+/** The usual menu is the first five of them. */
+const USUAL = SITE_PAGES.slice(0, 5)
 
 export const MAX_MENU = 10
 
 /** Addresses the site uses itself, so a page made in the admin cannot have them. */
-const TAKEN = ['about', 'admin', 'api', 'blog', 'book', 'contact', 'dev', 'img', 'login', 'media', 'my', 'portal', 'privacy', 'services', 'terms', 'visit']
+const TAKEN = ['about', 'admin', 'api', 'blog', 'book', 'contact', 'dev', 'img', 'login', 'media', 'my', 'portal', 'privacy', 'reviews', 'services', 'social', 'terms', 'visit']
 
 export const pagePath = (slug: string) => `/${encodeURIComponent(slug)}`
 
@@ -35,7 +40,7 @@ export function menuLinks(menu: Menu, ticked: Pick<Page, 'slug' | 'title'>[]): M
     const page = SITE_PAGES.find((p) => p.value === item.site)
     return page ? [{ href: page.value, label: label || page.label }] : []
   })
-  const links = chosen.length > 0 ? chosen : SITE_PAGES.map((p) => ({ href: p.value, label: p.label }))
+  const links = chosen.length > 0 ? chosen : USUAL.map((p) => ({ href: p.value, label: p.label }))
   const all = [...links, ...ticked.map((p) => ({ href: pagePath(p.slug), label: p.title }))]
   return all.filter((l, i) => all.findIndex((o) => o.href === l.href) === i).slice(0, MAX_MENU)
 }

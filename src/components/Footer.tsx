@@ -41,6 +41,7 @@ export function Footer({ practice, links }: { practice: Practice; links: MenuLin
               {label}
             </Link>
           ))}
+          {!links.some((l) => l.href === '/reviews') && <Link href="/reviews">Reviews</Link>}
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </nav>

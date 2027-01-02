@@ -106,6 +106,13 @@ export const getMenu = cached(
   ['menu', 'pages'],
 )
 
+export const getSocialPosts = cached(
+  async () =>
+    (await (await client()).find({ collection: 'social-posts', depth: 1, limit: 60, sort: '-postedAt', ...anon })).docs,
+  ['social-posts'],
+  ['social-posts', 'media'],
+)
+
 export const getReviews = cached(
   async () =>
     (await (await client()).find({ collection: 'reviews', depth: 1, limit: 50, sort: 'order', ...anon })).docs,

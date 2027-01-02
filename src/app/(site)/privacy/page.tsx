@@ -51,9 +51,9 @@ export default async function PrivacyPage() {
 
       <h2>Protection against misuse</h2>
       <p>
-        To stop spam, we limit how many enquiries can come from one internet connection. For this we store a scrambled code
+        To stop spam, we limit how many enquiries and reviews can come from one internet connection. For this we store a scrambled code
         made from your internet address, not the address itself. A code counts for one hour and is removed when the next
-        enquiry arrives after that.
+        one arrives after that.
       </p>
 
       <h2>Counting visits</h2>
@@ -65,8 +65,9 @@ export default async function PrivacyPage() {
 
       <h2>Patient reviews</h2>
       <p>
-        We publish a patient’s words only with their consent, under the name they chose. A patient can ask us to remove their
-        review at any time.
+        If you send us a review, we store the name you want shown, your words, the service you chose, if any, and the time you
+        agreed. We read it first, and publish it only if it comes from a patient. Anyone can then read it on this website. If
+        you chose a service, it shows what you were treated for. You can ask us to remove your review at any time.
       </p>
 
       <h2>Cookies and your browser</h2>
